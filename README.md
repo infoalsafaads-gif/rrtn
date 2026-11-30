@@ -1,0 +1,3 @@
+# AL SAFA Advertising & Media
+
+Adapted directly from the RAMI / Jamal Ghanem repository. Original layout, navigation, light/dark theme, slideshow and text AI websocket retained. Separate ElevenLabs agent configured for alsafa.online. Service form prepares a WhatsApp message; visitor reviews and sends. No portfolio or project gallery is included. Stock equipment/workspace images are illustrative only, sourced from Pexels: https://www.pexels.com/license/ . Photo IDs: 19969195, 24017763, 3521937, 4793154, 2388569, 19761838, 37860292, 26578948. Existing portfolio files remain in Git history; this production tree excludes them. Domain: alsafa.online.
