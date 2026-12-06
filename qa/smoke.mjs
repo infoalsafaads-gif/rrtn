@@ -116,6 +116,11 @@ async function scenario(name, options, test) {
       return json(route, {message: "Unmocked backend operation blocked by QA"}, 501);
     }
     if (url.hostname === "qa.invalid" && request.resourceType() === "document") return route.fulfill({contentType: "text/html", body: "<!doctype html><title>Mock project destination</title><h1>QA destination</h1>"});
+    // The existing admin page declares this optional Cairo font stylesheet.
+    // Use its CSS fallback stack offline; never fetch Google CSS or font binaries.
+    if (method === "GET" && request.resourceType() === "stylesheet" && url.href === "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap") {
+      return route.fulfill({contentType: "text/css", body: "/* Optional Cairo font is mocked; use the declared fallback font stack. */"});
+    }
     if (request.resourceType() === "image") return route.fulfill({contentType: "image/svg+xml", body: imageSVG});
     if (request.resourceType() === "media") return route.fulfill({status: 204, body: ""});
     // No external font, script, analytics, assistant or other network request is allowed through.
