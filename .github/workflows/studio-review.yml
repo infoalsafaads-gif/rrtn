@@ -1,7 +1,7 @@
 name: Studio Pro review QA
 on:
   push:
-    branches: [safa-studio-pro-review]
+    branches: [safa-personal-review]
 permissions:
   contents: read
 jobs:
