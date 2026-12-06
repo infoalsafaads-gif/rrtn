@@ -1,39 +1,4 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909"><title>لوحة تحكم الصفا | AL SAFA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261206folio">
-</head>
-<body>
-<div id="loginView" class="login-wrap">
-  <form id="loginForm" class="login-card">
-    <div class="brand-mark">AS</div><p class="eyebrow">AL SAFA · CONTROL PANEL</p>
-    <h1>لوحة تحكم الصفا</h1><p class="muted">سجّل الدخول بحساب مخوّل للوصول إلى إدارة الموقع.</p>
-    <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label>
-    <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
-    <button class="primary" type="submit">تسجيل الدخول</button><p id="loginError" class="error" role="alert"></p>
-  </form>
-</div>
-<div id="appView" class="app" hidden>
-  <aside class="sidebar">
-    <div class="brand"><span class="brand-mark">AS</span><div><b>AL SAFA</b><small>ADMINISTRATION</small></div></div>
-    <nav id="nav">
-      <button data-page="overview" class="active">نظرة عامة</button>
-      <button data-page="requests">طلبات العملاء</button>
-      <button data-page="portfolio">معرض الأعمال</button><button data-page="blog">المدونة</button>
-      <button data-page="announcements">الإعلانات والعروض</button>
-      <button data-page="services">الخدمات</button>
-      <button data-page="settings">إعدادات الموقع</button>
-    </nav>
-    <div class="side-bottom"><span id="userLabel"></span><button id="logout">تسجيل الخروج</button><a href="../" target="_blank">عرض الموقع ↗</a></div>
-  </aside>
-  <main class="main">
-    <header class="top"><div><p class="eyebrow">AL SAFA · CMS</p><h1 id="pageTitle">نظرة عامة</h1></div><span id="rolePill" class="pill"></span></header>
-    <div id="notice" role="status"></div>
-    <section id="content"></section>
-  </main>
-</div>
-<script src="app.js?v=20261206folio"></script>
-</body></html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f5f5f1"><title>لوحة تحكم الصفا | AL SAFA</title><link rel="icon" type="image/svg+xml" href="../assets/al-safa-mark.svg"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="admin.css?v=studio2"></head><body>
+<div id="loginView" class="login-wrap"><aside class="login-art"><div class="art-top"><span class="brand-mark"></span><span>AL SAFA / STUDIO</span></div><div><p class="art-label">CREATIVE WORKSPACE / 01</p><div class="art-wordmark" dir="ltr">AL SAFA</div><h2>أعمالك.<br>إدارتك.<br>رؤيتك.</h2><p>مساحة عمل واحدة لتنظيم محتوى الصفا ومشاريعها وطلبات عملائها.</p></div><small>AL SAFA ADVERTISING & MEDIA</small></aside><div class="login-side"><a class="back-link" href="../">↗ العودة إلى الموقع</a><form id="loginForm" class="login-card"><div class="mobile-brand"><span class="brand-mark"></span><b>AL SAFA</b></div><p class="eyebrow">CONTROL PANEL / 2026</p><h1>أهلاً بعودتك</h1><p class="muted">سجّل الدخول لإدارة موقع الصفا.</p><label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required placeholder="name@example.com" dir="ltr"></label><label>كلمة المرور<div class="password-wrap"><input id="password" type="password" autocomplete="current-password" required dir="ltr"><button type="button" id="togglePassword" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button></div></label><button class="primary login-submit" type="submit">تسجيل الدخول <span aria-hidden="true">←</span></button><p id="loginError" class="error" role="status"></p><small>الدخول مخصص للحسابات المخوّلة فقط.</small></form><div class="login-foot">© 2026 AL SAFA</div></div></div>
+<div id="appView" class="app" hidden><aside class="sidebar"><div class="brand"><span class="brand-mark"></span><div><b>AL SAFA</b><small>STUDIO MANAGER</small></div><button id="mobileNav" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة">☰</button></div><nav id="nav"><span class="nav-label">مساحة العمل</span><button type="button" data-page="overview" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>نظرة عامة</span></button><button type="button" data-page="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 5V3h6v2M8 11h8M8 16h6"/></svg><span>طلبات العملاء</span></button><span class="nav-label">إدارة المحتوى</span><button type="button" data-page="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 4 3-3 5 5"/></svg><span>معرض الأعمال</span></button><button type="button" data-page="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg><span>المدونة</span></button><button type="button" data-page="announcements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l10 5V5L8 10H4ZM8 14l2 6H7l-2-6M21 9v6"/></svg><span>الإعلانات والعروض</span></button><button type="button" data-page="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v3h4v-3"/></svg><span>الخدمات</span></button><span class="nav-label">النظام</span><button type="button" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>إعدادات الموقع</span></button></nav><div class="side-bottom"><div class="account"><span class="avatar">AS</span><div><b>حساب الإدارة</b><small id="userLabel"></small></div></div><a href="../" target="_blank" rel="noopener">عرض الموقع <span>↗</span></a><button id="logout" type="button">تسجيل الخروج <span>↪</span></button></div></aside><main class="main"><header class="top"><div><p class="eyebrow">WORKSPACE / AL SAFA</p><h1 id="pageTitle">نظرة عامة</h1><p id="pageSubtitle" class="muted">تابع موقعك ومحتواك من مكان واحد.</p></div><div class="top-actions"><button id="refreshPage" class="secondary" type="button" aria-label="تحديث الصفحة" title="تحديث">↻</button><span id="rolePill" class="pill"></span></div></header><div id="notice" role="status" aria-live="polite"></div><section id="content" aria-live="polite"></section><footer class="admin-footer">AL SAFA · مساحة إدارة الموقع</footer></main></div><script src="app.js?v=studio2"></script></body></html>
