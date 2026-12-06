@@ -1,11 +1,33 @@
-# AL SAFA Studio Pro
+# AL SAFA — creative studio & service store
 
-Production domain: https://alsafa.online/. Source: rrtn. Existing static GitHub Pages architecture; Supabase Auth, database and Storage; ElevenLabs text assistant retained.
+Production domain: https://alsafa.online/ · Source: `infoalsafaads-gif/rrtn` · Review branch: `safa-service-store`.
 
-Review branch: safa-studio-pro-review. Backup source branch: backup-before-studio-pro. Do not merge until preview and QA have been reviewed. No credentials belong in the repository; the browser uses only the Supabase publishable key. Dashboard: /admin/; not linked from public navigation. Admin RLS, not path secrecy, enforces authorization.
+An Arabic-first and English-supported service storefront with coral/violet/white branding, service search and filters, a persistent cart, quotation requests, a portfolio and the existing authenticated administration panel. The site is plain HTML, CSS and JavaScript and needs no frontend build or runtime dependencies.
 
-Public routes: /, /work/, /videos/, /project/?id=<published UUID>, /blog/, /services.html. CMS supports bilingual content, featured work, project ordering, drafts, media uploads and library, contact and brand settings, assigned roles and real database counts. The existing owner account is preserved. Auth accounts are created in Supabase Auth; roles are assigned by the owner. Public media URLs are public even if the record is a draft; never upload private client material to site-media. Public listing is restricted to CMS staff. Video files are not transcoded; image uploads are converted to WebP when smaller, up to 2400px.
+## Manage the site
 
-The original logo SVG is white and #F5B900; the site uses true black/white modes, system preference and saved override. Existing Pexels illustrations are explicitly not portfolio work (https://www.pexels.com/license/); only published company CMS projects appear in the work gallery. Portfolio image files are stored in Supabase Storage. Existing third-party illustration links have not been localized.
+Open `/admin/` and sign in with an existing authorized account. Use **الخدمات** to add/edit service details, category, price mode, currency, delivery estimate, image and visibility. Use **طلبات العملاء** for quotation requests and searchable `SAFA-XXXXXXXX` references. **معرض الأعمال** manages real published work, media and optional project website links. The existing roles, media library, articles, page content and contact settings remain available.
 
-QA: qa/smoke.mjs uses isolated browser mock data (no writes to live Supabase). No production publication from this review branch. Use the read-only security checks and a real owner session before production promotion. Live traffic analytics are not configured.
+The catalog uses existing live services and their real prices when supplied. Unpriced services request a quotation. This is not a payment checkout: no money is charged and no payment gateway is represented as connected.
+
+## Source layout
+
+- `index.html`, `storefront.css`, `storefront.js`: public visual system, navigation and language.
+- `store.js`: catalog, details, cart and quotation submission.
+- `cms-public.js`: published portfolio, videos, project details and journal.
+- `public-config.js`: CMS text, contact links and accent settings.
+- `agent-chat.js`, `assistant-ui.js`: existing ElevenLabs text assistant.
+- `admin/`: current Supabase authentication and refreshed management interface.
+- `assets/`: original service illustrations and locally hosted licensed Arabic fonts.
+- `tools/sync-pages.py`: refreshes the existing secondary pages from shared header/footer markup.
+- `qa/`: isolated DOM regressions and a locked test dependency.
+- `docs/service-store.md`: behavior, design decisions, verification and limits.
+- `docs/schema/service_store_catalog_fields.sql`: record of the additive hosted catalog migration.
+
+The browser includes only the existing Supabase publishable key for project `kihfrehwkbnlbizuftnz`. Keep secret/service-role keys out of source. Authorization is enforced by database role policies; hiding `/admin/` is not an access control.
+
+## Verify
+
+Install test tools with `npm ci --prefix qa --ignore-scripts`. Set `JSDOM_PATH` to the absolute `qa/node_modules/jsdom` directory, then run `node --test qa/store.test.cjs qa/cms.test.cjs` and `node admin/experience.test.cjs`. Tests mock every network request and never create live leads or sign into a real account. The public site itself has no install/build step.
+
+Preserve the repository's existing production gate: review the preview and QA, perform read-only security checks, and verify the deployed administration interface through a real owner session before production promotion. Keep this revision on the review branch until that session check is complete. The backup branch `backup-before-studio-pro` remains untouched.
