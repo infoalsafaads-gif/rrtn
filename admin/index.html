@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>لوحة تحكم الصفا | AL SAFA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <form id="loginForm" class="login-card">
+    <div class="brand-mark">AS</div><p class="eyebrow">AL SAFA · CONTROL PANEL</p>
+    <h1>لوحة تحكم الصفا</h1><p class="muted">سجّل الدخول بحساب مخوّل للوصول إلى إدارة الموقع.</p>
+    <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label>
+    <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary" type="submit">تسجيل الدخول</button><p id="loginError" class="error" role="alert"></p>
+  </form>
+</div>
+<div id="appView" class="app" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">AS</span><div><b>AL SAFA</b><small>ADMINISTRATION</small></div></div>
+    <nav id="nav">
+      <button data-page="overview" class="active">نظرة عامة</button>
+      <button data-page="requests">طلبات العملاء</button>
+      <button data-page="portfolio">معرض الأعمال</button>
+      <button data-page="announcements">الإعلانات والعروض</button>
+      <button data-page="services">الخدمات</button>
+      <button data-page="settings">إعدادات الموقع</button>
+    </nav>
+    <div class="side-bottom"><span id="userLabel"></span><button id="logout">تسجيل الخروج</button><a href="../" target="_blank">عرض الموقع ↗</a></div>
+  </aside>
+  <main class="main">
+    <header class="top"><div><p class="eyebrow">AL SAFA · CMS</p><h1 id="pageTitle">نظرة عامة</h1></div><span id="rolePill" class="pill"></span></header>
+    <div id="notice" role="status"></div>
+    <section id="content"></section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
