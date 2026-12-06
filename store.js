@@ -260,9 +260,14 @@
     const fallback = "/assets/catalog-" + art + ".webp";
     const custom = row.image_url && !/^https:\/\/alsafa\.online\/assets\/catalog-(?:social|branding|web|video|marketing|print)\.webp(?:\?.*)?$/i.test(row.image_url);
     const concept = uniqueServiceArt(row);
-    const image = node("img", ""); image.src = custom ? row.image_url : (concept || row.image_url || fallback);
-    image.alt = text("نموذج تخيّلي توضيحي لخدمة ", "Illustrative concept for ") + label(row); image.loading = "lazy"; image.decoding = "async"; image.width = 1536; image.height = 1024;
-    image.addEventListener("error", () => { image.src = fallback; }, {once:true});
+    // Pexels stock photography, for service illustration rather than claims of completed work.
+    const photoIds = [15525898,8367791,38840595,9617887,7598073,33206540,8546658,11748185,6620968,4968672,9594430,6592356,8100060,33899322,40813002,36786131,37893943,6802994,7634159,5417639,4968504,6016365,5466250,12969403,34804005,38840587,196645,29509500,20251480,5926389,34069,36496927,37880101,34804016,4464482,17668838,34804019,34803966,3888149,30530419];
+    const photoId = photoIds[serviceArtwork[row.id]?.[0]];
+    const photo = photoId ? "https://images.pexels.com/photos/"+photoId+"/pexels-photo-"+photoId+".jpeg?auto=compress&cs=tinysrgb&w=960" : "";
+    const image = node("img", ""); image.referrerPolicy = "no-referrer";
+    image.src = custom ? row.image_url : (photo || concept || row.image_url || fallback);
+    image.alt = text("صورة توضيحية لخدمة ", "Illustrative image for ") + label(row); image.loading = "lazy"; image.decoding = "async"; image.width = 1536; image.height = 1024;
+    image.addEventListener("error", () => { image.src = concept || fallback; }, {once:true});
     return image;
   }
   function addService(id) {
