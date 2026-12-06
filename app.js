@@ -288,6 +288,7 @@ var T = {
     "chatPrivacy": "聊天使用 ElevenLabs。请勿分享敏感信息。"
   }
 };
+Object.assign(T.ar,{"n1":"من أنا","n2":"خدماتي","n6":"تواصل معي","kick":"صفا أبو صفا · مصمم ومطور","h1":"أصمّم الأفكار. وأطوّر التجارب.","hsub":"أجمع التصميم والبرمجة والتسويق لبناء هويات وتجارب رقمية واضحة ومؤثرة.","aT":"صفا أبو صفا — التصميم وتطوير المواقع","aboutName":"صفا أبو صفا","aP":"أنا صفا، مصمم جرافيك ومطور مواقع، أعمل على الجمع بين التفكير الإبداعي والحلول التقنية. أهتم بتصميم هوية واضحة وتجربة استخدام بسيطة تخدم هدف المشروع.","skillDesign":"Adobe Photoshop · Illustrator · Premiere Pro · After Effects · Canva · CapCut","skillWeb":"HTML · CSS · JavaScript · GitHub · Vercel · Supabase","skillAI":"ChatGPT · Kling AI · Higgsfield AI","process1":"نحدّد الهدف والجمهور والمتطلبات.","process2":"نحدد الاتجاه والخطوات.","process3":"نحوّل الفكرة إلى تصميم أو تجربة رقمية.","process4":"نراجع التفاصيل ونجري التعديلات.","process5":"نسلّم المخرجات المتفق عليها.","requestIntro":"صف مشروعك وأرسل طلبك من خلال النموذج."});Object.assign(T.en,{"n1":"About me","n2":"Services","n6":"Contact me","kick":"SAFA ABU SAFA · DESIGNER & DEVELOPER","h1":"I design ideas. I develop experiences.","hsub":"I combine design, development and marketing to build clear visual identities and digital experiences.","aT":"Safa Abu Safa — Design & web development","aboutName":"Safa Abu Safa","aP":"I'm Safa, a graphic designer and web developer combining creative thinking with technical solutions. I focus on clear visual identities and simple digital experiences that serve the project's goal.","skillDesign":"Adobe Photoshop · Illustrator · Premiere Pro · After Effects · Canva · CapCut","skillWeb":"HTML · CSS · JavaScript · GitHub · Vercel · Supabase","skillAI":"ChatGPT · Kling AI · Higgsfield AI","process1":"Define the goal, audience and requirements.","process2":"Choose the direction and plan the work.","process3":"Turn the idea into a design or digital experience.","process4":"Review details and refine the work.","process5":"Deliver the agreed assets.","requestIntro":"Describe your project and send a brief using the form."});
 (() => {
   const root = document.documentElement;
   const languageButtons = document.querySelectorAll(".lang button");
@@ -299,27 +300,11 @@ var T = {
   const themeButton = document.querySelector("#themeToggle");
   const isServicePage = root.dataset.page === "services";
 
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    const dark = theme === "dark";
-    const strings = T[root.lang];
-    themeButton.textContent = dark ? "☀" : "☾";
-    themeButton.title = dark ? strings.dayMode : strings.nightMode;
-    themeButton.setAttribute("aria-label", themeButton.title);
-    themeButton.setAttribute("aria-pressed", String(dark));
-    try {
-      localStorage.setItem("safa-theme", theme);
-    } catch {}
-  }
-
-  let savedTheme = "light";
-  try {
-    if (localStorage.getItem("safa-theme") === "dark") savedTheme = "dark";
-  } catch {}
-  themeButton.addEventListener("click", () => {
-    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-  });
-
+  function themeLabel(){const dark=root.dataset.theme==="dark",strings=T[root.lang]||T.ar;themeButton.textContent=dark?"☀":"☾";themeButton.title=dark?strings.dayMode:strings.nightMode;themeButton.setAttribute("aria-label",themeButton.title);themeButton.setAttribute("aria-pressed",String(dark))}
+  function setTheme(theme,persist=false){if(window.SafaTheme){if(persist)window.SafaTheme.set(theme);else window.SafaTheme.apply(theme)}else{root.dataset.theme=theme;if(persist)try{localStorage.setItem("safa-theme",theme)}catch{}}themeLabel()}
+  let savedTheme=window.SafaTheme?.current()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  themeButton.addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark",true));
+  new MutationObserver(themeLabel).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   function setLanguage(language) {
     const selected = language === "en" ? "en" : "ar";
     const strings = T[selected];
@@ -338,12 +323,10 @@ var T = {
       );
     });
     menu.setAttribute("aria-label", strings.menuLabel);
-    document.title = isServicePage
-      ? strings.detailTitle + " | " + strings.aT
-      : strings.aT + " | " + strings.topline;
-    document.querySelector('meta[name="description"]').content = isServicePage
-      ? strings.detailIntro
-      : strings.hsub;
+    const pages={services:{ar:"الخدمات",en:"Services"},work:{ar:"معرض الأعمال",en:"Selected work"},blog:{ar:"المدونة",en:"Journal"},project:{ar:"تفاصيل المشروع",en:"Project details"},videos:{ar:"معرض الفيديو",en:"Videos"}};
+    const page=pages[root.dataset.page];
+    document.title=page?page[selected]+" | AL SAFA":strings.aT+" | AL SAFA";
+    if(!page)document.querySelector('meta[name="description"]').content=strings.hsub;
     setTheme(root.dataset.theme || savedTheme);
     try {
       localStorage.setItem("safa-lang", selected);
@@ -399,40 +382,7 @@ var T = {
     );
   }
 
-  const welcome = document.querySelector("#welcome");
-  const brand = document.querySelector(".brand");
-  const directEntry = !location.hash || location.hash === "#home";
-  if (directEntry && typeof welcome?.showModal === "function") {
-    const reducedMotion = matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    welcome.showModal();
-    const timer = setTimeout(() => welcome.close(), reducedMotion ? 900 : 1900);
-
-    document.querySelector("#skipWelcome").addEventListener("click", () => {
-      welcome.close();
-      brand.focus({ preventScroll: true });
-    });
-    welcome.addEventListener("animationend", (event) => {
-      if (
-        event.target === welcome &&
-        event.animationName === "welcome-screen"
-      ) {
-        welcome.close();
-      }
-    });
-    welcome.addEventListener(
-      "close",
-      () => {
-        clearTimeout(timer);
-        brand.classList.add("brand-ready");
-      },
-      { once: true },
-    );
-  } else {
-    brand.classList.add("brand-ready");
-  }
-
+  document.querySelector(".brand")?.classList.add("brand-ready");
   const gallery = document.querySelector("#gallery");
   if (!gallery) return;
   const galleryImage = gallery.querySelector("img");
