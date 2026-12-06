@@ -189,13 +189,80 @@
     close.setAttribute("aria-label", text("إغلاق", "Close"));
     header.append(copy, close); return header;
   }
+
+  // Original, lightweight service-specific editorial illustrations; custom CMS uploads take precedence.
+  const serviceArtwork = Object.freeze({"5a07857f-f894-4953-9cd5-888b3c6fb8ee":[0,"POST DESIGN"],"a94ce5c7-7e4f-4eb8-b884-03df30ab52b4":[1,"12 POST PACK"],"67937f96-631c-4860-9c73-8491ce8fe216":[2,"CAROUSEL"],"9aada094-4b0f-4351-bca0-ad5f4f342ab9":[3,"LOGO DESIGN"],"701c226b-1480-4f8e-be6a-11d1299bd2e9":[4,"BRAND IDENTITY"],"02ccb20d-dac4-4656-9ec1-b5a4cee0f5e2":[5,"BRAND REFRESH"],"0609539d-c6a6-413b-864c-b4783a71eaa4":[6,"EDITABLE TEMPLATES"],"21a875e8-fca2-408c-a137-88dd956ae5c2":[7,"THUMBNAIL"],"d1764e5f-be9c-407c-8422-d133d8f8d524":[8,"BUSINESS CARD"],"422ef23e-cdda-45c2-88f1-262a58c8ccb3":[9,"BROCHURE"],"96c83564-e4f2-4e1a-8acb-23541b9551bc":[10,"PACKAGING"],"be4c9d54-acd4-4dc4-8f58-82a4d1b5480f":[11,"COMPANY PROFILE"],"2294ed67-002c-428a-a4da-8f71bf5450d8":[12,"REELS EDITING"],"113254b0-2bd2-41c2-b226-d54ca706455b":[13,"PROMO VIDEO"],"ffc3480e-66d7-4b06-af5d-019caf4d5ee6":[14,"MOTION GRAPHICS"],"957a46bd-6500-4457-8eaa-19304be9c0f5":[15,"LOGO ANIMATION"],"671dcf6b-f68a-4b32-bb98-cc00cdf7b6a7":[16,"AI VIDEO"],"58ef8db7-c995-47d3-91ef-5a356c3e78cf":[17,"4 REELS PACK"],"c418fbe5-9505-4bd2-806d-64d492d6b8f5":[18,"SOCIAL MANAGEMENT"],"89a5a3bb-f1ba-4de4-92a9-135ceeef064a":[19,"CONTENT PLAN"],"7185605c-dd88-4d73-aa84-a1cc38c9c2d9":[20,"SOCIAL COPY"],"3aa2f864-d5db-483a-9b29-dbc03d22144e":[21,"CAMPAIGN SETUP"],"437e03dd-842b-4699-8bfc-b97a83b75788":[22,"CAMPAIGN MANAGEMENT"],"06481350-463e-4de1-bc96-c8bc0882001e":[23,"SEO AUDIT"],"f0c08e0e-69bc-41cd-bc5f-d0e7003d2ec1":[24,"ON-PAGE SEO"],"fa5fb2a1-93ed-4cb4-b4fc-415a841d9f58":[25,"WEBSITE COPY"],"afc54de0-cf67-41ea-897f-6470ee6f337e":[26,"UI / UX"],"9cc67c34-70a2-4ef7-b5b7-3e0a0c597ce4":[27,"LANDING UI"],"bdd2b004-a7c4-435a-979e-a55629b515cd":[28,"UX REVIEW"],"48b15f9e-f580-414b-afa3-465eae21a812":[29,"MOBILE APP"],"7761629d-f5f2-4bcf-8186-6720ef06407b":[30,"DASHBOARD"],"440aece4-84f8-4a0d-b950-c7f191bb7480":[31,"LANDING BUILD"],"bad30f19-9699-42c8-8a34-55df9a0d78b0":[32,"WEB DEVELOPMENT"],"dbbac730-fc5d-4d51-8f89-c76bbe648a59":[33,"WEBSITE REDESIGN"],"9627c779-9b34-4ce9-98be-ff8dbb43264b":[34,"E-COMMERCE"],"9443bb2f-94f6-4832-92ee-8832284e1f8c":[35,"BOOKING SYSTEM"],"3ee84ff6-3504-4f72-befc-a3853f9c09f6":[36,"RESPONSIVE DESIGN"],"d14acc48-d0a4-4920-863e-7545568f822a":[37,"WEB MAINTENANCE"],"e4546d1b-d558-401a-8238-e4d19b0cd9ee":[38,"AUTOMATION"],"79a08b6c-9344-4da6-86e0-9143c6bb6c4e":[39,"AI ASSISTANT"]});
+  function uniqueServiceArt(row) {
+    const entry = serviceArtwork[row.id]; if (!entry) return "";
+    const [i, name] = entry;
+    const palettes = [["#F9B6A6","#261C38","#fff7ea"],["#DDD0FC","#30225A","#FDFBFF"],["#D9E7B7","#23392F","#FDFCF1"],["#F3CF75","#282B3D","#FFF8E3"],["#9BD9E7","#19384E","#F2FCFF"],["#EBC1DB","#472440","#FFF6FB"],["#B9C6FA","#242B64","#F5F7FF"],["#F4A182","#442B26","#FFF5E8"]];
+    const [bg, ink, paper] = palettes[i % palettes.length];
+    const r = (x,y,w,h,fill=paper,rx=12,stroke="none") => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+    const circle = (x,y,r,fill=ink) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+    const line = (x,y,w,fill=ink) => r(x,y,w,8,fill,4);
+    const play = (x,y) => '<path d="M'+(x-13)+' '+(y-20)+'l35 20-35 20z" fill="'+paper+'"/>';
+    const card = (x,y,w,h,k=0) => r(x,y,w,h,paper,14,ink)+r(x+13,y+13,w-26,h*.52,k%2?bg:ink,8)+circle(x+w*.68,y+h*.34,h*.12,k%2?ink:bg)+line(x+14,y+h*.72,w*.53)+line(x+14,y+h*.83,w*.33,bg);
+    const phone = (x,y,w=126,h=232,k=0) => r(x,y,w,h,ink,20)+r(x+8,y+11,w-16,h-22,paper,14)+r(x+16,y+32,w-32,h*.49,k%2?bg:ink,8)+circle(x+w*.6,y+h*.35,w*.18,k%2?ink:bg)+line(x+17,y+h*.72,w*.53)+line(x+17,y+h*.81,w*.38,bg);
+    const windowUI = (x,y,w=350,h=225,k=0) => r(x,y,w,h,paper,16,ink)+r(x,y,w,34,ink,12)+[0,1,2].map(j=>circle(x+18+j*14,y+17,4,bg)).join("")+r(x+16,y+50,w*.29,h-66,bg,8)+line(x+w*.36,y+61,w*.52)+line(x+w*.36,y+80,w*.38,bg)+r(x+w*.36,y+105,w*.58,h-122,k%2?bg:ink,8);
+    const bars = (x,y,w=270,h=150) => Array.from({length:6},(_,j)=>r(x+j*(w/6),y+h-(34+((j*37+i*19)%110)),w/8,34+((j*37+i*19)%110),j%2?bg:ink,5)).join("");
+    const grid = (x,y,cols,rows,w,h) => Array.from({length:cols*rows},(_,j)=>r(x+(j%cols)*(w+7),y+Math.floor(j/cols)*(h+7),w,h,j%3===0?ink:j%3===1?paper:bg,5,ink)).join("");
+    const symbol = (x,y,s=1) => '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0-74 64-37 64 37 0 74-64 37-64-37Z" fill="'+ink+'"/><path d="M0-44 38 22-38 22Z" fill="'+paper+'"/><circle cx="0" cy="8" r="10" fill="'+bg+'"/></g>';
+    const timeline = (x,y) => r(x,y,392,84,paper,10,ink)+[0,1,2].map((j)=>r(x+12+j*38,y+12,29,9,ink,3)).join("")+Array.from({length:7},(_,j)=>r(x+12+j*52,y+31,45,16,j%2?bg:ink,3)).join("")+Array.from({length:5},(_,j)=>r(x+12+j*73,y+53,65,15,j%2?ink:bg,3)).join("");
+    let scene="";
+    switch(i){
+      case 0: scene=card(166,71,210,237)+card(400,116,164,180,1);break;
+      case 1: scene=grid(184,74,4,3,108,77);break;
+      case 2: scene=[0,1,2].map(j=>card(145+j*153,95+j*13,146,183,j)).join("");break;
+      case 3: scene=symbol(400,190,1.65)+circle(200,270,22)+circle(600,110,22,paper);break;
+      case 4: scene=r(147,86,260,232,ink)+symbol(277,202,.85)+card(432,86,204,133,1)+r(432,234,98,84,paper)+r(538,234,98,84,bg,8,ink);break;
+      case 5: scene=symbol(236,192,1.05)+'<path d="M330 192h120l-25-25m25 25-25 25" fill="none" stroke="'+ink+'" stroke-width="9"/>'+symbol(550,192,1.3);break;
+      case 6: scene=windowUI(156,87,488,245,1)+grid(357,195,3,2,73,52);break;
+      case 7: scene=r(142,84,516,258,ink,18)+circle(300,202,81,bg)+r(410,144,174,33,paper,5)+r(410,191,125,28,paper,5)+play(608,294);break;
+      case 8: scene='<g transform="rotate(-10 400 220)">'+r(188,104,292,166,ink,9)+symbol(334,185,.52)+r(327,197,292,166,paper,9,ink)+line(350,232,157)+line(350,260,105,bg)+line(350,292,190)+'</g>';break;
+      case 9: scene=r(170,72,230,270,paper,5,ink)+r(400,72,230,270,ink,5)+r(190,94,188,98,bg,3)+[0,1,2,3].map(j=>line(190,210+j*24,160-j*18)).join("")+symbol(515,204,1);break;
+      case 10: scene=r(238,130,130,213,ink,8)+r(250,148,105,117,paper,3)+symbol(302,205,.45)+r(415,80,146,263,paper,17,ink)+r(429,155,118,101,bg,6)+symbol(488,205,.48);break;
+      case 11: scene=r(180,82,214,250,ink,5)+symbol(286,189,.75)+r(406,82,214,250,paper,5,ink)+line(430,110,160)+bars(430,150,168,130);break;
+      case 12: scene=phone(226,65,148,274)+timeline(395,221)+r(399,77,227,127,ink)+play(512,140);break;
+      case 13: scene=r(168,70,464,207,ink)+circle(400,170,50,bg)+play(400,170)+timeline(205,285);break;
+      case 14: scene=[0,1,2,3].map(j=>circle(215+j*122,190+(j%2)*30,55+j*4,j%2?paper:ink)).join("")+'<path d="M155 286Q350 52 650 270" fill="none" stroke="'+ink+'" stroke-width="5" stroke-dasharray="10 13"/>';break;
+      case 15: scene=[0,1,2].map(j=>symbol(210+j*190,200,.56+j*.3)).join("")+line(180,315,440);break;
+      case 16: scene=r(178,80,444,242,ink,18)+circle(330,202,85,bg)+circle(450,184,60,paper)+symbol(536,230,.62)+play(400,205);break;
+      case 17: scene=[0,1,2,3].map(j=>phone(124+j*145,89+(j%2)*15,128,236,j)).join("");break;
+      case 18: scene=windowUI(160,75,480,254,1)+bars(355,168,246,124);break;
+      case 19: scene=r(180,72,440,268,paper,15,ink)+r(180,72,440,49,ink,12)+grid(207,145,7,4,47,36);break;
+      case 20: scene=r(176,80,448,253,paper,16,ink)+[0,1,2,3,4].map(j=>line(210,123+j*36,310-(j%3)*43)).join("")+circle(580,284,29,bg);break;
+      case 21: scene=[104,73,39].map((v,j)=>'<circle cx="400" cy="200" r="'+v+'" fill="'+(j%2?paper:ink)+'"/>').join("")+'<path d="M400 200l126-116" stroke="'+bg+'" stroke-width="12"/>'+circle(400,200,12,bg);break;
+      case 22: scene=r(160,75,480,260,paper,14,ink)+line(188,105,180)+bars(201,165,370,140);break;
+      case 23: scene=windowUI(150,90,345,222,1)+'<circle cx="535" cy="205" r="83" fill="none" stroke="'+ink+'" stroke-width="17"/><path d="M595 270l64 64" stroke="'+ink+'" stroke-width="22" stroke-linecap="round"/>';break;
+      case 24: scene=windowUI(154,83,492,251)+[0,1,2].map(j=>circle(580,151+j*56,15,bg)).join("");break;
+      case 25: scene=r(180,82,440,250,paper,8,ink)+r(205,105,140,90,bg,5)+[0,1,2,3,4].map(j=>line(j<3?368:205,120+j*35,j<3?180-j*15:340)).join("");break;
+      case 26: scene=windowUI(150,75,351,245)+phone(505,107,125,225,1);break;
+      case 27: scene=windowUI(178,74,444,267,1)+r(365,132,213,70,ink,8)+line(378,230,165);break;
+      case 28: scene=windowUI(150,84,365,244,1)+[0,1,2].map(j=>circle(560,130+j*72,26,ink)).join("")+circle(560,130,10,bg);break;
+      case 29: scene=phone(208,76,138,252)+phone(365,55,150,275,1)+phone(526,103,113,216);break;
+      case 30: scene=windowUI(152,69,496,267,1)+bars(352,178,249,123);break;
+      case 31: scene=windowUI(163,73,474,253)+r(385,156,200,133,ink,7)+'<path d="M455 192l-26 24 26 24m65-48 26 24-26 24m-28-53-18 58" fill="none" stroke="'+paper+'" stroke-width="8"/>';break;
+      case 32: scene=windowUI(120,80,416,250,1)+phone(550,122,120,216);break;
+      case 33: scene=windowUI(118,94,244,196)+windowUI(439,74,244,246,1)+'<path d="M375 190h48l-14-14m14 14-14 14" fill="none" stroke="'+ink+'" stroke-width="6"/>';break;
+      case 34: scene=windowUI(141,71,518,265,1)+grid(348,180,3,2,88,55);break;
+      case 35: scene=r(170,79,460,255,paper,14,ink)+r(170,79,460,43,ink,10)+grid(199,149,7,4,49,33)+circle(427,209,13,bg);break;
+      case 36: scene=windowUI(125,79,402,244)+phone(549,112,117,220,1);break;
+      case 37: scene=windowUI(161,78,478,253,1)+circle(517,222,69,ink)+'<path d="M490 222l20 20 38-48" stroke="'+paper+'" stroke-width="12" stroke-linecap="round" fill="none"/>';break;
+      case 38: scene=[0,1,2,3].map(j=>r(135+j*139,150+(j%2)*34,102,80,j%2?paper:ink,14,ink)).join("")+'<path d="M237 190H274m102 34h37m102-34h37" stroke="'+ink+'" stroke-width="8" stroke-dasharray="8 6"/>';break;
+      case 39: scene=r(174,84,452,249,paper,20,ink)+r(203,112,261,60,ink,24)+r(329,194,266,60,bg,24)+r(203,274,195,33,ink,14)+[0,1,2].map(j=>circle(224+j*15,290,4,paper)).join("");break;
+    }
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520"><rect width="800" height="520" fill="'+bg+'"/><circle cx="730" cy="30" r="155" fill="'+paper+'" opacity=".28"/><circle cx="50" cy="402" r="138" fill="'+paper+'" opacity=".22"/><path d="M42 43h716M42 402h716" stroke="'+ink+'" stroke-opacity=".35"/><text x="43" y="31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="'+ink+'" letter-spacing="2">AL SAFA / STUDIO</text><text x="756" y="31" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="'+ink+'">'+String(i+1).padStart(2,"0")+' / 40</text>'+scene+'<text x="43" y="463" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-1" fill="'+ink+'">'+name+'</text><text x="45" y="490" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="'+ink+'">ILLUSTRATIVE SERVICE CONCEPT</text></svg>';
+    return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  }
   function serviceImage(row) {
     const title = [row.title, row.title_en].join(" ");
     const art = /social|سوشيال|كاروسيل|Canva|مصغرة/i.test(title) ? "social" : /identity|هويات|هوية|شعار/i.test(title) ? "branding" : ({design:"branding",web:"web",video:"video",marketing:"marketing",print:"print",other:"web"})[row.category];
     const fallback = "/assets/catalog-" + art + ".webp";
-    const image = node("img", ""); image.src = row.image_url || fallback;
+    const custom = row.image_url && !/^https:\/\/alsafa\.online\/assets\/catalog-(?:social|branding|web|video|marketing|print)\.webp(?:\?.*)?$/i.test(row.image_url);
+    const concept = uniqueServiceArt(row);
+    const image = node("img", ""); image.src = custom ? row.image_url : (concept || row.image_url || fallback);
     image.alt = text("نموذج تخيّلي توضيحي لخدمة ", "Illustrative concept for ") + label(row); image.loading = "lazy"; image.decoding = "async"; image.width = 1536; image.height = 1024;
-    if (row.image_url) image.addEventListener("error", () => { image.src = fallback; image.alt = ""; }, {once:true});
+    image.addEventListener("error", () => { image.src = fallback; }, {once:true});
     return image;
   }
   function addService(id) {
