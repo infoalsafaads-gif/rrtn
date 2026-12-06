@@ -289,14 +289,16 @@ domTest("The cart displays separate same-currency monthly and one-time subtotals
   h.w.document.documentElement.lang='en';
   h.click('[data-add-service="once"]'); h.click('[data-add-service="monthly"]'); h.click('[data-cart-open]');
   await waitFor(()=>h.w.document.querySelector('#cartDialog').textContent.includes('Monthly services'));
-  const lines=[...h.w.document.querySelectorAll('#cartDialog .cart-total-line')];
+  const lines=[...h.w.document.querySelectorAll('#cartDialog .cart-total-line:not(.cart-initial-total)')];
   assert.equal(lines.length,2);
   assert.match(lines[0].textContent,/One-time services.*200/);
   assert.match(lines[1].textContent,/Monthly services.*300.*\/ month/);
   assert.ok(!lines.some(line=>line.textContent.includes('500')));
+  assert.match(h.w.document.querySelector('#cartDialog .cart-initial-total').textContent,/Initial total \(includes one month\).*From.*500/);
   assert.match(h.w.document.querySelector('#cartDialog').textContent,/no subscription or automatic renewal/);
   await h.checkout();
-  assert.equal(h.w.document.querySelectorAll('#checkoutDialog .cart-total-line').length,2);
+  assert.equal(h.w.document.querySelectorAll('#checkoutDialog .cart-total-line:not(.cart-initial-total)').length,2);
+  assert.match(h.w.document.querySelector('#checkoutDialog .cart-initial-total').textContent,/includes one month.*500/);
   assert.equal(h.w.document.querySelector('#checkout-details').maxLength,2000);
 });
 
