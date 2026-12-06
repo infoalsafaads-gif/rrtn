@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const MAX_ITEMS = 10, MAX_QUANTITY = 99, STORAGE_KEY = "safa.service-cart.v1";
+  const MAX_ITEMS = 50, MAX_QUANTITY = 99, STORAGE_KEY = "safa.service-cart.v1";
   const CATEGORIES = ["design", "web", "video", "marketing", "print", "other"];
   const CURRENCIES = ["ILS", "USD", "SAR"];
   const normalizeDigits = value => String(value || "").replace(/[٠-٩۰-۹]/g, ch => String("٠١٢٣٤٥٦٧٨٩".includes(ch) ? "٠١٢٣٤٥٦٧٨٩".indexOf(ch) : "۰۱۲۳۴۵۶۷۸۹".indexOf(ch)));
@@ -22,6 +22,7 @@
       category: CATEGORIES.includes(row.category) ? row.category : inferred,
       price: mode === "quote" ? null : price, pricing_mode: mode,
       currency: CURRENCIES.includes(row.currency) ? row.currency : "ILS",
+      billing_period: row.billing_period === "monthly" ? "monthly" : "one_time",
       delivery_days: Number.isInteger(Number(row.delivery_days)) && Number(row.delivery_days) >= 1 && Number(row.delivery_days) <= 365 ? Number(row.delivery_days) : null,
       image_url: validHTTPS(row.image_url), sort_order: Number(row.sort_order) || 0
     };
@@ -54,12 +55,14 @@
       const service = item.service;
       if (service.pricing_mode === "quote" || service.price === null) { quoteCount += item.quantity; continue; }
       if (service.pricing_mode === "from") fromCount += item.quantity;
-      const group = groups.get(service.currency) || {currency:service.currency, minor:0, hasFrom:false};
+      const period = service.billing_period === "monthly" ? "monthly" : "one_time";
+      const groupKey = service.currency + ":" + period;
+      const group = groups.get(groupKey) || {currency:service.currency, billing_period:period, minor:0, hasFrom:false};
       group.minor += Math.round(service.price * 100) * item.quantity;
       group.hasFrom ||= service.pricing_mode === "from";
-      groups.set(service.currency, group);
+      groups.set(groupKey, group);
     }
-    return {groups:[...groups.values()].map(x => ({currency:x.currency, amount:x.minor / 100, hasFrom:x.hasFrom})), quoteCount, fromCount, quantity};
+    return {groups:[...groups.values()].map(x => ({currency:x.currency, billing_period:x.billing_period, amount:x.minor / 100, hasFrom:x.hasFrom})), quoteCount, fromCount, quantity};
   }
 
   function orderMetadata(items) {
@@ -77,11 +80,12 @@
     if (email && (email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) throw Error("email");
     if (company.length > 120) throw Error("company");
     if (!Array.isArray(items) || items.length < 1 || items.length > MAX_ITEMS || new Set(items.map(x => x.id)).size !== items.length || items.some(x => !x.service || !Number.isInteger(x.quantity) || x.quantity < 1 || x.quantity > MAX_QUANTITY)) throw Error("cart");
-    const services = items.map(item => item.service.title.slice(0, 150) + " × " + item.quantity);
-    const details = notes + orderMetadata(items);
-    if (details.length > 2000 || JSON.stringify(services).length > 2000) throw Error("details");
+    const details = notes || "طلب خدمات من المتجر / Service store request.";
+    if (details.length > 2000) throw Error("details");
+    const order_items = items.map(({id:service_id,quantity,service}) => ({service_id,quantity,unit_price:service.price,currency:service.currency,pricing_mode:service.pricing_mode,billing_period:service.billing_period || "one_time"}));
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw Error("reference");
-    return {id, name, phone, email:email || null, company:company || null, details, services, status:"new"};
+    // The server binds the customer and status and reconstructs names and totals.
+    return {id, name, phone, email:email || null, company:company || null, details, services:[], order_items};
   }
 
   const core = {normalizeDigits, normalizePhone, normalizeSearch, validHTTPS, normalizeService, normalizeCart, cartItems, totalsFor, orderMetadata, buildRequest, MAX_ITEMS, MAX_QUANTITY, STORAGE_KEY};
@@ -102,9 +106,9 @@
   const money = (amount, currency) => new Intl.NumberFormat(english() ? "en" : "ar", {style:"currency", currency, maximumFractionDigits:2}).format(amount);
   const node = (tag, className, value) => { const item = document.createElement(tag); if (className) item.className = className; if (value !== undefined) item.textContent = value; return item; };
   const button = (title, className, action) => { const item = node("button", className, title); item.type = "button"; if (action) item.addEventListener("click", action); return item; };
-  const priceLabel = row => row.pricing_mode === "quote" ? text("حسب تفاصيل مشروعك", "Quoted for your project") : (row.pricing_mode === "from" ? text("يبدأ من ", "From ") : "") + money(row.price, row.currency);
+  const priceLabel = row => (row.pricing_mode === "quote" ? text("حسب تفاصيل مشروعك", "Quoted for your project") : (row.pricing_mode === "from" ? text("يبدأ من ", "From ") : "") + money(row.price, row.currency)) + (row.billing_period === "monthly" ? text(" / شهر", " / month") : "");
   const currentItems = () => cartItems(state.cart, state.catalog);
-  const priceSignature = row => JSON.stringify([row.price, row.pricing_mode, row.currency]);
+  const priceSignature = row => JSON.stringify([row.price, row.pricing_mode, row.currency, row.billing_period]);
   const state = {catalog:[], cart:[], category:"all", query:"", loaded:false, loading:true, loadError:false, cartNotice:"", refreshing:false, sending:false, draft:{}, attempt:null, selectedService:null};
   try { state.cart = normalizeCart(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")); } catch { state.cart = []; }
 
@@ -187,10 +191,10 @@
   }
   function serviceImage(row) {
     const title = [row.title, row.title_en].join(" ");
-    const art = /UI\/UX|واجهات|تجربة المستخدم/i.test(title) ? "ui" : /identity|هويات|هوية/i.test(title) ? "brand" : row.category;
-    const fallback = "/assets/service-" + art + ".svg";
+    const art = /social|سوشيال|كاروسيل|Canva|مصغرة/i.test(title) ? "social" : /identity|هويات|هوية|شعار/i.test(title) ? "branding" : ({design:"branding",web:"web",video:"video",marketing:"marketing",print:"print",other:"web"})[row.category];
+    const fallback = "/assets/catalog-" + art + ".webp";
     const image = node("img", ""); image.src = row.image_url || fallback;
-    image.alt = row.image_url ? label(row) : ""; image.loading = "lazy"; image.decoding = "async"; image.width = 640; image.height = 480;
+    image.alt = text("نموذج تخيّلي توضيحي لخدمة ", "Illustrative concept for ") + label(row); image.loading = "lazy"; image.decoding = "async"; image.width = 1536; image.height = 1024;
     if (row.image_url) image.addEventListener("error", () => { image.src = fallback; image.alt = ""; }, {once:true});
     return image;
   }
@@ -198,7 +202,7 @@
     if (state.sending || state.refreshing) return;
     if (!state.catalog.some(row => row.id === id)) return;
     const item = state.cart.find(row => row.id === id);
-    if (!item && state.cart.length >= MAX_ITEMS) { announce(text("يمكن جمع 10 خدمات مختلفة في الطلب الواحد.", "You can select up to 10 different services per request.")); return; }
+    if (!item && state.cart.length >= MAX_ITEMS) { announce(text("يمكن جمع 50 خدمة مختلفة في الطلب الواحد.", "You can select up to 50 different services per request.")); return; }
     if (item?.quantity >= MAX_QUANTITY) { announce(text("الحد الأقصى 99 وحدة من كل خدمة.", "The maximum is 99 units per service.")); return; }
     if (item) item.quantity++; else state.cart.push({id, quantity:1});
     state.cartNotice = ""; persist(); renderCatalog();
@@ -208,6 +212,7 @@
   function serviceCard(row) {
     const card = node("article", "service-card"); card.dataset.category = row.category; card.dataset.serviceId = row.id;
     const cover = button("", "service-cover", () => openService(row.id)); cover.dataset.serviceControl = "cover"; cover.setAttribute("aria-label", text("تفاصيل ", "Details for ") + label(row)); cover.append(serviceImage(row));
+    cover.append(node("span", "concept-badge", text("نموذج توضيحي", "Illustrative concept")));
     const body = node("div", "service-body");
     body.append(node("span", "service-category", categoryLabel(row.category)), node("h3", "", label(row)), node("p", "service-description", description(row)));
     const price = node("div", "service-price", priceLabel(row));
@@ -267,11 +272,21 @@
     if (totals.groups.length) {
       box.append(node("h3", "", title));
       for (const group of totals.groups) {
-        const line = node("div", "cart-total-line"); line.append(node("span", "", group.currency), node("bdi", "", (group.hasFrom ? text("من ", "From ") : "") + money(group.amount, group.currency))); box.append(line);
+        const line = node("div", "cart-total-line"); line.append(node("span", "", group.billing_period === "monthly" ? text("خدمات شهرية", "Monthly services") : text("خدمات لمرة واحدة", "One-time services")), node("bdi", "", (group.hasFrom ? text("من ", "From ") : "") + money(group.amount, group.currency) + (group.billing_period === "monthly" ? text(" / شهر", " / month") : ""))); box.append(line);
       }
     }
     if (totals.quoteCount) box.append(node("p", "cart-quote-note", totals.groups.length ? text("تُضاف تكلفة الخدمات التي تحتاج تسعيراً بعد مراجعة التفاصيل.", "Services requiring a quote are priced after reviewing your brief.") : text("السعر يتحدد حسب تفاصيل مشروعك.", "Your quote depends on the project details.")));
-    if (totals.groups.length > 1) box.append(node("p", "cart-currency-note", text("كل عملة معروضة منفصلة؛ لا يتم تحويل العملات.", "Each currency is shown separately; no currency conversion is applied.")));
+    if (new Set(totals.groups.map(group => group.currency)).size > 1) box.append(node("p", "cart-currency-note", text("كل عملة معروضة منفصلة؛ لا يتم تحويل العملات.", "Each currency is shown separately; no currency conversion is applied.")));
+    for (const currency of new Set(totals.groups.map(group => group.currency))) {
+      const priced = totals.groups.filter(group => group.currency === currency);
+      if (priced.some(group => group.billing_period === "monthly") && priced.some(group => group.billing_period === "one_time")) {
+        const initial = priced.reduce((sum, group) => sum + Math.round(group.amount * 100), 0) / 100;
+        const line = node("div", "cart-total-line cart-initial-total");
+        line.append(node("span", "", text("إجمالي البداية (يشمل شهرًا واحدًا)", "Initial total (includes one month)")), node("bdi", "", (priced.some(group => group.hasFrom) ? text("من ", "From ") : "") + money(initial, currency)));
+        box.append(line);
+      }
+    }
+    if (totals.groups.some(group => group.billing_period === "monthly")) box.append(node("p", "cart-currency-note", text("المبلغ الشهري منفصل عن تكلفة الخدمات لمرة واحدة. لا يبدأ اشتراك أو تجديد تلقائي من هذا الطلب.", "Monthly fees are separate from one-time services. This request starts no subscription or automatic renewal.")));
     box.append(node("p", "cart-note", text("هذا طلب عرض سعر. أؤكد معك التفاصيل والسعر النهائي قبل التنفيذ، ولا يتم الدفع هنا.", "This is a quote request. I confirm the scope and final price with you before work starts. No payment is taken here.")));
     return box;
   }
@@ -320,7 +335,7 @@
 
   async function fetchCatalog() {
     const basic = "id,title,title_en,description,description_en,is_active,personal_visible,sort_order";
-    const extended = basic + ",category,price,pricing_mode,currency,delivery_days,image_url";
+    const extended = basic + ",category,price,pricing_mode,currency,billing_period,delivery_days,image_url";
     const request = async fields => {
       const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
       try {
@@ -341,6 +356,7 @@
     const removed = state.cart.filter(item => !next.has(item.id));
     const changed = state.cart.filter(item => previous.has(item.id) && next.has(item.id) && priceSignature(previous.get(item.id)) !== priceSignature(next.get(item.id)));
     state.catalog = rows; state.cart = state.cart.filter(item => next.has(item.id)); state.loaded = true; state.loadError = false;
+    document.dispatchEvent(new CustomEvent("safa:catalog", {detail:{count:rows.length}}));
     if (removed.length) state.cartNotice = text("بعض الخدمات لم تعد متاحة وأُزيلت من السلة. راجع اختياراتك قبل المتابعة.", "Some services are no longer available and were removed. Review your selection before continuing.");
     else if (changed.length) state.cartNotice = text("تغيّرت أسعار بعض الخدمات. الأسعار الحالية ظاهرة في السلة؛ راجعها قبل المتابعة.", "Some service prices have changed. Review the current prices before continuing.");
     persist(); renderCatalog(); if (cartDialog.open) renderCart();
@@ -370,19 +386,25 @@
   }
   function checkoutForm() {
     const items = currentItems();
+    const profile = window.SafaAuth?.getState().profile;
+    if (profile) for (const [field,value] of Object.entries({name:profile.full_name,phone:profile.contact_phone || profile.phone,email:profile.email,company:profile.company})) if (!state.draft[field] && value) state.draft[field] = value;
     checkoutDialog.replaceChildren(dialogHead(checkoutDialog, text("احكِ لي عن مشروعك", "Tell me about your project"), text("خطوة أخيرة لطلب عرض سعر يناسبك.", "One last step to request your project quote.")));
     const body = node("div", "dialog-body checkout-body"), summary = node("aside", "checkout-summary");
     summary.append(node("h3", "", text("خدماتك المختارة", "Your selected services")));
+    const accountNotice = node("div", "checkout-account-note");
+    if (window.SafaAuth?.getState().user) accountNotice.textContent = text("سيظهر هذا الطلب في حسابك لمتابعة حالته.", "This request will appear in your account so you can follow its status.");
+    else { const link = node("a", "text-link", text("سجّل دخولك لتتابع طلباتك", "Sign in to track your requests")); link.href = "/account/?next=" + encodeURIComponent(location.pathname + "?cart=1"); accountNotice.append(link,node("p","",text("أو أكمل كزائر. اختيارات السلة محفوظة أثناء تسجيل الدخول.","Or continue as a guest. Your cart stays saved while you sign in."))); }
+    summary.append(accountNotice);
     const list = node("ul", "checkout-services"); items.forEach(item => list.append(node("li", "", label(item.service) + " × " + item.quantity))); summary.append(list, drawTotals(items));
     const form = node("form", "checkout-form"); form.id = "storeCheckoutForm"; form.noValidate = true;
     formField(form, "name", text("اسمك *", "Your name *"), "text", 100, true);
     formField(form, "phone", text("رقم الهاتف / واتساب *", "Phone / WhatsApp *"), "tel", 25, true);
     formField(form, "email", text("البريد الإلكتروني (اختياري)", "Email (optional)"), "email", 150);
     formField(form, "company", text("اسم المشروع / الشركة (اختياري)", "Project / company (optional)"), "text", 120);
-    const remaining = Math.max(0, 2000 - orderMetadata(items).length);
+    const remaining = 2000;
     const notes = formField(form, "details", text("احكِ لي عن فكرتك (اختياري)", "Tell me about your idea (optional)"), "textarea", remaining);
     notes.placeholder = text("ما الفكرة؟ لمن موجّهة؟ وإذا كان لديك موعد مفضّل، أخبرني عنه.", "What are you creating, who is it for, and do you have a preferred deadline?");
-    const privacy = node("p", "checkout-privacy form-field-wide", text("تصلني بيانات التواصل وتفاصيل طلبك لأرد عليك. لا تُحفظ بيانات التواصل في متصفحك.", "I receive your contact details and request so I can respond. Contact details are not saved in your browser."));
+    const privacy = node("p", "checkout-privacy form-field-wide", text("تظهر بيانات التواصل والخدمات والتفاصيل لإدارة الصفا لمتابعة طلبك. عند تسجيل الدخول يرتبط الطلب بحسابك.", "Your contact details, selected services and brief are shared with AL SAFA administration to follow up. Signed-in requests are linked to your account."));
     const error = node("p", "store-status store-error form-field-wide"); error.id = "storeCheckoutError"; error.setAttribute("role", "alert"); error.hidden = true;
     const action = node("div", "checkout-actions form-field-wide");
     const submit = node("button", "btn btn-primary", text("أرسل طلب عرض السعر", "Send quote request")); submit.type = "submit";
@@ -412,7 +434,7 @@
       email:["أدخل بريداً إلكترونياً صحيحاً أو اتركه فارغاً.", "Enter a valid email address or leave it blank."],
       company:["اسم المشروع يجب ألا يتجاوز 120 حرفاً.", "The project name must be 120 characters or fewer."],
       details:["التفاصيل طويلة. اختصرها قليلاً حتى تتسع مع ملخص الخدمات.", "Please shorten your notes so they fit with the service summary."],
-      cart:["راجع السلة واختر من 1 إلى 10 خدمات مختلفة.", "Review your cart and choose 1–10 different services."],
+      cart:["راجع السلة واختر من 1 إلى 50 خدمة مختلفة.", "Review your cart and choose 1–50 different services."],
       reference:["تعذر تجهيز مرجع الطلب. حدّث الصفحة وحاول مجدداً.", "A request reference could not be prepared. Refresh and try again."]
     };
     return text(...(messages[code] || messages.cart));
@@ -431,6 +453,7 @@
   }
   async function submitRequest(event) {
     event.preventDefault(); if (state.sending) return;
+    const formCustomer = window.SafaAuth?.getState().user?.id || null;
     const form = event.currentTarget, error = $("#storeCheckoutError"); error.hidden = true;
     state.draft = fieldsFromForm(form);
     let payload;
@@ -455,11 +478,18 @@
       }
       // Rebuild from the freshly verified catalog, without silently accepting changed prices.
       payload = buildRequest(state.draft, currentItems(), state.attempt.id);
+      await window.SafaAuth?.ready;
+      const expectedCustomer = window.SafaAuth?.getState().user?.id;
+      if ((expectedCustomer || null) !== formCustomer) throw Object.assign(Error("session"),{code:"auth_session"});
+      const token = await window.SafaAuth?.getAccessToken();
+      if ((window.SafaAuth?.getState().user?.id || null) !== (expectedCustomer || null) || (expectedCustomer && !token) || (!expectedCustomer && token)) throw Object.assign(Error("session"),{code:"auth_session"});
+      const headers = {apikey:PUBLIC_KEY, "Content-Type":"application/json", Prefer:"return=minimal"};
+      if (token) headers.Authorization = "Bearer " + token;
       const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000);
       let response;
       try {
         posted = true;
-        response = await fetch(API + "service_requests", {method:"POST", headers:{apikey:PUBLIC_KEY, "Content-Type":"application/json", Prefer:"return=minimal"}, body:JSON.stringify(payload), signal:controller.signal});
+        response = await fetch(API + "service_requests", {method:"POST", headers, body:JSON.stringify(payload), signal:controller.signal});
       } finally { clearTimeout(timer); }
       if (!response.ok) {
         if (response.status === 409 && state.attempt.ambiguous) {
@@ -468,11 +498,12 @@
         }
         posted = false; throw Error("submit");
       }
+      if ((window.SafaAuth?.getState().user?.id || null) !== formCustomer) return;
       state.cart = []; state.draft = {}; state.attempt = null; state.cartNotice = ""; persist(); renderCatalog();
       showReceipt(payload.id);
-    } catch {
+    } catch (failure) {
       if (posted && state.attempt) state.attempt.ambiguous = true;
-      error.textContent = posted ? text("تعذر التأكد من وصول الطلب بسبب الاتصال. اختياراتك محفوظة؛ إعادة المحاولة تستخدم المرجع نفسه لتجنّب التكرار.", "The connection ended before receipt could be confirmed. Your selection is saved; retrying uses the same reference to avoid duplicates.") : text("تعذر إرسال الطلب حالياً. السلة والتفاصيل ما زالت محفوظة؛ حاول مجدداً أو تواصل معي.", "The request could not be sent. Your cart and details are retained; please try again or contact me."); error.hidden = false;
+      error.textContent = failure?.code === "auth_session" ? text("انتهت جلسة حسابك. سجّل دخولك مجددًا ثم أرسل طلبك؛ السلة محفوظة.","Your account session ended. Sign in again to send this request; your cart is saved.") : posted ? text("تعذر التأكد من وصول الطلب بسبب الاتصال. اختياراتك محفوظة؛ إعادة المحاولة تستخدم المرجع نفسه لتجنّب التكرار.", "The connection ended before receipt could be confirmed. Your selection is saved; retrying uses the same reference to avoid duplicates.") : text("تعذر إرسال الطلب حالياً. السلة والتفاصيل ما زالت محفوظة؛ حاول مجدداً أو تواصل معي.", "The request could not be sent. Your cart and details are retained; please try again or contact me."); error.hidden = false;
     } finally { state.sending = false; if (form.isConnected) setFormBusy(form, false); }
   }
   function showReceipt(id) {
@@ -485,12 +516,22 @@
     const contactURL = () => { const number = normalizePhone(window.SafaConfig?.whatsapp_number || "972594753699").replace(/^\+/, ""); return "https://wa.me/" + (/^\d{7,15}$/.test(number) ? number : "972594753699") + "?text=" + encodeURIComponent(text("مرحباً، أتابع طلب عرض السعر ", "Hello, I am following up on quote request ") + reference); };
     contact.href = contactURL(); contact.addEventListener("click", () => { contact.href = contactURL(); });
     body.append(contact, button(text("العودة للموقع", "Back to the site"), "btn btn-primary", () => checkoutDialog.close())); checkoutDialog.append(body);
+    if (window.SafaAuth?.getState().user) { const account = node("a", "btn btn-secondary", text("متابعة طلباتي", "View my requests")); account.href = "/account/#requests"; body.append(account); }
     checkoutDialog.querySelector(".dialog-close")?.focus();
   }
 
   document.addEventListener("click", event => {
     const trigger = event.target.closest("[data-cart-open]"); if (trigger) { event.preventDefault(); openCart(); }
     const detail = event.target.closest("[data-service-open]"); if (detail) { event.preventDefault(); openService(detail.dataset.serviceOpen); }
+  });
+  let previousCustomer = window.SafaAuth?.getState().user?.id || null;
+  document.addEventListener("safa:auth", event => {
+    const id = event.detail?.user?.id || null;
+    if (id !== previousCustomer) {
+      state.draft = {}; state.attempt = null;
+      if (checkoutDialog.open) { checkoutDialog.close(); checkoutDialog.replaceChildren(); }
+    }
+    previousCustomer = id;
   });
   $("#serviceSearch")?.addEventListener("input", event => { state.query = event.target.value; renderCatalog(); });
   window.addEventListener("storage", event => {
@@ -506,7 +547,7 @@
     if (checkoutDialog.open && $("#storeCheckoutForm") && !state.sending) { rememberDraft(); checkoutForm(); }
   }).observe(documentRoot, {attributes:true, attributeFilter:["lang"]});
 
-  window.SafaStore = Object.freeze({openCart, openService, addService, refresh:loadInitial, getCart:() => state.cart.map(item => ({...item}))});
+  window.SafaStore = Object.freeze({openCart, openService, addService, refresh:loadInitial, getCart:() => state.cart.map(item => ({...item})), getCatalog:() => state.catalog.map(item => ({...item})), getAssistantContext:() => ({catalog_loaded:state.loaded,services:state.catalog.map(({id,title,title_en,description,price,currency,pricing_mode,billing_period})=>({id,title,title_en,description,price,currency,pricing_mode,billing_period})),cart:state.cart.map(item=>({...item})),totals:totalsFor(currentItems()),notice:"Prices are estimates and require scope confirmation. Monthly fees are separate. Never invent discounts, availability or final approval."})});
   updateBadges();
-  loadInitial();
+  loadInitial().then(() => { if (new URLSearchParams(location.search).get("cart") === "1") openCart(); });
 })();

@@ -1,0 +1,1350 @@
+{
+  "schema_version": 2,
+  "researched_at": "2026-12-06",
+  "currency": "ILS",
+  "status": "reviewed_live_catalog_preserving_40_existing_services",
+  "pricing_disclaimer_ar": "أسعار استرشادية تبدأ من القيم الموضحة للنطاق المبيّن. روجعت بالاستناد إلى عروض منشورة ومقارنة نطاق العمل، وليست متوسطاً إحصائياً للسوق. يثبت السعر النهائي والنطاق ومدة التنفيذ وأي ضرائب واجبة في عرض السعر قبل البدء.",
+  "pricing_disclaimer_en": "Indicative starting prices for the stated scope, reviewed using published offers and scope comparisons; they are not a statistical market average. Final price, scope, delivery and applicable taxes are confirmed in the quote before work starts.",
+  "billing_policy": {
+    "monthly_items": [
+      "paid-campaign-management-monthly",
+      "social-management-monthly",
+      "website-care-monthly"
+    ],
+    "monthly_ar": "الخدمات الشهرية تعرض لكل شهر خدمة ويجري تجديدها بالاتفاق. طلب عرض السعر لا يبدأ اشتراكاً أو خصماً تلقائياً.",
+    "monthly_en": "Monthly services are priced per service month and renewed by agreement. Requesting a quote does not start a subscription or automatic charge.",
+    "cart_ar": "اعرض إجمالي خدمات المرة الواحدة مستقلاً عن إجمالي الخدمات لكل شهر. يمكن إظهار إجمالي البداية كجمع المرة الواحدة والشهر الأول فقط، مع تسمية واضحة. لا تقدّم أي منها كفاتورة نهائية قبل اعتماد عرض السعر.",
+    "cart_en": "Show one-time and per-month subtotals separately. An initial estimate may add one-time work and the first service month only when clearly labeled. None is a final invoice before quote approval.",
+    "delivery_ar": "لا توجد وعود تلقائية بمدة التسليم؛ تحدد المدة بعد مراجعة المواد والنطاق.",
+    "delivery_en": "No automatic delivery-time promise; timing is agreed after reviewing materials and scope.",
+    "general_exclusions_ar": "الميزانية الإعلانية ورسوم مزودي الذكاء الاصطناعي والاستضافة والنطاقات والطباعة وشراء الصور والاشتراكات المدفوعة منفصلة، ما لم يذكر عرض السعر خلاف ذلك.",
+    "general_exclusions_en": "Ad spend, AI provider usage, hosting, domains, physical printing, purchased images and paid subscriptions are separate unless the approved quote states otherwise."
+  },
+  "image_policy": {
+    "keys": [
+      "branding",
+      "social",
+      "web",
+      "video",
+      "marketing",
+      "print"
+    ],
+    "ar": "صور توضيحية خيالية للخدمات؛ لا تنسب إلى عملاء أو أعمال منفذة. يفضل عرض التصاميم والواجهات والأدوات دون أشخاص؛ إن ظهر أشخاص يكونون رجالاً بالغين فقط. شعار الصفاء الأصلي مستقل ولا يعاد توليده.",
+    "en": "Fictional service illustrations, never presented as real client work. Prefer designs, interfaces and tools without people; any depicted people must be adult men. The supplied original AL SAFA logo is separate and must not be regenerated."
+  },
+  "sources": [
+    {
+      "id": "ruwad-graphics",
+      "publisher": "Ruwad | رواد",
+      "url": "https://ruwad.ps/graphic-design/",
+      "accessed_on": "2026-12-06",
+      "market": "Palestine",
+      "currency": "ILS",
+      "evidence": "Published social design bundles: 15 designs for ILS 600; 20 for ILS 800; 30 for ILS 1000, with different extras. These are bundle offers, not a market average or equivalent standalone per-design quotes.",
+      "verification": "first-party page opened"
+    },
+    {
+      "id": "itqan-web",
+      "publisher": "Itqan Tech | إتقان تك",
+      "url": "https://itqantech.io/pricing",
+      "accessed_on": "2026-12-06",
+      "market": "Palestinian West Bank and Inside markets",
+      "currency": "ILS",
+      "evidence": "Basic CMS site from ILS 1500; ecommerce ILS 3500; custom-design store ILS 5000; broader custom system from ILS 8000. Scope varies; some provider packages include first-year hosting/domain. Promotional and subscription offers excluded from the benchmark.",
+      "verification": "first-party page opened"
+    },
+    {
+      "id": "nai-content",
+      "publisher": "NAI ADV | ناي",
+      "url": "https://naiadv.com/clinics/",
+      "accessed_on": "2026-12-06",
+      "market": "Palestine and Gulf; this page is a clinic-specific offer",
+      "currency": "ILS",
+      "evidence": "Video up to 30 seconds from ILS 250; monthly content at ILS 999 for 4 videos/reels and 8 design posts plus a plan; single-page clinic site from ILS 999. Publishing and ad management excluded unless quoted. Sector-specific benchmark, not a universal quote.",
+      "verification": "first-party page opened"
+    },
+    {
+      "id": "revinn-branding",
+      "publisher": "Revinn | رِڤن",
+      "url": "https://revinn.net/jo/services/branding",
+      "accessed_on": "2026-12-06",
+      "market": "Jordan",
+      "currency": "JOD",
+      "evidence": "Logo packages at JOD 65, 110 and 305 with differing concepts, revisions and source files. Prices exclude tax. Regional scope check only; no exchange-rate conversion was used to set the ILS catalog.",
+      "verification": "first-party page opened"
+    },
+    {
+      "id": "255-social",
+      "publisher": "255",
+      "url": "https://www.255.ps/ar/services/social-media-management/pricing",
+      "accessed_on": "2026-12-06",
+      "market": "Provider serves multiple markets including Palestine; USD pricing",
+      "currency": "USD",
+      "evidence": "Published social-management packages include a starter at USD 499/month and growth at USD 850/month with different content, channels, campaign management and reporting. These broader managed services are not comparable with design-only bundles. No currency conversion used.",
+      "verification": "first-party page opened"
+    },
+    {
+      "id": "upwork-ui",
+      "publisher": "Upwork",
+      "url": "https://www.upwork.com/hire/ui-designers/cost/",
+      "accessed_on": "2026-12-06",
+      "market": "Global freelance platform, not Palestine-specific",
+      "currency": "USD",
+      "evidence": "The official search-indexed cost page states UI designers at USD 20–40/hour. Used only to distinguish specialist design effort; no currency conversion or direct hourly-to-package claim.",
+      "verification": "official first-party search excerpt; direct open unavailable"
+    },
+    {
+      "id": "upwork-ux",
+      "publisher": "Upwork",
+      "url": "https://www.upwork.com/hire/ux-designers/cost/",
+      "accessed_on": "2026-12-06",
+      "market": "Global freelance platform, not Palestine-specific",
+      "currency": "USD",
+      "evidence": "The official search-indexed cost page states UX designers at USD 25–39/hour. Used only to distinguish specialist review effort; no currency conversion or direct hourly-to-package claim.",
+      "verification": "official first-party search excerpt; direct open unavailable"
+    }
+  ],
+  "items": [
+    {
+      "id": "5a07857f-f894-4953-9cd5-888b3c6fb8ee",
+      "title": "تصميم منشور سوشيال ميديا",
+      "title_en": "Social Media Post Design",
+      "description": "مرة واحدة: تصميم منشور واحد بمقاس رئيسي ونسخة ستوري، باستخدام النص والشعار المقدمين، مع جولتي تعديل.",
+      "description_en": "One-time: One social post with a main format and a story adaptation using supplied copy and logo, including two revision rounds.",
+      "category": "design",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 10,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "social-post",
+      "price": 50.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "للمنشور الواحد",
+      "billing_unit_en": "per post",
+      "delivery_days": null,
+      "image_key": "social",
+      "benchmark_source_ids": [
+        "ruwad-graphics"
+      ],
+      "benchmark_source_urls": [
+        "https://ruwad.ps/graphic-design/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 2,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "a94ce5c7-7e4f-4eb8-b884-03df30ab52b4",
+      "title": "باقة 12 تصميم سوشيال ميديا",
+      "title_en": "12 Social Media Designs",
+      "description": "مرة واحدة: 12 تصميماً ثابتاً بهوية متناسقة ومقاس رئيسي لكل تصميم، مع جولتي تعديل على الباقة.",
+      "description_en": "One-time: Twelve coordinated static designs in one primary size each, including two revision rounds for the package.",
+      "category": "design",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 20,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "social-design-pack-12",
+      "price": 450.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لباقة واحدة من 12 تصميماً",
+      "billing_unit_en": "per pack of 12 designs",
+      "delivery_days": null,
+      "image_key": "social",
+      "benchmark_source_ids": [
+        "ruwad-graphics"
+      ],
+      "benchmark_source_urls": [
+        "https://ruwad.ps/graphic-design/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 7,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "67937f96-631c-4860-9c73-8491ce8fe216",
+      "title": "تصميم كاروسيل",
+      "title_en": "Carousel Design",
+      "description": "مرة واحدة: كاروسيل من 5 شرائح لمنصة واحدة، مع تنسيق المحتوى المقدم وجولتي تعديل.",
+      "description_en": "One-time: A five-slide carousel for one platform using supplied content, with two revision rounds.",
+      "category": "design",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 30,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "carousel-design",
+      "price": 150.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لكاروسيل واحد من 5 شرائح",
+      "billing_unit_en": "per five-slide carousel",
+      "delivery_days": null,
+      "image_key": "social",
+      "benchmark_source_ids": [
+        "ruwad-graphics"
+      ],
+      "benchmark_source_urls": [
+        "https://ruwad.ps/graphic-design/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 3,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "9aada094-4b0f-4351-bca0-ad5f4f342ab9",
+      "title": "تصميم شعار",
+      "title_en": "Logo Design",
+      "description": "مرة واحدة: اتجاهان أوليان لشعار واحد، تطوير اتجاه مختار، وتسليم ملفات الاستخدام والطباعة مع جولتي تعديل.",
+      "description_en": "One-time: Two initial directions for one logo, refinement of the selected direction, and digital and print files with two revision rounds.",
+      "category": "design",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 40,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "logo-design",
+      "price": 450.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لشعار واحد",
+      "billing_unit_en": "per logo",
+      "delivery_days": null,
+      "image_key": "branding",
+      "benchmark_source_ids": [
+        "revinn-branding"
+      ],
+      "benchmark_source_urls": [
+        "https://revinn.net/jo/services/branding"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 5,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "701c226b-1480-4f8e-be6a-11d1299bd2e9",
+      "title": "هوية بصرية للمشروع",
+      "title_en": "Brand Identity",
+      "description": "مرة واحدة: شعار ولوحة ألوان وخطوط وبطاقة عمل و3 قوالب سوشيال، مع دليل استخدام مختصر وجولتي تعديل.",
+      "description_en": "One-time: A logo, color palette, typography, business card and three social templates, with a short usage guide and two revision rounds.",
+      "category": "design",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 50,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "visual-identity",
+      "price": 1100.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لهوية مشروع واحد",
+      "billing_unit_en": "per brand identity",
+      "delivery_days": null,
+      "image_key": "branding",
+      "benchmark_source_ids": [
+        "revinn-branding",
+        "ruwad-graphics"
+      ],
+      "benchmark_source_urls": [
+        "https://revinn.net/jo/services/branding",
+        "https://ruwad.ps/graphic-design/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 10,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "02ccb20d-dac4-4656-9ec1-b5a4cee0f5e2",
+      "title": "تحديث الهوية البصرية",
+      "title_en": "Brand Identity Refresh",
+      "description": "مرة واحدة: تطوير شعار قائم وألوانه وخطوطه وتطبيقه على 3 نماذج، بعد مراجعة ملفات الهوية الحالية.",
+      "description_en": "One-time: Refresh an existing logo, colors and typography, then apply the result to three sample items after reviewing existing brand files.",
+      "category": "design",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 60,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "brand-refresh",
+      "price": 800.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتحديث هوية واحدة",
+      "billing_unit_en": "per identity refresh",
+      "delivery_days": null,
+      "image_key": "branding",
+      "benchmark_source_ids": [
+        "revinn-branding"
+      ],
+      "benchmark_source_urls": [
+        "https://revinn.net/jo/services/branding"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 7,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "0609539d-c6a6-413b-864c-b4783a71eaa4",
+      "title": "قوالب Canva قابلة للتعديل",
+      "title_en": "Editable Canva Templates",
+      "description": "مرة واحدة: 6 قوالب منشورات قابلة للتحرير، مرتبة وفق هوية المشروع مع شرح الاستخدام.",
+      "description_en": "One-time: Six editable social templates aligned with the brand, including a short usage guide.",
+      "category": "design",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 70,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "editable-canva-templates",
+      "price": 350.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لباقة واحدة من 6 قوالب",
+      "billing_unit_en": "per pack of six templates",
+      "delivery_days": null,
+      "image_key": "social",
+      "benchmark_source_ids": [
+        "ruwad-graphics"
+      ],
+      "benchmark_source_urls": [
+        "https://ruwad.ps/graphic-design/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 5,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "21a875e8-fca2-408c-a137-88dd956ae5c2",
+      "title": "صورة مصغرة ليوتيوب",
+      "title_en": "YouTube Thumbnail Design",
+      "description": "مرة واحدة: صورة مصغرة واحدة بمقاس 1280×720 من صور العميل، مع معالجة ودمج وجولتي تعديل.",
+      "description_en": "One-time: One 1280×720 thumbnail made from client-supplied photos, with compositing and two revision rounds.",
+      "category": "design",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 80,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "youtube-thumbnail",
+      "price": 80.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لصورة مصغرة واحدة",
+      "billing_unit_en": "per thumbnail",
+      "delivery_days": null,
+      "image_key": "social",
+      "benchmark_source_ids": [
+        "ruwad-graphics"
+      ],
+      "benchmark_source_urls": [
+        "https://ruwad.ps/graphic-design/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 2,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "d1764e5f-be9c-407c-8422-d133d8f8d524",
+      "title": "بطاقة أعمال",
+      "title_en": "Business Card Design",
+      "description": "مرة واحدة: تصميم وجهين لبطاقة أعمال واحدة، ملف جاهز للطباعة ونسخة معاينة؛ تكلفة الطباعة غير مشمولة.",
+      "description_en": "One-time: A two-sided business card, print-ready artwork and a preview; physical printing is excluded.",
+      "category": "print",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 90,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "business-card-design",
+      "price": 120.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتصميم بطاقة واحدة",
+      "billing_unit_en": "per card design",
+      "delivery_days": null,
+      "image_key": "print",
+      "benchmark_source_ids": [
+        "revinn-branding"
+      ],
+      "benchmark_source_urls": [
+        "https://revinn.net/jo/services/branding"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 3,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "422ef23e-cdda-45c2-88f1-262a58c8ccb3",
+      "title": "فلاير أو بروشور",
+      "title_en": "Flyer or Brochure Design",
+      "description": "مرة واحدة: تصميم وجهين بمقاس A4 أو A5 من المحتوى المقدم، مع تجهيز الملف للطباعة؛ الطباعة غير مشمولة.",
+      "description_en": "One-time: A two-sided A4 or A5 layout using supplied content, with print-ready artwork; physical printing is excluded.",
+      "category": "print",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 100,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "flyer-brochure-design",
+      "price": 220.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتصميم واحد بوجهين",
+      "billing_unit_en": "per two-sided design",
+      "delivery_days": null,
+      "image_key": "print",
+      "benchmark_source_ids": [
+        "ruwad-graphics",
+        "revinn-branding"
+      ],
+      "benchmark_source_urls": [
+        "https://ruwad.ps/graphic-design/",
+        "https://revinn.net/jo/services/branding"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 4,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "96c83564-e4f2-4e1a-8acb-23541b9551bc",
+      "title": "تصميم عبوة أو ملصق",
+      "title_en": "Packaging or Label Design",
+      "description": "مرة واحدة: تصميم عبوة أو ملصق لمنتج واحد على مخطط قص معتمد يقدمه العميل، مع نموذج عرض توضيحي.",
+      "description_en": "One-time: One product packaging or label design on a client-supplied approved dieline, with an illustrative mockup.",
+      "category": "print",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 110,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "packaging-label-design",
+      "price": 450.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتصميم منتج واحد",
+      "billing_unit_en": "per product design",
+      "delivery_days": null,
+      "image_key": "print",
+      "benchmark_source_ids": [
+        "revinn-branding"
+      ],
+      "benchmark_source_urls": [
+        "https://revinn.net/jo/services/branding"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 6,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "be4c9d54-acd4-4dc4-8f58-82a4d1b5480f",
+      "title": "ملف تعريفي للشركة",
+      "title_en": "Company Profile Design",
+      "description": "مرة واحدة: تصميم ملف تعريفي حتى 8 صفحات من نصوص وصور جاهزة، وتسليم PDF رقمي ونسخة للطباعة.",
+      "description_en": "One-time: Design a company profile of up to eight pages from supplied text and images, delivered as digital and print PDFs.",
+      "category": "print",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 120,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "company-profile-design",
+      "price": 650.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لملف واحد حتى 8 صفحات",
+      "billing_unit_en": "per profile of up to eight pages",
+      "delivery_days": null,
+      "image_key": "print",
+      "benchmark_source_ids": [
+        "revinn-branding",
+        "ruwad-graphics"
+      ],
+      "benchmark_source_urls": [
+        "https://revinn.net/jo/services/branding",
+        "https://ruwad.ps/graphic-design/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 7,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "2294ed67-002c-428a-a4da-8f71bf5450d8",
+      "title": "مونتاج ريلز",
+      "title_en": "Reels Video Editing",
+      "description": "مرة واحدة: مونتاج فيديو عمودي حتى 30 ثانية من لقطات العميل، مع عناوين ومعالجة صوت وألوان؛ التصوير غير مشمول.",
+      "description_en": "One-time: Edit a vertical video of up to 30 seconds from supplied footage, with titles, audio cleanup and color adjustment; filming is excluded.",
+      "category": "video",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 130,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "reel-editing",
+      "price": 200.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لفيديو واحد حتى 30 ثانية",
+      "billing_unit_en": "per video up to 30 seconds",
+      "delivery_days": null,
+      "image_key": "video",
+      "benchmark_source_ids": [
+        "nai-content"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 3,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "113254b0-2bd2-41c2-b226-d54ca706455b",
+      "title": "مونتاج فيديو إعلاني",
+      "title_en": "Promotional Video Editing",
+      "description": "مرة واحدة: مونتاج إعلان حتى 60 ثانية من المواد المتاحة، مع نصوص وانتقالات ومراجعتين؛ التصوير والتعليق الصوتي منفصلان.",
+      "description_en": "One-time: Edit an ad of up to 60 seconds from supplied assets, including titles, transitions and two revisions; filming and voice-over are separate.",
+      "category": "video",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 140,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "promotional-video-editing",
+      "price": 350.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لفيديو واحد حتى 60 ثانية",
+      "billing_unit_en": "per video up to 60 seconds",
+      "delivery_days": null,
+      "image_key": "video",
+      "benchmark_source_ids": [
+        "nai-content"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 5,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "ffc3480e-66d7-4b06-af5d-019caf4d5ee6",
+      "title": "موشن جرافيك",
+      "title_en": "Motion Graphics",
+      "description": "مرة واحدة: فيديو موشن ثنائي الأبعاد حتى 30 ثانية و4 مشاهد بسيطة، مع تحريك عناصر الهوية؛ التعليق الصوتي منفصل.",
+      "description_en": "One-time: A 2D motion video of up to 30 seconds and four simple scenes using brand assets; voice-over is separate.",
+      "category": "video",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 150,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "motion-graphics",
+      "price": 650.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لفيديو واحد حتى 30 ثانية",
+      "billing_unit_en": "per video up to 30 seconds",
+      "delivery_days": null,
+      "image_key": "video",
+      "benchmark_source_ids": [
+        "nai-content"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 7,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "957a46bd-6500-4457-8eaa-19304be9c0f5",
+      "title": "تحريك الشعار",
+      "title_en": "Logo Animation",
+      "description": "مرة واحدة: مقدمة متحركة لشعار جاهز بمدة 5 إلى 8 ثوانٍ، وتسليم نسخة فيديو ونسخة بخلفية شفافة عند توافق الصيغة.",
+      "description_en": "One-time: Animate an existing logo in a five-to-eight-second intro, with a standard video and transparent version where the format supports it.",
+      "category": "video",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 160,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "logo-animation",
+      "price": 250.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لمقدمة واحدة",
+      "billing_unit_en": "per intro",
+      "delivery_days": null,
+      "image_key": "video",
+      "benchmark_source_ids": [
+        "nai-content"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 4,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "671dcf6b-f68a-4b32-bb98-cc00cdf7b6a7",
+      "title": "إعلان فيديو بالذكاء الاصطناعي",
+      "title_en": "AI Video Advertisement",
+      "description": "مرة واحدة: فكرة وسكربت وإنتاج إعلان توضيحي حتى 30 ثانية و4 مشاهد، مع مونتاج؛ يتحدد الأسلوب بعد مراجعة المنتج.",
+      "description_en": "One-time: Concept, script and production of an illustrative AI ad of up to 30 seconds and four scenes, with editing; style is agreed after product review.",
+      "category": "video",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 170,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "ai-video-ad",
+      "price": 450.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لإعلان واحد حتى 30 ثانية",
+      "billing_unit_en": "per ad up to 30 seconds",
+      "delivery_days": null,
+      "image_key": "video",
+      "benchmark_source_ids": [
+        "nai-content"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 6,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "58ef8db7-c995-47d3-91ef-5a356c3e78cf",
+      "title": "باقة 4 ريلز",
+      "title_en": "Four Reels Package",
+      "description": "مرة واحدة: مونتاج 4 فيديوهات عمودية حتى 30 ثانية لكل فيديو من لقطات العميل، مع نصوص متناسقة ومراجعة لكل فيديو.",
+      "description_en": "One-time: Edit four vertical videos of up to 30 seconds each from supplied footage, with coordinated titles and one revision per video.",
+      "category": "video",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 180,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "four-reels-pack",
+      "price": 700.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لباقة واحدة من 4 ريلز",
+      "billing_unit_en": "per pack of four reels",
+      "delivery_days": null,
+      "image_key": "video",
+      "benchmark_source_ids": [
+        "nai-content"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 7,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "c418fbe5-9505-4bd2-806d-64d492d6b8f5",
+      "title": "إدارة السوشيال ميديا",
+      "title_en": "Social Media Management",
+      "description": "لكل شهر خدمة: شهر إدارة لمنصتين مرتبطتين، يتضمن 12 تصميماً و12 نصاً وجدولة وتقريراً؛ ميزانية الإعلانات والرد اليومي غير مشمولين. التجديد بالاتفاق؛ طلب العرض لا يبدأ اشتراكاً تلقائياً.",
+      "description_en": "Per service month: One month for two linked social accounts, including 12 designs, 12 captions, scheduling and a report; ad spend and daily inbox handling are excluded. Renewal is by agreement; a quote request does not start an automatic subscription.",
+      "category": "marketing",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 190,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "social-management-monthly",
+      "price": 900.0,
+      "billing_period": "monthly",
+      "billing_unit_ar": "لكل شهر خدمة",
+      "billing_unit_en": "per service month",
+      "delivery_days": null,
+      "image_key": "social",
+      "benchmark_source_ids": [
+        "ruwad-graphics",
+        "nai-content",
+        "255-social"
+      ],
+      "benchmark_source_urls": [
+        "https://ruwad.ps/graphic-design/",
+        "https://naiadv.com/clinics/",
+        "https://www.255.ps/ar/services/social-media-management/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 30,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "89a5a3bb-f1ba-4de4-92a9-135ceeef064a",
+      "title": "خطة محتوى شهرية",
+      "title_en": "Monthly Content Plan",
+      "description": "مرة واحدة: خطة 30 يوماً تشمل 20 فكرة وعناوين ورسائل وجدول نشر لمنصتين، بعد جلسة تحديد الأهداف. السعر لخطة واحدة تغطي 30 يوماً؛ لا يشمل النشر أو إدارة الحسابات.",
+      "description_en": "One-time: A 30-day plan with 20 ideas, headlines, messages and a posting schedule for two platforms after a goal-setting session. The price covers one delivered plan for 30 days, not publishing or account management.",
+      "category": "marketing",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 200,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "content-calendar",
+      "price": 450.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لخطة واحدة تغطي 30 يوماً",
+      "billing_unit_en": "per plan covering 30 days",
+      "delivery_days": null,
+      "image_key": "marketing",
+      "benchmark_source_ids": [
+        "nai-content",
+        "255-social"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/",
+        "https://www.255.ps/ar/services/social-media-management/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 5,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "7185605c-dd88-4d73-aa84-a1cc38c9c2d9",
+      "title": "كتابة محتوى المنشورات",
+      "title_en": "Social Media Copywriting",
+      "description": "مرة واحدة: كتابة 12 نصاً إعلانيًا أو تفاعليًا بالعربية وفق هوية المشروع، مع دعوات إجراء وجولة تعديل.",
+      "description_en": "One-time: Write 12 Arabic promotional or engagement captions aligned with the brand, with calls to action and one revision round.",
+      "category": "marketing",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 210,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "social-copy-pack",
+      "price": 220.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لباقة واحدة من 12 نصاً",
+      "billing_unit_en": "per pack of 12 captions",
+      "delivery_days": null,
+      "image_key": "social",
+      "benchmark_source_ids": [
+        "nai-content",
+        "255-social"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/",
+        "https://www.255.ps/ar/services/social-media-management/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 4,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "3aa2f864-d5db-483a-9b29-dbc03d22144e",
+      "title": "إعداد حملة إعلانية",
+      "title_en": "Paid Campaign Setup",
+      "description": "مرة واحدة: إعداد حملة واحدة حتى 3 مجموعات إعلانية وربط قياس متاح وتحديد الجمهور؛ التصميم وميزانية الإعلان منفصلان.",
+      "description_en": "One-time: Set up one campaign with up to three ad sets, available tracking and audience selection; creative production and ad spend are separate.",
+      "category": "marketing",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 220,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "paid-campaign-setup",
+      "price": 300.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لإعداد حملة واحدة",
+      "billing_unit_en": "per campaign setup",
+      "delivery_days": null,
+      "image_key": "marketing",
+      "benchmark_source_ids": [
+        "255-social"
+      ],
+      "benchmark_source_urls": [
+        "https://www.255.ps/ar/services/social-media-management/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 3,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "437e03dd-842b-4699-8bfc-b97a83b75788",
+      "title": "إدارة الحملات الإعلانية",
+      "title_en": "Paid Campaign Management",
+      "description": "لكل شهر خدمة: شهر إدارة حتى حملتين على منصة واحدة، مع متابعة وتحسين وتقرير؛ ميزانية الإعلان وإنتاج المحتوى غير مشمولين. التجديد بالاتفاق؛ طلب العرض لا يبدأ اشتراكاً تلقائياً.",
+      "description_en": "Per service month: Manage up to two campaigns on one platform for a month, with monitoring, optimization and a report; ad spend and creative production are excluded. Renewal is by agreement; a quote request does not start an automatic subscription.",
+      "category": "marketing",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 230,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "paid-campaign-management-monthly",
+      "price": 500.0,
+      "billing_period": "monthly",
+      "billing_unit_ar": "لكل شهر خدمة",
+      "billing_unit_en": "per service month",
+      "delivery_days": null,
+      "image_key": "marketing",
+      "benchmark_source_ids": [
+        "255-social"
+      ],
+      "benchmark_source_urls": [
+        "https://www.255.ps/ar/services/social-media-management/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 30,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "06481350-463e-4de1-bc96-c8bc0882001e",
+      "title": "تدقيق SEO للموقع",
+      "title_en": "Website SEO Audit",
+      "description": "مرة واحدة: مراجعة تقنية ومحتوى حتى 10 صفحات مع تقرير أولويات وخطة تحسين؛ تنفيذ التوصيات منفصل.",
+      "description_en": "One-time: Technical and content review of up to ten pages, with a prioritized report and improvement plan; implementation is separate.",
+      "category": "marketing",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 240,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "website-seo-audit",
+      "price": 450.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتدقيق واحد حتى 10 صفحات",
+      "billing_unit_en": "per audit of up to ten pages",
+      "delivery_days": null,
+      "image_key": "marketing",
+      "benchmark_source_ids": [
+        "itqan-web",
+        "255-social"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing",
+        "https://www.255.ps/ar/services/social-media-management/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 5,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "f0c08e0e-69bc-41cd-bc5f-d0e7003d2ec1",
+      "title": "تحسين SEO الداخلي",
+      "title_en": "On-page SEO",
+      "description": "مرة واحدة: تحسين عناوين ووصف وبنية محتوى وروابط داخلية حتى 5 صفحات؛ كتابة المحتوى الجديد أو ضمان ترتيب غير مشمولين.",
+      "description_en": "One-time: Improve titles, descriptions, content structure and internal links on up to five pages; new copywriting is separate and rankings are not guaranteed.",
+      "category": "marketing",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 250,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "seo-on-page",
+      "price": 700.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لمشروع واحد حتى 5 صفحات",
+      "billing_unit_en": "per project of up to five pages",
+      "delivery_days": null,
+      "image_key": "marketing",
+      "benchmark_source_ids": [
+        "itqan-web",
+        "255-social"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing",
+        "https://www.255.ps/ar/services/social-media-management/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 7,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "fa5fb2a1-93ed-4cb4-b4fc-415a841d9f58",
+      "title": "كتابة محتوى الموقع",
+      "title_en": "Website Copywriting",
+      "description": "مرة واحدة: صياغة عربية حتى 5 صفحات وبإجمالي 1500 كلمة، من معلومات يعتمدها العميل، مع جولة تعديل.",
+      "description_en": "One-time: Arabic copy for up to five pages and 1,500 words in total, based on client-approved information, with one revision round.",
+      "category": "marketing",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 260,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "website-copywriting",
+      "price": 600.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لباقة واحدة حتى 1500 كلمة",
+      "billing_unit_en": "per pack of up to 1500 words",
+      "delivery_days": null,
+      "image_key": "marketing",
+      "benchmark_source_ids": [
+        "nai-content",
+        "255-social"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/",
+        "https://www.255.ps/ar/services/social-media-management/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 6,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "afc54de0-cf67-41ea-897f-6470ee6f337e",
+      "title": "تصميم واجهات وتجربة مستخدم",
+      "title_en": "UI/UX Design",
+      "description": "مرة واحدة: تصميم Figma لموقع حتى 5 صفحات، بنسختي جوال وكمبيوتر وتدفق استخدام أساسي؛ البرمجة منفصلة.",
+      "description_en": "One-time: Figma UI/UX for a website of up to five pages, with mobile and desktop layouts and a core user flow; development is separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 270,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "web-ui-ux-design",
+      "price": 1500.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتصميم موقع حتى 5 صفحات",
+      "billing_unit_en": "per site design of up to five pages",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "upwork-ui",
+        "upwork-ux"
+      ],
+      "benchmark_source_urls": [
+        "https://www.upwork.com/hire/ui-designers/cost/",
+        "https://www.upwork.com/hire/ux-designers/cost/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 10,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "9cc67c34-70a2-4ef7-b5b7-3e0a0c597ce4",
+      "title": "تصميم واجهة صفحة هبوط",
+      "title_en": "Landing Page UI Design",
+      "description": "مرة واحدة: تصميم Figma لصفحة واحدة حتى 6 أقسام بنسختي جوال وكمبيوتر، مع جولتي تعديل؛ البرمجة منفصلة.",
+      "description_en": "One-time: A Figma landing page of up to six sections for mobile and desktop, with two revision rounds; development is separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 280,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "landing-page-ui",
+      "price": 700.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتصميم صفحة واحدة",
+      "billing_unit_en": "per page design",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "upwork-ui"
+      ],
+      "benchmark_source_urls": [
+        "https://www.upwork.com/hire/ui-designers/cost/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 5,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "bdd2b004-a7c4-435a-979e-a55629b515cd",
+      "title": "مراجعة تجربة المستخدم",
+      "title_en": "UX Review",
+      "description": "مرة واحدة: تقييم رحلة مستخدم واحدة حتى 5 شاشات، وتقرير قابلية استخدام وتوصيات مرئية؛ لا يشمل بحثاً ميدانياً.",
+      "description_en": "One-time: Evaluate one user journey across up to five screens, with a usability report and visual recommendations; field research is excluded.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 290,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "ux-audit",
+      "price": 550.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لمراجعة مسار واحد",
+      "billing_unit_en": "per user-flow review",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "upwork-ux"
+      ],
+      "benchmark_source_urls": [
+        "https://www.upwork.com/hire/ux-designers/cost/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 5,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "48b15f9e-f580-414b-afa3-465eae21a812",
+      "title": "تصميم واجهات تطبيق",
+      "title_en": "Mobile App UI Design",
+      "description": "مرة واحدة: تصميم حتى 10 شاشات لتطبيق واحد في Figma مع المكونات الأساسية وتدفق تفاعلي؛ برمجة التطبيق منفصلة.",
+      "description_en": "One-time: Design up to ten mobile app screens in Figma with core components and an interactive flow; app development is separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 300,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "mobile-app-ui",
+      "price": 2000.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتصميم تطبيق حتى 10 شاشات",
+      "billing_unit_en": "per app design of up to ten screens",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "upwork-ui",
+        "upwork-ux"
+      ],
+      "benchmark_source_urls": [
+        "https://www.upwork.com/hire/ui-designers/cost/",
+        "https://www.upwork.com/hire/ux-designers/cost/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 12,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "7761629d-f5f2-4bcf-8186-6720ef06407b",
+      "title": "تصميم لوحة تحكم",
+      "title_en": "Dashboard UI Design",
+      "description": "مرة واحدة: تصميم حتى 5 شاشات للوحة تحكم تشمل الجداول والنماذج والحالات الأساسية؛ التطوير والربط منفصلان.",
+      "description_en": "One-time: Design up to five dashboard screens with tables, forms and core states; implementation and integrations are separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 310,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "dashboard-ui-design",
+      "price": 1600.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتصميم لوحة حتى 5 شاشات",
+      "billing_unit_en": "per dashboard design of up to five screens",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "upwork-ui",
+        "upwork-ux"
+      ],
+      "benchmark_source_urls": [
+        "https://www.upwork.com/hire/ui-designers/cost/",
+        "https://www.upwork.com/hire/ux-designers/cost/"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 10,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "440aece4-84f8-4a0d-b950-c7f191bb7480",
+      "title": "تطوير صفحة هبوط",
+      "title_en": "Landing Page Development",
+      "description": "مرة واحدة: بناء صفحة متجاوبة حتى 6 أقسام مع نموذج تواصل وربط واتساب وتهيئة أساسية؛ الاستضافة والنطاق منفصلان.",
+      "description_en": "One-time: Build a responsive page of up to six sections with a contact form, WhatsApp link and basic setup; hosting and domain are separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 320,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "landing-page-development",
+      "price": 1200.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لتطوير صفحة واحدة",
+      "billing_unit_en": "per page build",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "nai-content",
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://naiadv.com/clinics/",
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 7,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "bad30f19-9699-42c8-8a34-55df9a0d78b0",
+      "title": "تطوير موقع إلكتروني",
+      "title_en": "Web Development",
+      "description": "مرة واحدة: موقع تعريفي حتى 5 صفحات مع إدارة محتوى أساسية ونموذج تواصل وتصميم متجاوب؛ الاستضافة والنطاق منفصلان.",
+      "description_en": "One-time: A responsive business website of up to five pages with basic content management and a contact form; hosting and domain are separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 330,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "business-website",
+      "price": 2200.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لموقع واحد حتى 5 صفحات",
+      "billing_unit_en": "per site of up to five pages",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 12,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "dbbac730-fc5d-4d51-8f89-c76bbe648a59",
+      "title": "إعادة تصميم موقع",
+      "title_en": "Website Redesign",
+      "description": "مرة واحدة: تحديث تصميم حتى 5 صفحات ضمن البنية الحالية بعد مراجعة الكود، مع الحفاظ على المحتوى المتفق عليه؛ إعادة بناء الأنظمة منفصلة.",
+      "description_en": "One-time: Redesign up to five pages within the existing architecture after code review, preserving agreed content; rebuilding backend systems is separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 340,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "website-redesign",
+      "price": 1800.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لموقع واحد حتى 5 صفحات",
+      "billing_unit_en": "per site of up to five pages",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 10,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "9627c779-9b34-4ce9-98be-ff8dbb43264b",
+      "title": "تطوير متجر إلكتروني",
+      "title_en": "E-commerce Development",
+      "description": "مرة واحدة: متجر بكتالوج وسلة وطلبات ولوحة إدارة وإدخال أول 20 منتجاً؛ رسوم الدفع والاستضافة والاشتراكات منفصلة.",
+      "description_en": "One-time: A store with catalog, cart, orders, administration and the first 20 products entered; payment fees, hosting and subscriptions are separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 350,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "online-store",
+      "price": 4000.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لمتجر واحد",
+      "billing_unit_en": "per store",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 21,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "9443bb2f-94f6-4832-92ee-8832284e1f8c",
+      "title": "نظام حجز مواعيد",
+      "title_en": "Appointment Booking Website",
+      "description": "مرة واحدة: موقع حجز لنشاط واحد حتى 5 خدمات، مع أوقات متاحة ولوحة إدارة؛ رسائل التذكير المدفوعة والتكاملات منفصلة.",
+      "description_en": "One-time: Booking website for one business and up to five services, with availability and administration; paid reminders and integrations are separate.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 360,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "appointment-booking",
+      "price": 2800.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لنظام حجز نشاط واحد",
+      "billing_unit_en": "per business booking system",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 14,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "3ee84ff6-3504-4f72-befc-a3853f9c09f6",
+      "title": "تحسين الموقع للجوال",
+      "title_en": "Responsive Website Improvement",
+      "description": "مرة واحدة: معالجة مشاكل العرض والتنقل حتى 5 صفحات قائمة بعد مراجعتها، مع اختبار مقاسات جوال وكمبيوتر محددة.",
+      "description_en": "One-time: Fix layout and navigation issues on up to five existing pages after review, testing agreed mobile and desktop sizes.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 370,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "responsive-website-improvement",
+      "price": 650.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لموقع واحد حتى 5 صفحات",
+      "billing_unit_en": "per site of up to five pages",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 5,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "d14acc48-d0a4-4920-863e-7545568f822a",
+      "title": "صيانة الموقع الشهرية",
+      "title_en": "Monthly Website Maintenance",
+      "description": "لكل شهر خدمة: حتى 3 ساعات صيانة وتحديث محتوى خلال شهر، مع مراجعة تشغيل ونسخة احتياطية حيث تدعمها الاستضافة؛ التطوير الجديد منفصل. التجديد بالاتفاق؛ طلب العرض لا يبدأ اشتراكاً تلقائياً.",
+      "description_en": "Per service month: Up to three hours of maintenance and content updates over one month, with operational review and backup where hosting supports it; new features are separate. Renewal is by agreement; a quote request does not start an automatic subscription.",
+      "category": "web",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 380,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "website-care-monthly",
+      "price": 300.0,
+      "billing_period": "monthly",
+      "billing_unit_ar": "لكل شهر خدمة",
+      "billing_unit_en": "per service month",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 30,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "e4546d1b-d558-401a-8238-e4d19b0cd9ee",
+      "title": "ربط الأنظمة والأتمتة",
+      "title_en": "API Integration and Automation",
+      "description": "مرة واحدة: ربط واحد بين نظامين موثقين وتدفق عمل واحد حتى 3 خطوات، مع تسجيل الأخطاء؛ اشتراكات الخدمات منفصلة.",
+      "description_en": "One-time: One integration between two documented systems and a workflow of up to three steps, with error logging; service subscriptions are separate.",
+      "category": "other",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 390,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "api-integration-automation",
+      "price": 850.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لربط واحد وتدفق عمل واحد",
+      "billing_unit_en": "per integration and workflow",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 7,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    },
+    {
+      "id": "79a08b6c-9344-4da6-86e0-9143c6bb6c4e",
+      "title": "مساعد ذكي للموقع",
+      "title_en": "Website AI Assistant",
+      "description": "مرة واحدة: إعداد مساعد نصي لموقع واحد يعتمد على حتى 20 صفحة معلومات مع تحويل للتواصل البشري؛ استهلاك النماذج والاستضافة منفصلان.",
+      "description_en": "One-time: Set up a text assistant for one website using up to 20 information pages and human contact handoff; model usage and hosting are separate.",
+      "category": "other",
+      "pricing_mode": "from",
+      "currency": "ILS",
+      "sort_order": 400,
+      "is_active": true,
+      "personal_visible": true,
+      "slug": "website-ai-assistant",
+      "price": 1500.0,
+      "billing_period": "one_time",
+      "billing_unit_ar": "لإعداد مساعد في موقع واحد",
+      "billing_unit_en": "per website assistant setup",
+      "delivery_days": null,
+      "image_key": "web",
+      "benchmark_source_ids": [
+        "itqan-web"
+      ],
+      "benchmark_source_urls": [
+        "https://itqantech.io/pricing"
+      ],
+      "price_basis": "preserved_live_starting_estimate",
+      "evidence_relation": "category_or_scope_reference_not_exact_provider_quote",
+      "previous_delivery_days": 10,
+      "review_note": "Live title, price, pricing mode and described scope preserved. Timing requires project-specific confirmation; billing period and illustrative asset assigned."
+    }
+  ],
+  "source_snapshot": "data/catalog-live-snapshot.json",
+  "review_summary": {
+    "existing_service_count": 40,
+    "new_services": 0,
+    "removed_services": 0,
+    "changed_prices": 0,
+    "changed_titles": 0,
+    "monthly_services": 3,
+    "one_time_services": 37,
+    "delivery_days_cleared": 40,
+    "delivery_reason": "No business-confirmed fulfillment promise was supplied. Prior numeric values are retained as previous_delivery_days for owner review, not published as guaranteed delivery.",
+    "price_reason": "Existing catalog is already broad. Local published offers provide context for social design, websites and video; no evidence warrants automatic repricing. Specialist and print prices remain owner-editable starting estimates without a claimed matching local quote."
+  }
+}
