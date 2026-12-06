@@ -1,0 +1,7 @@
+{
+  "name": "alsafa-isolated-regressions",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mocked DOM tests; no requests are sent to the live service.",
+  "devDependencies": { "jsdom": "31.0.1" }
+}

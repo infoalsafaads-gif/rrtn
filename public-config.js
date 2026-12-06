@@ -1,27 +1,62 @@
-(()=>{
-"use strict";
-const root=document.documentElement,base="https://kihfrehwkbnlbizuftnz.supabase.co/rest/v1/",key="sb_publishable_s-U_XMfhmd7NlD3GywEzXw_BN0QCWEw";
-const defaults={contact_phone:"+972594753699",contact_email:"info.alsafa.ads@gmail.com",whatsapp_number:"972594753699",facebook_url:"https://www.facebook.com/profile.php?id=61596477453982",brand_accent:"#f5b900"};
-const supported=["hero_title","hero_description","about_text","hero_title_en","hero_description_en","about_text_en","skills_design","skills_web","skills_ai","process_1","process_2","process_3","process_4","process_5","process_1_en","process_2_en","process_3_en","process_4_en","process_5_en","contact_phone","contact_email","whatsapp_number","facebook_url","instagram_url","behance_url","linkedin_url","youtube_url","brand_accent"];
-let settings={...defaults};window.SafaConfig=settings;
-const phone=v=>/^\+?[0-9 ()-]{7,25}$/.test(v||"")?String(v).replace(/[ ()-]/g,""):null;
-const email=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||"")?v:null;
-const social=(v,hosts)=>{try{const u=new URL(v);return u.protocol==="https:"&&hosts.some(h=>u.hostname===h||u.hostname.endsWith("."+h))?u.href:null}catch{return null}};
-function label(a,value){const target=a.querySelector("bdi")||a.querySelector("small");if(target)target.textContent=value;else if(!a.children.length&&/[0-9@]/.test(a.textContent))a.textContent=value}
-function apply(){
- const locale=root.lang==="en"?"en":"ar",en=locale==="en";
- if(typeof T!=="undefined"){for(const [setting,field] of [["hero_title","h1"],["hero_description","hsub"],["about_text","aP"],["process_1","process1"],["process_2","process2"],["process_3","process3"],["process_4","process4"],["process_5","process5"]])for(const lang of ["ar","en"]){const v=settings[setting+(lang==="en"?"_en":"")];if(typeof v==="string"&&v){T[lang][field]=v;if(locale===lang)document.querySelectorAll('[data-i="'+field+'"]').forEach(n=>n.textContent=v)}}}
- if(typeof T!=="undefined"){for(const [k,v] of [["skills_design","skillDesign"],["skills_web","skillWeb"],["skills_ai","skillAI"]]){if(typeof settings[k]==="string"&&settings[k]){T.ar[v]=settings[k];T.en[v]=settings[k];document.querySelectorAll('[data-i="'+v+'"]').forEach(n=>n.textContent=settings[k])}}}
- const p=phone(settings.contact_phone)||defaults.contact_phone,e=email(settings.contact_email)||defaults.contact_email,w=phone(settings.whatsapp_number)||defaults.whatsapp_number;
- document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+p;label(a,p)});
- document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href="mailto:"+e;label(a,e)});
- document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.href="https://wa.me/"+w.replace(/^\+/,"");label(a,"+"+w.replace(/^\+/,""))});
- const fb=social(settings.facebook_url,["facebook.com","fb.com"])||defaults.facebook_url;
- document.querySelectorAll('a[href*="facebook.com/"]').forEach(a=>a.href=fb);
- const allowed=[["instagram_url","Instagram",["instagram.com"]],["behance_url","Behance",["behance.net"]],["linkedin_url","LinkedIn",["linkedin.com"]],["youtube_url","YouTube",["youtube.com","youtu.be"]]];
- let container=document.querySelector("#studioSocials");if(!container){const footer=document.querySelector("footer");if(footer){container=document.createElement("div");container.id="studioSocials";container.className="in studio-socials";footer.append(container)}}if(container){container.replaceChildren();for(const [k,n,hosts] of allowed){const u=social(settings[k],hosts);if(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.textContent=n+" ↗";container.append(a)}}container.hidden=!container.children.length}
- const accent=["#f5b900","#d5a000","#ffd14d"].includes(settings.brand_accent)?settings.brand_accent:defaults.brand_accent;root.style.setProperty("--brand-gold",accent);
-}
-apply();new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:["lang"]});
-fetch(base+"site_settings?select=key,value&key=in.("+supported.join(",")+")",{headers:{apikey:key}}).then(r=>{if(!r.ok)throw Error("settings");return r.json()}).then(rows=>{for(const x of rows)if(supported.includes(x.key)&&typeof x.value==="string")settings[x.key]=x.value;apply()}).catch(()=>{});
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const base = 'https://kihfrehwkbnlbizuftnz.supabase.co/rest/v1/';
+  const key = 'sb_publishable_s-U_XMfhmd7NlD3GywEzXw_BN0QCWEw';
+  const defaults = { contact_phone: '+972594753699', contact_email: 'info.alsafa.ads@gmail.com', whatsapp_number: '972594753699', facebook_url: 'https://www.facebook.com/profile.php?id=61596477453982', brand_accent: '#ff5e52' };
+  const supported = ['hero_title','hero_title_en','hero_description','hero_description_en','about_text','about_text_en','contact_phone','contact_email','whatsapp_number','facebook_url','instagram_url','behance_url','linkedin_url','youtube_url','brand_accent'];
+  const settings = {...defaults};
+  window.SafaConfig = settings;
+  // Keep the authored defaults before a CMS response can replace nested markup.
+  // These blocks own their translations; storefront.js leaves them intact.
+  const content = [...document.querySelectorAll('[data-setting]')].map(node => {
+    const english = node.cloneNode(true);
+    if (english.hasAttribute('data-en')) english.innerHTML = english.dataset.en;
+    else [...english.querySelectorAll('[data-en]')]
+      .filter(child => !child.parentElement.closest('[data-en]'))
+      .forEach(child => { child.innerHTML = child.dataset.en; });
+    return {node, field: node.dataset.setting, ar: node.innerHTML, en: english.innerHTML};
+  });
+  const phone = value => /^\+?[0-9 ()-]{7,25}$/.test(value || '') ? String(value).replace(/[ ()-]/g, '') : null;
+  const email = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value || '') ? value : null;
+  function social(value, hosts) { try { const url = new URL(value); return url.protocol === 'https:' && hosts.some(host => url.hostname === host || url.hostname.endsWith('.' + host)) ? url.href : null; } catch { return null; } }
+  function apply() {
+    const en = root.lang === 'en';
+    content.forEach(({node, field, ar, en: english}) => {
+      const value = settings[field + (en ? '_en' : '')];
+      if (typeof value === 'string' && value.trim()) node.textContent = value;
+      else node.innerHTML = en ? english : ar;
+    });
+    const contactPhone = phone(settings.contact_phone) || defaults.contact_phone;
+    const contactEmail = email(settings.contact_email) || defaults.contact_email;
+    const whatsapp = (phone(settings.whatsapp_number) || defaults.whatsapp_number).replace(/^\+/, '');
+    settings.whatsapp_number = whatsapp;
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => { link.href = 'tel:' + contactPhone; if (/[0-9]/.test(link.textContent)) link.textContent = contactPhone; });
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => { link.href = 'mailto:' + contactEmail; if (link.textContent.includes('@')) link.textContent = contactEmail; });
+    document.querySelectorAll('a[href^="https://wa.me/"]:not([data-store-whatsapp])').forEach(link => {
+      const old = new URL(link.href); link.href = 'https://wa.me/' + whatsapp + old.search;
+    });
+    const container = document.querySelector('#studioSocials');
+    if (container) {
+      container.replaceChildren();
+      const links = [['facebook_url','Facebook',['facebook.com','fb.com']],['instagram_url','Instagram',['instagram.com']],['behance_url','Behance',['behance.net']],['linkedin_url','LinkedIn',['linkedin.com']],['youtube_url','YouTube',['youtube.com','youtu.be']]];
+      for (const [field, label, hosts] of links) {
+        const url = social(settings[field], hosts);
+        if (!url) continue;
+        const link = document.createElement('a'); link.href = url; link.textContent = label; link.target = '_blank'; link.rel = 'noopener noreferrer'; container.append(link);
+      }
+      container.hidden = !container.children.length;
+    }
+    const accent = ['#ff5e52','#6434ee','#355cf6'].includes(settings.brand_accent) ? settings.brand_accent : defaults.brand_accent;
+    root.style.setProperty('--brand-accent', accent);
+    root.dataset.accent = accent === '#ff5e52' ? 'coral' : accent === '#355cf6' ? 'cobalt' : 'violet';
+    document.dispatchEvent(new CustomEvent('safa:config', {detail: settings}));
+  }
+  apply();
+  document.addEventListener('safa:language', apply);
+  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 10000);
+  fetch(base + 'site_settings?select=key,value&key=in.(' + supported.join(',') + ')', {headers: {apikey: key}, signal: controller.signal})
+    .then(response => { if (!response.ok) throw Error('settings'); return response.json(); })
+    .then(rows => { if (!Array.isArray(rows)) return; for (const row of rows) if (supported.includes(row.key) && typeof row.value === 'string') settings[row.key] = row.value; apply(); })
+    .catch(() => {}).finally(() => clearTimeout(timeout));
 })();
