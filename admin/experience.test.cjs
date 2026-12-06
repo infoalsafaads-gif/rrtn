@@ -30,6 +30,22 @@ function create(role='owner') {
   return {dom,w:dom.window,d:dom.window.document,calls};
 }
 async function login(ctx){ctx.d.querySelector('#email').value='owner@example.invalid';ctx.d.querySelector('#password').value='isolated-not-real-password';ctx.d.querySelector('#loginForm').dispatchEvent(new ctx.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();}
+function assertRequestCleanup(ctx) {
+  assert.equal(ctx.d.querySelector('dialog[open]'),null,'logout leaves no modal open');
+  assert.equal(ctx.d.querySelector('dialog.pro-dialog'),null,'transient request dialogs are removed, not merely hidden');
+  const command=ctx.d.querySelector('#studioCommandDialog');
+  assert.ok(command,'the non-sensitive command shell remains available for the next sign-in');
+  assert.equal(command.open,false,'the persistent command shell is closed');
+  assert.equal(ctx.d.querySelector('#content').textContent,'','logout clears the request page');
+  assert.equal(ctx.d.querySelector('[data-view-request]'),null,'no request actions or identifiers remain in hidden UI');
+  const surface=ctx.d.body.textContent+'\n'+ctx.d.body.innerHTML+'\n'+[...ctx.d.querySelectorAll('input,textarea,select')].map(control=>control.value).join('\n');
+  for(const value of [request.id,request.name,request.phone,request.email,request.details,'SAFA-B61D427C']) {
+    assert.equal(surface.includes(value),false,'logout removes private request value: '+value);
+  }
+  assert.equal(ctx.w.eval('adminRequestRecords.size'),0,'logout clears the in-memory request cache');
+  assert.equal(ctx.w.eval('token'),'', 'logout clears the access token');
+  assert.equal(ctx.w.eval('refreshToken'),'', 'logout clears the refresh token');
+}
 
 (async()=>{
   const owner=create();
@@ -71,12 +87,16 @@ async function login(ctx){ctx.d.querySelector('#email').value='owner@example.inv
   owner.d.querySelector('[data-page="requests"]').click();await tick();
   for(const query of ['SAFA-B61D427C','b61d427c',request.id]){owner.d.querySelector('#requestSearch').value=query;owner.d.querySelector('#requestSearch').dispatchEvent(new owner.w.Event('input',{bubbles:true}));assert.equal(owner.d.querySelectorAll('[data-view-request]').length,1,'request reference searches match');}
   owner.d.querySelector('[data-view-request]').click();
-  assert.match(owner.d.querySelector('dialog').textContent,/تفاصيل سلة اختبار معزولة/);
-  assert.match(owner.d.querySelector('dialog').textContent,/SAFA-B61D427C/);
-  assert.ok(owner.d.getElementById(owner.d.querySelector('dialog').getAttribute('aria-labelledby')),'dialog has accessible heading');
+  const requestDialog=owner.d.querySelector('dialog.pro-dialog[open]');
+  assert.ok(requestDialog,'the request action opens its transient detail dialog');
+  assert.equal(owner.d.querySelectorAll('dialog.pro-dialog[open]').length,1,'exactly one request dialog is active');
+  assert.match(requestDialog.textContent,/تفاصيل سلة اختبار معزولة/);
+  assert.match(requestDialog.textContent,/SAFA-B61D427C/);
+  assert.ok(owner.d.getElementById(requestDialog.getAttribute('aria-labelledby')),'request dialog has accessible heading');
   owner.d.querySelector('#detailStatus').value='in_progress';owner.d.querySelector('#saveRequestStatus').click();await tick();await tick();
   assert.ok(owner.calls.some(x=>x.url==='/rest/v1/service_requests'&&x.method==='PATCH'&&x.body.status==='in_progress'));
   owner.d.querySelector('#logout').click();await tick();assert.equal(owner.d.querySelector('#appView').hidden,true);
+  assertRequestCleanup(owner);
   owner.dom.window.close();
 
   const editor=create('editor');await login(editor);

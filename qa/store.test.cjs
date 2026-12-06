@@ -22,43 +22,69 @@ test("Absent prices stay quotes; zero is a valid configured price; unsafe art UR
   assert.equal(core.normalizeService({id:"x", title:"X", image_url:"javascript:alert(1)"}).image_url, null);
   assert.equal(core.normalizeService({id:"x", title:"X", is_active:false}), null);
   assert.equal(core.normalizeService({id:"x", title:"X", personal_visible:false}), null);
+  assert.equal(core.normalizeService({id:"x", title:"X"}).billing_period, "one_time");
+  assert.equal(core.normalizeService({id:"x", title:"X", billing_period:"monthly"}).billing_period, "monthly");
 });
 
 test("Saved carts contain only bounded IDs and quantities, merging duplicate entries", () => {
   const values = [{id:"graphic", quantity:2, name:"Private name", price:1}, {id:"graphic", quantity:3}, {id:"bad", quantity:-5}, {id:"fraction", quantity:1.5}, {id:"video", quantity:1000}];
   assert.deepEqual(core.normalizeCart(values), [{id:"graphic", quantity:5}, {id:"video", quantity:99}]);
-  assert.equal(core.normalizeCart(Array.from({length:25}, (_, i) => ({id:"service" + i, quantity:1}))).length, 10);
+  assert.equal(core.MAX_ITEMS, 50);
+  assert.equal(core.normalizeCart(Array.from({length:51}, (_, i) => ({id:"service" + i, quantity:1}))).length, 50);
+  assert.equal(core.normalizeCart(Array.from({length:40}, (_, i) => ({id:"service" + i, quantity:1}))).length, 40);
   assert.deepEqual(core.normalizeCart({items:[{id:"web", quantity:1}], email:"private@example.com"}), [{id:"web", quantity:1}]);
 });
 
 test("Totals preserve separate currencies, quote exclusions and decimal precision", () => {
   const rows = catalog();
   const summary = core.totalsFor(core.cartItems([{id:"graphic",quantity:2},{id:"web",quantity:3},{id:"video",quantity:2}], rows));
-  assert.deepEqual(summary, {groups:[{currency:"USD",amount:375,hasFrom:false},{currency:"ILS",amount:151,hasFrom:true}],quoteCount:2,fromCount:2,quantity:7});
+  assert.deepEqual(summary, {groups:[{currency:"USD",billing_period:"one_time",amount:375,hasFrom:false},{currency:"ILS",billing_period:"one_time",amount:151,hasFrom:true}],quoteCount:2,fromCount:2,quantity:7});
   const fractional = [core.normalizeService({id:"a", title:"A", price:0.1, pricing_mode:"fixed", currency:"USD"}), core.normalizeService({id:"b",title:"B",price:0.2,pricing_mode:"fixed",currency:"USD"})];
   assert.equal(core.totalsFor(core.cartItems([{id:"a",quantity:3},{id:"b",quantity:1}],fractional)).groups[0].amount, 0.5);
 });
 
-test("Quotation payload accepts optional contact fields and records quantities with Arabic phone digits", () => {
-  const payload = core.buildRequest({name:"صفا",phone:"+٩٧٢ ٥٩٤ ٧٥٣ ٦٩٩"}, core.cartItems([{id:"graphic",quantity:2},{id:"web",quantity:1}],catalog()), requestId);
+test("Same-currency totals keep recurring fees separate from one-time work and exclude unpriced services", () => {
+  const rows = [
+    {id:"setup", title:"Setup", price:450, pricing_mode:"fixed", currency:"ILS", billing_period:"one_time"},
+    {id:"care", title:"Care", price:300, pricing_mode:"from", currency:"ILS", billing_period:"monthly"},
+    {id:"managed", title:"Management", price:900, pricing_mode:"from", currency:"ILS", billing_period:"monthly"},
+    {id:"custom", title:"Custom", pricing_mode:"quote", currency:"ILS", billing_period:"monthly"}
+  ].map(core.normalizeService);
+  const totals = core.totalsFor(core.cartItems([{id:"setup",quantity:2},{id:"care",quantity:2},{id:"managed",quantity:1},{id:"custom",quantity:1}],rows));
+  assert.deepEqual(totals,{groups:[{currency:"ILS",billing_period:"one_time",amount:900,hasFrom:false},{currency:"ILS",billing_period:"monthly",amount:1500,hasFrom:true}],quoteCount:1,fromCount:3,quantity:6});
+});
+
+test("Quotation payload contains explicit service snapshots, a standalone brief and no forged server-owned fields", () => {
+  const rows=catalog(); rows[1].billing_period="monthly";
+  const payload = core.buildRequest({name:"صفا",phone:"+٩٧٢ ٥٩٤ ٧٥٣ ٦٩٩",details:"  تفاصيل المشروع فقط  ",status:"approved",customer_id:"forged-customer",estimated_totals:[{total:0}],services:["Forged service"],created_at:"2000-01-01",admin_notes:"forged"}, core.cartItems([{id:"graphic",quantity:2},{id:"web",quantity:1}],rows), requestId);
   assert.equal(payload.phone,"+972594753699");
-  assert.equal(payload.email,null); assert.equal(payload.company,null); assert.equal(payload.status,"new");
-  assert.deepEqual(payload.services,["تصميم جرافيكي × 2","موقع إلكتروني × 1"]);
-  assert.match(payload.details,/graphic × 2 \| quote/);
-  assert.match(payload.details,/web × 1 \| fixed: 125.00 USD/);
-  assert.ok(payload.details.length <= 2000);
+  assert.equal(payload.email,null); assert.equal(payload.company,null);
+  assert.deepEqual(Object.keys(payload).sort(),["id","name","phone","email","company","details","services","order_items"].sort());
+  assert.deepEqual(payload.services,[],'the server supplies readable service names');
+  assert.deepEqual(payload.order_items,[
+    {service_id:"graphic",quantity:2,unit_price:null,currency:"ILS",pricing_mode:"quote",billing_period:"one_time"},
+    {service_id:"web",quantity:1,unit_price:125,currency:"USD",pricing_mode:"fixed",billing_period:"monthly"}
+  ]);
+  assert.equal(payload.details,"تفاصيل المشروع فقط");
+  assert.ok(!JSON.stringify(payload).includes('forged'));
   assert.equal(payload.id,requestId);
 });
 
-test("Validation prevents invalid contacts, overlong combined details and invalid references", () => {
+test("Validation bounds the brief independently at 2000 characters and rejects invalid contacts, quantities and references", () => {
   const items = core.cartItems([{id:"web",quantity:1}],catalog());
   const valid = {name:"Name",phone:"0594753699"};
   assert.throws(()=>core.buildRequest({...valid,phone:"123"},items,requestId),/^Error: phone$/);
   assert.throws(()=>core.buildRequest({...valid,email:"broken"},items,requestId),/^Error: email$/);
   assert.throws(()=>core.buildRequest({...valid,name:"a".repeat(101)},items,requestId),/^Error: name$/);
-  assert.throws(()=>core.buildRequest({...valid,details:"a".repeat(2000)},items,requestId),/^Error: details$/);
+  assert.equal(core.buildRequest({...valid,details:"a".repeat(2000)},items,requestId).details,"a".repeat(2000));
+  assert.throws(()=>core.buildRequest({...valid,details:"a".repeat(2001)},items,requestId),/^Error: details$/);
   assert.throws(()=>core.buildRequest(valid,items,"not-a-reference"),/^Error: reference$/);
   assert.throws(()=>core.buildRequest(valid,[],requestId),/^Error: cart$/);
+  assert.throws(()=>core.buildRequest(valid,[items[0],items[0]],requestId),/^Error: cart$/);
+  assert.throws(()=>core.buildRequest(valid,[{...items[0],quantity:100}],requestId),/^Error: cart$/);
+  const full = Array.from({length:50},(_,index)=>({...items[0],id:"service-"+index}));
+  assert.equal(core.buildRequest(valid,full,requestId).order_items.length,50);
+  assert.throws(()=>core.buildRequest(valid,[...full,{...items[0],id:"service-50"}],requestId),/^Error: cart$/);
 });
 
 async function waitFor(predicate, message="condition") {
@@ -73,17 +99,26 @@ async function harness(options={}) {
   w.HTMLElement.prototype.scrollIntoView = function() {};
   w.HTMLDialogElement.prototype.showModal = function() { this.setAttribute("open",""); };
   w.HTMLDialogElement.prototype.close = function() { this.removeAttribute("open"); this.dispatchEvent(new w.Event("close")); };
-  const state = {rows:options.rows || sampleRows(), posts:[], reads:[], postHandler:options.postHandler, readHandler:options.readHandler};
+  const state = {rows:options.rows || sampleRows(), posts:[], postRequests:[], reads:[], postHandler:options.postHandler, readHandler:options.readHandler, auth:null};
   const response = (value,status=200) => ({ok:status>=200&&status<300,status,json:async()=>value});
+  if (options.auth) {
+    state.auth={user:options.auth.user || null,profile:options.auth.profile || null,token:options.auth.token || null,tokenCalls:0};
+    w.SafaAuth={
+      ready:options.auth.ready || Promise.resolve(),
+      getState:()=>({user:state.auth.user,profile:state.auth.profile}),
+      async getAccessToken() { state.auth.tokenCalls++; return options.auth.getToken ? options.auth.getToken(state.auth) : state.auth.token; }
+    };
+  }
   if (options.cart) w.localStorage.setItem(core.STORAGE_KEY,JSON.stringify(options.cart));
   w.fetch = async (url,config={}) => {
     if (url.includes("/service_requests") && config.method === "POST") {
       const payload = JSON.parse(config.body); state.posts.push(payload);
-      return state.postHandler ? state.postHandler(payload,response) : response(null,201);
+      state.postRequests.push({payload,headers:{...config.headers},signal:config.signal});
+      return state.postHandler ? state.postHandler(payload,response,config) : response(null,201);
     }
     if (url.includes("/services?") && !config.method) {
       state.reads.push(url);
-      return state.readHandler ? state.readHandler(url,response) : response(state.rows);
+      return state.readHandler ? state.readHandler(url,response,config) : response(state.rows);
     }
     throw Error("Unexpected network call: " + url);
   };
@@ -186,7 +221,8 @@ domTest("Changed prices require review, including a change after checkout was op
   assert.equal(h.w.document.querySelector('#checkout-phone').value,'0594753699');
   assert.equal(h.w.document.querySelector('#checkout-details').value,'Keep this project brief');
   h.submit(); await waitFor(()=>h.w.document.querySelector('.order-reference'),"reviewed price submission");
-  assert.equal(h.state.posts.length,1); assert.match(h.state.posts[0].details,/175\.00 USD/);
+  assert.equal(h.state.posts.length,1); assert.equal(h.state.posts[0].details,'Keep this project brief');
+  assert.deepEqual(h.state.posts[0].order_items,[{service_id:'web',quantity:1,unit_price:175,currency:'USD',pricing_mode:'fixed',billing_period:'one_time'}]);
 });
 
 domTest("Keyboard focus survives catalog filters, cart quantities, removal and service-dialog return", async t => {
@@ -242,4 +278,134 @@ domTest("Catalog strings are rendered as text and English switching preserves th
   h.click('[data-add-service="web"]'); h.w.document.documentElement.lang='en';
   await waitFor(()=>h.w.document.querySelector('[data-service-id="web"] h3').textContent==='Website',"English catalog");
   assert.equal(h.w.SafaStore.getCart()[0].id,'web'); assert.equal(h.w.document.querySelector('[data-cart-count]').textContent,'1');
+});
+
+domTest("The cart displays separate same-currency monthly and one-time subtotals without implying a subscription", async t => {
+  const rows=[
+    {id:'once',title:'إعداد لمرة واحدة',title_en:'Setup',category:'web',price:200,currency:'ILS',pricing_mode:'fixed',billing_period:'one_time'},
+    {id:'monthly',title:'إدارة شهرية',title_en:'Monthly care',category:'marketing',price:300,currency:'ILS',pricing_mode:'from',billing_period:'monthly'}
+  ];
+  const h=await harness({rows}); t.after(h.close);
+  h.w.document.documentElement.lang='en';
+  h.click('[data-add-service="once"]'); h.click('[data-add-service="monthly"]'); h.click('[data-cart-open]');
+  await waitFor(()=>h.w.document.querySelector('#cartDialog').textContent.includes('Monthly services'));
+  const lines=[...h.w.document.querySelectorAll('#cartDialog .cart-total-line:not(.cart-initial-total)')];
+  assert.equal(lines.length,2);
+  assert.match(lines[0].textContent,/One-time services.*200/);
+  assert.match(lines[1].textContent,/Monthly services.*300.*\/ month/);
+  assert.ok(!lines.some(line=>line.textContent.includes('500')));
+  assert.match(h.w.document.querySelector('#cartDialog .cart-initial-total').textContent,/Initial total \(includes one month\).*From.*500/);
+  assert.match(h.w.document.querySelector('#cartDialog').textContent,/no subscription or automatic renewal/);
+  await h.checkout();
+  assert.equal(h.w.document.querySelectorAll('#checkoutDialog .cart-total-line:not(.cart-initial-total)').length,2);
+  assert.match(h.w.document.querySelector('#checkoutDialog .cart-initial-total').textContent,/includes one month.*500/);
+  assert.equal(h.w.document.querySelector('#checkout-details').maxLength,2000);
+});
+
+domTest("Changing only billing_period after opening checkout requires a new review before any request", async t => {
+  const h=await harness(); t.after(h.close);
+  h.click('[data-add-service="web"]'); await h.checkout();
+  h.fill('name','Billing reviewer'); h.fill('phone','0594753699'); h.fill('details','Preserve this brief');
+  h.state.rows=h.state.rows.map(row=>row.id==='web'?{...row,billing_period:'monthly'}:row);
+  h.submit();
+  await waitFor(()=>h.w.document.querySelector('#cartDialog').open && !h.w.document.querySelector('#checkoutDialog').open,'billing-period review');
+  assert.equal(h.state.posts.length,0);
+  assert.equal(h.w.document.querySelector('#storeCheckoutForm'),null);
+  assert.match(h.w.document.querySelector('#cartDialog .cart-total-line').textContent,/شهر/);
+  assert.match(h.w.document.querySelector('#cartDialog .store-warning').textContent,/راجع التفاصيل الحالية/);
+  h.click('[data-checkout]'); await waitFor(()=>h.w.document.querySelector('#checkoutDialog').open);
+  assert.equal(h.w.document.querySelector('#checkout-details').value,'Preserve this brief');
+  h.submit(); await waitFor(()=>h.state.posts.length===1);
+  assert.deepEqual(h.state.posts[0].order_items,[{service_id:'web',quantity:1,unit_price:125,currency:'USD',pricing_mode:'fixed',billing_period:'monthly'}]);
+});
+
+domTest("Authenticated requests await auth readiness and use a fresh Bearer token while excluding forged form fields", async t => {
+  let finishReady;
+  const ready=new Promise(resolve=>{finishReady=resolve;});
+  const h=await harness({auth:{user:{id:'customer-a'},token:'stale-token',ready}}); t.after(h.close);
+  h.click('[data-add-service="web"]'); await h.checkout();
+  h.fill('name','Signed customer'); h.fill('phone','0594753699'); h.fill('details','Only the supplied brief');
+  const form=h.w.document.querySelector('#storeCheckoutForm');
+  for (const [name,value] of Object.entries({customer_id:'other-customer',status:'approved',estimated_totals:'[{"total":0}]',services:'Fake service',admin_notes:'forged'})) {
+    const input=h.w.document.createElement('input'); input.type='hidden'; input.name=name; input.value=value; form.append(input);
+  }
+  h.submit(); await waitFor(()=>h.state.reads.length===3,'submission catalog refresh');
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.equal(h.state.auth.tokenCalls,0); assert.equal(h.state.posts.length,0);
+  h.state.auth.token='fresh-token-at-submit'; finishReady();
+  await waitFor(()=>h.w.document.querySelector('.order-reference'));
+  assert.equal(h.state.auth.tokenCalls,1);
+  assert.equal(h.state.postRequests[0].headers.Authorization,'Bearer fresh-token-at-submit');
+  assert.equal(h.state.postRequests[0].headers['Content-Type'],'application/json');
+  assert.ok(h.state.postRequests[0].headers.apikey);
+  const payload=h.state.posts[0];
+  assert.deepEqual(Object.keys(payload).sort(),['id','name','phone','email','company','details','services','order_items'].sort());
+  assert.equal(payload.details,'Only the supplied brief'); assert.deepEqual(payload.services,[]);
+  assert.deepEqual(payload.order_items,[{service_id:'web',quantity:1,unit_price:125,currency:'USD',pricing_mode:'fixed',billing_period:'one_time'}]);
+  assert.ok(!JSON.stringify(payload).includes('other-customer')); assert.ok(!JSON.stringify(payload).includes('forged'));
+  assert.ok(h.w.document.querySelector('a[href="/account/#requests"]'));
+});
+
+domTest("An explicitly guest request omits Authorization and never invents customer identity", async t => {
+  const h=await harness({auth:{user:null,token:null}}); t.after(h.close);
+  h.click('[data-add-service="graphic"]'); await h.checkout(); h.fill('name','Guest'); h.fill('phone','0594753699');
+  h.submit(); await waitFor(()=>h.w.document.querySelector('.order-reference'));
+  assert.equal(h.state.auth.tokenCalls,1);
+  assert.equal(Object.hasOwn(h.state.postRequests[0].headers,'Authorization'),false);
+  assert.equal(Object.hasOwn(h.state.posts[0],'customer_id'),false);
+  assert.equal(h.w.document.querySelector('a[href="/account/#requests"]'),null);
+});
+
+domTest("Expired or changed authenticated sessions cannot silently fall back to guest submission", async t => {
+  for (const scenario of ['expired','changed']) {
+    const h=await harness({auth:{user:{id:'customer-a'},getToken:async state=>{
+      state.user=scenario==='expired'?null:{id:'customer-b'};
+      return scenario==='expired'?null:'customer-b-token';
+    }}}); t.after(h.close);
+    h.click('[data-add-service="web"]'); await h.checkout(); h.fill('name','Customer A'); h.fill('phone','0594753699'); h.fill('details','Keep my project');
+    h.submit(); await waitFor(()=>!h.w.document.querySelector('#storeCheckoutError').hidden,scenario+' session message');
+    assert.equal(h.state.posts.length,0,scenario+' must not make any POST');
+    assert.match(h.w.document.querySelector('#storeCheckoutError').textContent,/جلسة حسابك/);
+    assert.equal(h.w.SafaStore.getCart().length,1);
+    assert.equal(h.w.document.querySelector('#checkout-details').value,'Keep my project');
+    assert.equal(h.w.document.querySelector('.order-reference'),null);
+  }
+});
+
+domTest("Authentication failure from the server is never retried anonymously; an explicit retry gets a fresh token", async t => {
+  let attempt=0;
+  const h=await harness({auth:{user:{id:'customer-a'},token:'expired-token'},postHandler:(_payload,response)=>response(null,++attempt===1?401:201)}); t.after(h.close);
+  h.click('[data-add-service="web"]'); await h.checkout(); h.fill('name','Customer A'); h.fill('phone','0594753699');
+  h.submit(); await waitFor(()=>!h.w.document.querySelector('#storeCheckoutError').hidden);
+  assert.equal(h.state.posts.length,1); assert.equal(h.state.postRequests[0].headers.Authorization,'Bearer expired-token');
+  assert.equal(h.w.SafaStore.getCart().length,1); assert.equal(h.w.document.querySelector('.order-reference'),null);
+  h.state.auth.token='renewed-token'; h.submit(); await waitFor(()=>h.w.document.querySelector('.order-reference'));
+  assert.equal(h.state.posts.length,2); assert.equal(h.state.auth.tokenCalls,2);
+  assert.equal(h.state.postRequests[1].headers.Authorization,'Bearer renewed-token');
+  assert.equal(h.state.posts[1].id,h.state.posts[0].id);
+});
+
+domTest("Signing out during the pre-submit catalog refresh cannot downgrade an authenticated request to a guest", async t => {
+  const h=await harness({auth:{user:{id:'customer-a'},token:'customer-a-token'}}); t.after(h.close);
+  h.click('[data-add-service="web"]'); await h.checkout(); h.fill('name','Customer A'); h.fill('phone','0594753699'); h.fill('details','Account-bound brief');
+  let finishRead;
+  h.state.readHandler=(_url,response)=>new Promise(resolve=>{finishRead=()=>resolve(response(h.state.rows));});
+  h.submit(); await waitFor(()=>finishRead,'pending catalog verification');
+  h.state.auth.user=null; h.state.auth.token=null; finishRead();
+  await waitFor(()=>h.state.posts.length || !h.w.document.querySelector('#storeCheckoutError')?.hidden,'session protection outcome');
+  assert.equal(h.state.posts.length,0,'identity must be bound before the asynchronous catalog refresh');
+  assert.equal(h.w.SafaStore.getCart().length,1);
+  assert.match(h.w.document.querySelector('#storeCheckoutError').textContent,/جلسة حسابك/);
+});
+
+domTest("A guest-to-account change during token retrieval cannot attach the earlier guest brief to the new account", async t => {
+  let finishToken;
+  const h=await harness({auth:{user:null,getToken:()=>new Promise(resolve=>{finishToken=resolve;})}}); t.after(h.close);
+  h.click('[data-add-service="web"]'); await h.checkout(); h.fill('name','Original guest'); h.fill('phone','0594753699'); h.fill('details','Guest-only brief');
+  h.submit(); await waitFor(()=>finishToken,'pending token retrieval');
+  h.state.auth.user={id:'new-customer'}; h.state.auth.token='new-customer-token'; finishToken('new-customer-token');
+  await waitFor(()=>h.state.posts.length || !h.w.document.querySelector('#storeCheckoutError')?.hidden,'guest identity protection outcome');
+  assert.equal(h.state.posts.length,0,'the starting guest identity must be compared even when expectedCustomer is null');
+  assert.equal(h.w.SafaStore.getCart().length,1);
+  assert.equal(h.w.document.querySelector('#checkout-details').value,'Guest-only brief');
 });

@@ -1,0 +1,33 @@
+{
+  "method": "Built-in image generation",
+  "purpose": "Illustrative service concepts, not completed client projects",
+  "people": "No people in any image",
+  "logo": "Original supplied JPEG copied byte-for-byte; not generated or edited.",
+  "logo_sha256": "7b062259286cce3d28412a7eb9642ec8f9607c633a1e063231c3cefa82edc7b7",
+  "assets": [
+    {
+      "asset": "assets/catalog-branding.webp",
+      "prompt": "Use case: product-mockup. Website service catalog card, landscape 3:2. Create a polished realistic fictional graphic design and visual identity presentation: luxurious textured business cards, folded brand guide, letterhead, color swatches, and blank packaging artfully arranged on an ivory studio table, deep aubergine and warm coral accents. Crisp contemporary editorial photography, beautiful natural shadows, exceptionally detailed paper texture. All marks abstract and fictitious, no recognizable brands, no text paragraphs, no people, no watermark. This demonstrates branding/design work, not a logo for the website."
+    },
+    {
+      "asset": "assets/catalog-social.webp",
+      "prompt": "Use case: ads-marketing. Website service catalog card, landscape 3:2. A beautiful coherent fictitious social media content campaign displayed as an overlapping grid of square posts and tall story layouts, for an artisan coffee and citrus drinks brand. Rich orange, cream, violet design, high quality product photography in the posts, elegant bold graphic typography with only short generic English words, abstract motion shapes, small phone mockup. Studio editorial presentation with depth and soft shadows, no real brand logos, no people, no watermark."
+    },
+    {
+      "asset": "assets/catalog-web.webp",
+      "prompt": "Use case: ui-mockup. Website services catalog card, landscape 3:2. Photorealistic studio mockup of an open thin laptop and smartphone showing an exceptionally refined fictional e-commerce website for sculptural desk lamps. White and lilac page, coral purchase buttons, clean realistic responsive interface, product image of a violet sculptural lamp and pale stone accessories. Tactile cream backdrop, gentle shadows, angle showing both screens clearly. No human figures, no recognizable device logos or real brand names, no watermark."
+    },
+    {
+      "asset": "assets/catalog-video.webp",
+      "prompt": "Use case: product-mockup. Website service catalog card, landscape 3:2. Beautiful cinematic content creation and video editing concept photographed in a sophisticated studio: professional compact video camera beside a monitor with a fictional editing timeline and vibrant abstract purple orange motion graphic preview, a small clapperboard and a microphone subtly placed. Warm cream and deep purple backdrop, precise reflections, realistic materials, sophisticated not crowded. No people, no real logos, no watermark, no legible dense text."
+    },
+    {
+      "asset": "assets/catalog-marketing.webp",
+      "prompt": "Use case: ui-mockup. Website service catalog card, landscape 3:2. Premium realistic digital marketing planning scene: a tablet with an elegant fictional analytics dashboard of colored charts (do not show precise numeric performance claims), campaign creative cards with product photographs of sneakers and coffee, a notebook with abstract planning shapes on an ivory desk. Violet, coral, charcoal, cream palette, art-directed soft light, professional contemporary composition. No people, no identifiable brand logos, no watermark."
+    },
+    {
+      "asset": "assets/catalog-print.webp",
+      "prompt": "Use case: product-mockup. Website service catalog card, landscape 3:2. A premium fictional print design collection beautifully arranged: folded brochure, poster, menu, paper shopping bag, packaging sleeve and business cards with bold geometric coral orange and violet artwork on cream stock. Elegant editorial still-life photo, careful paper textures, softly lit stone studio surface, coherent refined composition. No people, no real logos or real company names, only minimal abstract typography if needed, no watermark."
+    }
+  ]
+}

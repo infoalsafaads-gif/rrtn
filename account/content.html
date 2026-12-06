@@ -1,0 +1,47 @@
+<section class="account-shell" aria-labelledby="accountHeading">
+  <aside class="account-story">
+    <a href="/" class="account-logo"><img src="/assets/alsafa-logo-original.jpg" alt="شعار الصفا الأصلي" width="112" height="112"></a>
+    <p class="eyebrow">YOUR NEXT CHAPTER</p>
+    <h1 id="accountHeading" data-en="Your ideas.<br>Your own space.">أفكارك.<br>ومساحتك الخاصة.</h1>
+    <p data-en="Choose your services, keep your details in one place and follow your project with Safa.">اختر خدماتك، احفظ تفاصيلك، وتابع مشروعك معي من مكان واحد.</p>
+    <ol class="account-benefits"><li><span>01</span><div><strong data-en="A profile that knows you">ملفك جاهز للتواصل</strong><p data-en="Your information helps us understand your business.">معلوماتك بتساعدني أفهم مشروعك.</p></div></li><li><span>02</span><div><strong data-en="Your services, together">كل خدماتك بطلب واحد</strong><p data-en="Clear estimates before we agree the details.">تقدير واضح قبل ما نتفق على التفاصيل.</p></div></li><li><span>03</span><div><strong data-en="Stay in the loop">تابع كل خطوة</strong><p data-en="Your requests and their current status, whenever you need them.">طلباتك وحالتها الحالية، بأي وقت.</p></div></li></ol>
+    <span class="account-story-foot">SAFA ABU SAFA / AL SAFA</span>
+  </aside>
+  <div class="account-workspace">
+    <p id="accountLoading" class="account-status" role="status" data-en="Loading your account…">جارٍ تحميل حسابك…</p>
+    <div id="accountGuest" hidden>
+      <div class="auth-tabs" role="tablist" aria-label="الدخول أو إنشاء حساب"><button type="button" id="loginTab" role="tab" aria-controls="emailAuthForm" aria-selected="true" data-auth-mode="login" data-en="Sign in">تسجيل الدخول</button><button type="button" id="signupTab" role="tab" aria-controls="emailAuthForm" aria-selected="false" data-auth-mode="signup" data-en="Create account">إنشاء حساب</button></div>
+      <h2 id="authTitle">أهلًا برجعتك.</h2><p id="authIntro" class="account-subtitle">سجّل دخولك وتابع أفكارك وطلباتك.</p>
+      <form id="emailAuthForm" class="account-form">
+        <label id="signupNameField" hidden><span data-en="Your full name">اسمك الكامل</span><input name="fullName" autocomplete="name" maxlength="100"></label>
+        <label><span data-en="Email address">البريد الإلكتروني</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+        <label><span data-en="Password">كلمة المرور</span><span class="password-input"><input name="password" id="accountPassword" type="password" autocomplete="current-password" minlength="8" maxlength="128" required><button type="button" data-password-toggle="accountPassword" aria-label="إظهار كلمة المرور" data-aria-en="Show password">◉</button></span></label>
+        <p id="signupPasswordHint" class="field-hint" hidden data-en="Use at least 8 characters. Confirm your email using the link we send before signing in.">استخدم 8 أحرف على الأقل. قبل الدخول، أكّد بريدك من الرابط الذي يصلك.</p>
+        <button type="button" id="forgotPassword" class="account-text-button" data-en="Forgot your password?">نسيت كلمة المرور؟</button>
+        <button type="submit" class="btn btn-primary account-submit" id="emailAuthSubmit">تسجيل الدخول</button>
+      </form>
+      <p class="auth-divider" data-en="or use another way">أو اختر طريقة أخرى</p>
+      <div class="provider-options"><button type="button" class="provider-button facebook-button" id="facebookSignIn" disabled><b aria-hidden="true">f</b><span data-en="Continue with Facebook">الدخول باستخدام فيسبوك</span><small id="facebookStatus"></small></button><button type="button" class="provider-button whatsapp-button" id="whatsappSignIn" disabled><b aria-hidden="true">◉</b><span data-en="Continue with WhatsApp">الدخول باستخدام واتساب</span><small id="whatsappStatus"></small></button></div>
+      <form id="whatsappAuthForm" class="account-form whatsapp-auth" hidden>
+        <label><span data-en="WhatsApp number with country code">رقم واتساب مع رمز الدولة</span><input name="phone" type="tel" autocomplete="tel" dir="ltr" placeholder="+972…" maxlength="20" required></label>
+        <button type="button" class="btn btn-secondary" id="sendWhatsAppCode" data-en="Send WhatsApp code">أرسل رمز التحقق على واتساب</button>
+        <div id="whatsappVerifyFields" hidden><label><span data-en="Verification code">رمز التحقق</span><input name="token" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" dir="ltr"></label><button type="submit" class="btn btn-primary" data-en="Verify and sign in">تحقق وسجّل الدخول</button></div>
+      </form>
+      <p class="account-consent" data-en="Your profile details and requests are visible to AL SAFA administration for follow-up. Facebook shares only information you permit; we never receive your Facebook password or private messages.">بيانات ملفك وطلباتك تظهر لإدارة الصفا لمتابعتها. فيسبوك يشارك فقط المعلومات التي تسمح بها؛ لا تصلنا كلمة مرور فيسبوك أو رسائلك الخاصة.</p>
+      <a class="account-text-button" href="/privacy/" data-en="How your information is used">كيف نستخدم بياناتك؟</a>
+    </div>
+    <form id="passwordRecoveryForm" class="account-form" hidden>
+      <h2 data-en="Choose a new password">اختر كلمة مرور جديدة</h2><p class="account-subtitle" data-en="Your recovery link was received. Update your password to continue.">وصل رابط الاستعادة. حدّث كلمة المرور لتكمل.</p>
+      <label><span data-en="New password">كلمة المرور الجديدة</span><input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button type="submit" class="btn btn-primary" data-en="Save new password">احفظ كلمة المرور الجديدة</button>
+    </form>
+    <div id="accountMember" hidden>
+      <div class="member-top"><div><p class="eyebrow" data-en="YOUR ACCOUNT">حسابك</p><h2 id="memberGreeting"></h2><p id="memberEmail" dir="ltr"></p></div><button type="button" id="accountSignOut" class="btn btn-secondary" data-en="Sign out">تسجيل الخروج</button></div>
+      <a id="ownerDashboard" class="owner-dashboard-link" href="/admin/" hidden data-en="Open administration dashboard →">افتح لوحة الإدارة ←</a>
+      <nav class="member-tabs" aria-label="حسابي"><button type="button" data-member-tab="requests" aria-pressed="true" data-en="My requests">طلباتي</button><button type="button" data-member-tab="profile" aria-pressed="false" data-en="My details">بياناتي</button><button type="button" data-member-tab="security" aria-pressed="false" data-en="Account settings">إعدادات الحساب</button></nav>
+      <section id="memberRequests"><div class="account-section-heading"><h3 data-en="Your next projects">مشاريعك القادمة</h3><button type="button" class="account-text-button" id="refreshRequests" data-en="Refresh">تحديث</button></div><div id="customerRequests" aria-live="polite"></div><button type="button" id="moreRequests" class="btn btn-secondary" hidden data-en="Load more requests">عرض طلبات أخرى</button><a href="/services.html" class="btn btn-primary" data-en="Choose more services">اختر خدمات جديدة</a></section>
+      <section id="memberProfile" hidden><h3 data-en="Tell me about you">خلّيني أتعرّف عليك</h3><form id="customerProfileForm" class="account-form profile-grid"><label><span data-en="Full name">الاسم الكامل</span><input name="full_name" autocomplete="name" maxlength="100" required></label><label><span data-en="Contact / WhatsApp number">رقم التواصل / واتساب</span><input name="contact_phone" type="tel" autocomplete="tel" maxlength="40" dir="ltr"></label><label><span data-en="Business or project">اسم الشركة أو المشروع</span><input name="company" autocomplete="organization" maxlength="120"></label><label><span data-en="City">المدينة</span><input name="city" autocomplete="address-level2" maxlength="100"></label><label class="full-row"><span data-en="Website (optional, https://)">موقعك (اختياري، يبدأ بـ https://)</span><input name="website" type="url" maxlength="2048" placeholder="https://" dir="ltr"></label><p class="field-hint full-row" data-en="These details are shared with AL SAFA administration to prepare and follow up your requests.">تظهر هذه البيانات لإدارة الصفا لتجهيز طلباتك ومتابعتها.</p><button type="submit" class="btn btn-primary full-row" data-en="Save my details">احفظ بياناتي</button></form></section>
+      <section id="memberSecurity" hidden><h3 data-en="Connected sign-in methods">طرق الدخول المرتبطة</h3><p id="connectedProviders" class="account-subtitle"></p><button type="button" class="provider-button facebook-button" id="linkFacebook" disabled><b aria-hidden="true">f</b><span data-en="Link this account with Facebook">اربط حسابك بفيسبوك</span></button><p id="linkFacebookNote" class="field-hint"></p><form id="memberPasswordForm" class="account-form"><h3 data-en="Update your password">تحديث كلمة المرور</h3><label><span data-en="New password (at least 8 characters)">كلمة مرور جديدة (8 أحرف على الأقل)</span><input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button type="submit" class="btn btn-secondary" data-en="Update password">تحديث كلمة المرور</button></form></section>
+    </div>
+    <p id="accountFeedback" class="account-status" role="status" aria-live="polite" hidden></p>
+  </div>
+</section>

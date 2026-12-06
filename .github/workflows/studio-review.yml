@@ -1,7 +1,7 @@
 name: Service store review
 on:
   push:
-    branches: [safa-service-store]
+    branches: [safa-service-store, customer-accounts-store]
   pull_request:
     branches: [main]
 permissions:
@@ -20,10 +20,13 @@ jobs:
       - name: Install pinned DOM test dependency
         run: npm ci --prefix qa --ignore-scripts
       - name: Check JavaScript syntax
-        run: rg --files -g '*.js' -g '!qa/node_modules/**' -0 | xargs -0 -n1 node --check
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z -- '*.js' | xargs -0 -r -n1 node --check
       - name: Run isolated store, content and administration regressions
         env:
           JSDOM_PATH: ${{ github.workspace }}/qa/node_modules/jsdom
         run: |
-          node --test qa/store.test.cjs qa/cms.test.cjs qa/language.test.cjs
+          node --test qa/*.test.cjs
           node admin/experience.test.cjs
