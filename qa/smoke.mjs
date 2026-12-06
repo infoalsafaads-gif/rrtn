@@ -324,7 +324,10 @@ try {
         const dimensions = await page.evaluate(() => ({viewport: innerWidth, html: document.documentElement.scrollWidth, body: document.body.scrollWidth}));
         assert(dimensions.html <= dimensions.viewport + 1 && dimensions.body <= dimensions.viewport + 1, "Horizontal overflow at " + width + "px on " + route + ": " + JSON.stringify(dimensions));
         const targets = await page.locator("#navigation a").evaluateAll(nodes => nodes.map(node => ({path: new URL(node.href).pathname, hash: new URL(node.href).hash})));
-        assert(targets.every(target => target.path === "/" && ["#portfolio", "#about", "#request", "#contact"].includes(target.hash)), "Header section links must lead to the homepage on " + route);
+        const sections = targets.filter(target => target.hash);
+        assert.deepEqual(sections.map(target => target.hash).sort(), ["#about", "#contact", "#portfolio", "#request"], "Header must retain its four section links on " + route);
+        assert(sections.every(target => target.path === "/"), "Header section links must lead to the homepage on " + route);
+        assert(targets.filter(target => !target.hash).every(target => target.path === "/admin/"), "Any header administration link must lead to /admin/ on " + route);
       }
     }
     await page.setViewportSize({width: 800, height: 900});

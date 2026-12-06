@@ -104,6 +104,10 @@ h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.55; }
 .button-primary, .btn.p { color: #1c1d1b; background: var(--button); border-color: var(--button); }
 .button-primary:hover, .btn.p:hover { background: var(--button-hover); border-color: var(--button-hover); }
 .arrow { font-family: Arial, sans-serif; font-size: 1.4rem; font-weight: 400; }
+.direction-icon { display: block; width: 1em; height: 1em; flex-shrink: 0; }
+.arrow, .text-link > [aria-hidden], .hero-bottom a > [aria-hidden], .about-signature > span, .contact-arrow > span, .contact-grid > a > [aria-hidden] { display: inline-flex; align-items: center; justify-content: center; }
+.text-link > .direction-icon { width: 20px; height: 20px; }
+html[dir="rtl"] .back-arrow { transform: rotate(180deg); }
 .text-link { display: inline-flex; align-items: center; gap: .85rem; min-height: 44px; font-size: .82rem; padding-block: .35rem; border-bottom: 1px solid var(--line); transition: border-color .18s ease; }
 .text-link:hover { border-color: var(--accent); }
 .text-link > [aria-hidden] { font-family: Arial, sans-serif; font-size: 1.25rem; }

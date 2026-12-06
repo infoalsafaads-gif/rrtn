@@ -14,6 +14,34 @@
     if (className) node.className = className;
     return node;
   };
+  function svgIcon(kind) {
+    const namespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(namespace, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "cms-icon cms-icon--" + kind);
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    if (kind === "loading") {
+      for (const x of [5, 12, 19]) {
+        const circle = document.createElementNS(namespace, "circle");
+        circle.setAttribute("cx", String(x));
+        circle.setAttribute("cy", "12");
+        circle.setAttribute("r", "1.7");
+        circle.setAttribute("fill", "currentColor");
+        circle.setAttribute("stroke", "none");
+        svg.append(circle);
+      }
+    } else {
+      const path = document.createElementNS(namespace, "path");
+      path.setAttribute("d", {
+        arrow: "M7 17 17 7M7 7h10v10",
+        retry: "M20 7v5h-5M20 12a8 8 0 1 0-2.3 5.7",
+        play: "M8 5 19 12 8 19Z"
+      }[kind]);
+      svg.append(path);
+    }
+    return svg;
+  }
   const data = {}, requests = {}, queries = {};
   let category = "", visibleCount = 6;
   const groups = ["", "design", "video", "web"];
@@ -65,8 +93,9 @@
   function state(kind, message, resource, detail) {
     const box = el("div", null, "cms-state cms-state--" + kind);
     if (kind === "error") box.setAttribute("role", "status");
-    const mark = el("span", kind === "loading" ? "· · ·" : kind === "error" ? "↻" : "↗", "cms-state-mark");
+    const mark = el("span", null, "cms-state-mark");
     mark.setAttribute("aria-hidden", "true");
+    mark.append(svgIcon(kind === "loading" ? "loading" : kind === "error" ? "retry" : "arrow"));
     box.append(mark, el("p", message, "cms-state-title"));
     if (detail) box.append(el("p", detail, "cms-state-detail"));
     if (kind === "error") {
@@ -143,7 +172,8 @@
     if (projectGroup(row) !== "web") return null;
     const url = safeURL(row.project_url);
     if (!url) return null;
-    const link = el("a", tx("زيارة الموقع", "Visit website") + " ↗", "project-link project-visit");
+    const link = el("a", tx("زيارة الموقع", "Visit website"), "project-link project-visit");
+    link.append(svgIcon("arrow"));
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -157,8 +187,9 @@
     const url = safeURL(row.media_url);
     if (!url) article.append(mediaPlaceholder(row));
     else if (row.media_type === "video") {
-      const button = el("button", null, "studio-media-button cms-video-button"), icon = el("span", "▶", "cms-play-icon");
+      const button = el("button", null, "studio-media-button cms-video-button"), icon = el("span", null, "cms-play-icon");
       icon.setAttribute("aria-hidden", "true");
+      icon.append(svgIcon("play"));
       button.type = "button";
       button.setAttribute("aria-label", tx("شاهد الفيديو: ", "Watch video: ") + projectTitle(row));
       button.append(icon, el("span", tx("شاهد الفيديو", "Watch video"), "cms-video-label"));
@@ -179,7 +210,8 @@
     body.append(label, el("h3", projectTitle(row)));
     if (kind === "offers" && tr(row, "body")) body.append(el("p", tr(row, "body")));
     if (kind === "portfolio" && row.id) {
-      const actions = el("div", null, "cms-card-actions"), detail = el("a", tx("تفاصيل العمل", "Project details") + " ↗", "project-link");
+      const actions = el("div", null, "cms-card-actions"), detail = el("a", tx("تفاصيل العمل", "Project details"), "project-link");
+      detail.append(svgIcon("arrow"));
       detail.href = localProject(row);
       actions.append(detail);
       const visit = websiteLink(row);
