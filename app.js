@@ -321,7 +321,7 @@ var T = {
   });
 
   function setLanguage(language) {
-    const selected = Object.hasOwn(T, language) ? language : "ar";
+    const selected = language === "en" ? "en" : "ar";
     const strings = T[selected];
     root.lang = selected;
     root.dir = selected === "ar" ? "rtl" : "ltr";
