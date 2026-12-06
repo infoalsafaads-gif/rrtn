@@ -2,7 +2,7 @@
 "use strict";
 const root=document.documentElement,base="https://kihfrehwkbnlbizuftnz.supabase.co/rest/v1/",key="sb_publishable_s-U_XMfhmd7NlD3GywEzXw_BN0QCWEw";
 const defaults={contact_phone:"+972594753699",contact_email:"info.alsafa.ads@gmail.com",whatsapp_number:"972594753699",facebook_url:"https://www.facebook.com/profile.php?id=61596477453982",brand_accent:"#f5b900"};
-const supported=["hero_title","hero_description","about_text","hero_title_en","hero_description_en","about_text_en","contact_phone","contact_email","whatsapp_number","facebook_url","instagram_url","behance_url","linkedin_url","youtube_url","brand_accent"];
+const supported=["hero_title","hero_description","about_text","hero_title_en","hero_description_en","about_text_en","skills_design","skills_web","skills_ai","process_1","process_2","process_3","process_4","process_5","process_1_en","process_2_en","process_3_en","process_4_en","process_5_en","contact_phone","contact_email","whatsapp_number","facebook_url","instagram_url","behance_url","linkedin_url","youtube_url","brand_accent"];
 let settings={...defaults};window.SafaConfig=settings;
 const phone=v=>/^\+?[0-9 ()-]{7,25}$/.test(v||"")?String(v).replace(/[ ()-]/g,""):null;
 const email=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||"")?v:null;
@@ -10,7 +10,8 @@ const social=(v,hosts)=>{try{const u=new URL(v);return u.protocol==="https:"&&ho
 function label(a,value){const target=a.querySelector("bdi")||a.querySelector("small");if(target)target.textContent=value;else if(!a.children.length&&/[0-9@]/.test(a.textContent))a.textContent=value}
 function apply(){
  const locale=root.lang==="en"?"en":"ar",en=locale==="en";
- if(typeof T!=="undefined"){for(const [setting,field] of [["hero_title","h1"],["hero_description","hsub"],["about_text","aP"]])for(const lang of ["ar","en"]){const v=settings[setting+(lang==="en"?"_en":"")];if(typeof v==="string"&&v){T[lang][field]=v;if(locale===lang)document.querySelectorAll('[data-i="'+field+'"]').forEach(n=>n.textContent=v)}}}
+ if(typeof T!=="undefined"){for(const [setting,field] of [["hero_title","h1"],["hero_description","hsub"],["about_text","aP"],["process_1","process1"],["process_2","process2"],["process_3","process3"],["process_4","process4"],["process_5","process5"]])for(const lang of ["ar","en"]){const v=settings[setting+(lang==="en"?"_en":"")];if(typeof v==="string"&&v){T[lang][field]=v;if(locale===lang)document.querySelectorAll('[data-i="'+field+'"]').forEach(n=>n.textContent=v)}}}
+ if(typeof T!=="undefined"){for(const [k,v] of [["skills_design","skillDesign"],["skills_web","skillWeb"],["skills_ai","skillAI"]]){if(typeof settings[k]==="string"&&settings[k]){T.ar[v]=settings[k];T.en[v]=settings[k];document.querySelectorAll('[data-i="'+v+'"]').forEach(n=>n.textContent=settings[k])}}}
  const p=phone(settings.contact_phone)||defaults.contact_phone,e=email(settings.contact_email)||defaults.contact_email,w=phone(settings.whatsapp_number)||defaults.whatsapp_number;
  document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+p;label(a,p)});
  document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href="mailto:"+e;label(a,e)});
