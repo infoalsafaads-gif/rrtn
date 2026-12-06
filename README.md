@@ -45,6 +45,8 @@ The CI browser suite installs a pinned Playwright version, intercepts Supabase c
 
 GitHub Pages serves the custom domain configured in `CNAME`: `alsafa.online`. Vercel project `alsafa-cms-preview` provides review deployments. Review the exact built commit before publishing it to the production branch.
 
+Before production promotion, preserve the existing project requirement: review the preview and QA, perform the read-only security checks, and verify the deployed administration interface through a real owner session. The current review has completed mocked browser regressions and read-only live database checks; the real owner-session check remains outstanding. Keep the changes on the review branch until that check is complete.
+
 ## Design research
 
 The design adapts ideas to this portfolio rather than importing another site's code or assets:
