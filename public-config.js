@@ -7,14 +7,25 @@
   const supported = ['hero_title','hero_title_en','hero_description','hero_description_en','about_text','about_text_en','contact_phone','contact_email','whatsapp_number','facebook_url','instagram_url','behance_url','linkedin_url','youtube_url','brand_accent'];
   const settings = {...defaults};
   window.SafaConfig = settings;
+  // Keep the authored defaults before a CMS response can replace nested markup.
+  // These blocks own their translations; storefront.js leaves them intact.
+  const content = [...document.querySelectorAll('[data-setting]')].map(node => {
+    const english = node.cloneNode(true);
+    if (english.hasAttribute('data-en')) english.innerHTML = english.dataset.en;
+    else [...english.querySelectorAll('[data-en]')]
+      .filter(child => !child.parentElement.closest('[data-en]'))
+      .forEach(child => { child.innerHTML = child.dataset.en; });
+    return {node, field: node.dataset.setting, ar: node.innerHTML, en: english.innerHTML};
+  });
   const phone = value => /^\+?[0-9 ()-]{7,25}$/.test(value || '') ? String(value).replace(/[ ()-]/g, '') : null;
   const email = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value || '') ? value : null;
   function social(value, hosts) { try { const url = new URL(value); return url.protocol === 'https:' && hosts.some(host => url.hostname === host || url.hostname.endsWith('.' + host)) ? url.href : null; } catch { return null; } }
   function apply() {
     const en = root.lang === 'en';
-    document.querySelectorAll('[data-setting]').forEach(node => {
-      const field = node.dataset.setting, value = settings[field + (en ? '_en' : '')];
+    content.forEach(({node, field, ar, en: english}) => {
+      const value = settings[field + (en ? '_en' : '')];
       if (typeof value === 'string' && value.trim()) node.textContent = value;
+      else node.innerHTML = en ? english : ar;
     });
     const contactPhone = phone(settings.contact_phone) || defaults.contact_phone;
     const contactEmail = email(settings.contact_email) || defaults.contact_email;

@@ -31,7 +31,7 @@ Existing RLS stays enabled on services, requests and roles. No service-role or s
 Use `npm ci --prefix qa --ignore-scripts`, then set `JSDOM_PATH` to the absolute `qa/node_modules/jsdom` directory and run:
 
 ```sh
-node --test qa/store.test.cjs qa/cms.test.cjs
+node --test qa/store.test.cjs qa/cms.test.cjs qa/language.test.cjs
 node admin/experience.test.cjs
 ```
 

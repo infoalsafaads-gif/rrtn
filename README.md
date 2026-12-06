@@ -10,6 +10,14 @@ Open `/admin/` and sign in with an existing authorized account. Use **الخدم
 
 The catalog uses existing live services and their real prices when supplied. Unpriced services request a quotation. This is not a payment checkout: no money is charged and no payment gateway is represented as connected.
 
+## Personal identity
+
+The homepage introduces Safa Abu Safa as a graphic designer, web developer and digital marketer based in Tulkarm, Palestine. Arabic and English defaults include a personal introduction, the creative toolkit and the three-step project process. Shared navigation and contact copy use the same voice across every public route.
+
+CMS page-content fields still override the authored text. If a translation is empty, the matching language falls back to its authored default; missing English content never reuses an Arabic override. All CMS content remains plain text.
+
+The social sharing card is `assets/alsafa-social.png`. It uses the original site artwork and typography, and is referenced by all public pages.
+
 ## Source layout
 
 - `index.html`, `storefront.css`, `storefront.js`: public visual system, navigation and language.
@@ -28,6 +36,6 @@ The browser includes only the existing Supabase publishable key for project `kih
 
 ## Verify
 
-Install test tools with `npm ci --prefix qa --ignore-scripts`. Set `JSDOM_PATH` to the absolute `qa/node_modules/jsdom` directory, then run `node --test qa/store.test.cjs qa/cms.test.cjs` and `node admin/experience.test.cjs`. Tests mock every network request and never create live leads or sign into a real account. The public site itself has no install/build step.
+Install test tools with `npm ci --prefix qa --ignore-scripts`. Set `JSDOM_PATH` to the absolute `qa/node_modules/jsdom` directory, then run `node --test qa/store.test.cjs qa/cms.test.cjs qa/language.test.cjs` and `node admin/experience.test.cjs`. Tests mock every network request and never create live leads or sign into a real account. The public site itself has no install/build step.
 
 Preserve the repository's existing production gate: review the preview and QA, perform read-only security checks, and verify the deployed administration interface through a real owner session before production promotion. Keep this revision on the review branch until that session check is complete. The backup branch `backup-before-studio-pro` remains untouched.

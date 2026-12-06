@@ -26,17 +26,17 @@
     const box = el("div", null, "cms-empty");
     const symbol = el("span", kind === "blog" ? "✦" : "✳", "empty-symbol"); symbol.setAttribute("aria-hidden", "true"); box.append(symbol);
     const titles = {
-      portfolio:["المعرض بانتظار أعمالنا القادمة", "Our next projects belong here"],
+      portfolio:["أعمال مختارة قيد الإضافة", "Selected work is being prepared"],
       video:["مساحة للأفكار المتحركة", "A place for ideas in motion"],
       blog:["أفكار جديدة، قريباً", "Fresh ideas, coming soon"],
       offers:["كل مشروع إله فرصته", "Every project has its moment"],
       project:["المشروع غير متاح", "Project unavailable"]
     };
     const descriptions = {
-      portfolio:["لا توجد أعمال منشورة حالياً. احكي لنا عن فكرتك، وخلّينا نبدأ مشروعك.", "There are no published projects yet. Tell us your idea and let's start your project."],
-      video:["لا توجد فيديوهات منشورة حالياً. تواصل معنا لنحكي عن الفيديو اللي ببالك.", "There are no published videos yet. Contact us to discuss the film you have in mind."],
-      blog:["لا توجد مقالات منشورة حالياً. تواصل معنا إذا عندك سؤال عن التصميم أو مشروعك.", "There are no published articles yet. Contact us with a question about design or your project."],
-      offers:["لا توجد عروض منشورة حالياً. تواصل معنا لطلب عرض سعر لمشروعك.", "There are no current offers. Contact us for a quote for your project."],
+      portfolio:["لا توجد أعمال منشورة حالياً. احكِ لي عن فكرتك، وخلّينا نحدّد ما يناسب مشروعك.", "There are no published projects yet. Tell me your idea, and let's find the right direction for your project."],
+      video:["لا توجد فيديوهات منشورة حالياً. تواصل معي لنحكي عن الفيديو الذي تفكّر فيه.", "There are no published videos yet. Contact me to discuss the video you have in mind."],
+      blog:["لا توجد مقالات منشورة حالياً. تواصل معي إذا كان لديك سؤال عن التصميم أو مشروعك.", "There are no published articles yet. Contact me with a question about design or your project."],
+      offers:["لا توجد عروض منشورة حالياً. تواصل معي لطلب عرض سعر لمشروعك.", "There are no current offers. Contact me for a quote for your project."],
       project:["قد يكون الرابط غير صحيح أو المشروع غير منشور.", "The link may be incorrect or this project may be unpublished."]
     };
     box.append(el("h3", tx(...titles[kind])), el("p", message || tx(...descriptions[kind])));

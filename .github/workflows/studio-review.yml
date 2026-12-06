@@ -25,5 +25,5 @@ jobs:
         env:
           JSDOM_PATH: ${{ github.workspace }}/qa/node_modules/jsdom
         run: |
-          node --test qa/store.test.cjs qa/cms.test.cjs
+          node --test qa/store.test.cjs qa/cms.test.cjs qa/language.test.cjs
           node admin/experience.test.cjs

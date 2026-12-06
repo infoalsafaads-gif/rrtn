@@ -240,11 +240,11 @@
     if (count) count.textContent = state.loading && !state.loaded ? text("جارٍ تحميل الخدمات…", "Loading services…") : state.loadError && !state.loaded ? text("تعذر تحميل الخدمات.", "Services could not be loaded.") : text(`${matching.length} خدمة تناسب مشروعك`, `${matching.length} services for your project`);
     if (grid) {
       grid.replaceChildren(); grid.setAttribute("aria-busy", String(state.loading));
-      if (state.loading && !state.loaded) grid.append(node("p", "store-status", text("نحضّر لك الخدمات…", "Loading the service catalog…")));
+      if (state.loading && !state.loaded) grid.append(node("p", "store-status", text("جارٍ تحميل الخدمات…", "Loading the service catalog…")));
       else if (state.loadError && !state.loaded) {
-        const empty = node("div", "store-empty"); empty.append(node("h3", "", text("الخدمات غير متاحة مؤقتاً", "The catalog is temporarily unavailable")), node("p", "", text("حاول مرة أخرى أو تواصل معنا لنرتّب طلبك.", "Try again or contact us to discuss your project.")), button(text("حاول مجدداً", "Try again"), "btn btn-secondary", () => loadInitial())); grid.append(empty);
+        const empty = node("div", "store-empty"); empty.append(node("h3", "", text("الخدمات غير متاحة مؤقتاً", "The catalog is temporarily unavailable")), node("p", "", text("حاول مرة أخرى أو تواصل معي لترتيب طلبك.", "Try again or contact me to discuss your project.")), button(text("حاول مجدداً", "Try again"), "btn btn-secondary", () => loadInitial())); grid.append(empty);
       } else if (!matching.length) {
-        const empty = node("div", "store-empty"); empty.append(node("h3", "", state.catalog.length ? text("ما لقينا خدمة بهذا البحث", "No matching services") : text("الخدمات قيد التحديث", "The catalog is being updated")), node("p", "", state.catalog.length ? text("جرّب كلمة ثانية أو استعرض كل الخدمات.", "Try another search or view all services.") : text("تواصل معنا وخلّينا نحكي عن مشروعك.", "Contact us to discuss your project.")));
+        const empty = node("div", "store-empty"); empty.append(node("h3", "", state.catalog.length ? text("لا توجد خدمات مطابقة للبحث", "No matching services") : text("الخدمات قيد التحديث", "The catalog is being updated")), node("p", "", state.catalog.length ? text("جرّب كلمة ثانية أو استعرض كل الخدمات.", "Try another search or view all services.") : text("تواصل معي وخلّينا نحكي عن مشروعك.", "Contact me to discuss your project.")));
         if (state.catalog.length) empty.append(button(text("عرض كل الخدمات", "Show all services"), "btn btn-secondary", () => { state.query = ""; state.category = "all"; if ($("#serviceSearch")) $("#serviceSearch").value = ""; renderCatalog(); })); grid.append(empty);
       } else matching.forEach(row => grid.append(serviceCard(row)));
     }
@@ -257,7 +257,7 @@
     const body = node("div", "dialog-body service-detail"), cover = node("div", "service-detail-cover"); cover.append(serviceImage(row));
     body.append(cover, node("p", "service-detail-description", description(row)), node("p", "service-price", priceLabel(row)));
     if (row.delivery_days) body.append(node("p", "service-delivery", text(`مدة التنفيذ التقديرية ${row.delivery_days} أيام بعد تأكيد التفاصيل.`, `Estimated delivery is ${row.delivery_days} days after confirming the brief.`)));
-    body.append(node("p", "service-note", text("اختر الكمية وأضف الخدمة إلى سلتك. نراجع تفاصيل مشروعك ونؤكد السعر ونطاق العمل قبل البدء.", "Add the service to your cart. We review your brief and confirm the scope and price before work begins.")));
+    body.append(node("p", "service-note", text("اختر الكمية وأضف الخدمة إلى سلتك. أراجع تفاصيل مشروعك وأؤكد معك السعر ونطاق العمل قبل البدء.", "Add the service to your cart. I review your brief and confirm the scope and price with you before work begins.")));
     const actions = node("div", "service-actions"); actions.append(button(text("أضف للسلة", "Add to cart"), "btn btn-primary", () => addService(row.id)), button(text("عرض السلة", "View cart"), "btn btn-secondary", openCart)); body.append(actions); serviceDialog.append(body); showDialog(serviceDialog);
   }
 
@@ -271,8 +271,8 @@
       }
     }
     if (totals.quoteCount) box.append(node("p", "cart-quote-note", totals.groups.length ? text("تُضاف تكلفة الخدمات التي تحتاج تسعيراً بعد مراجعة التفاصيل.", "Services requiring a quote are priced after reviewing your brief.") : text("السعر يتحدد حسب تفاصيل مشروعك.", "Your quote depends on the project details.")));
-    if (totals.groups.length > 1) box.append(node("p", "cart-currency-note", text("كل عملة معروضة منفصلة؛ لا نجري تحويلاً بين العملات.", "Each currency is shown separately; no currency conversion is applied.")));
-    box.append(node("p", "cart-note", text("هذا طلب عرض سعر. نؤكد التفاصيل والسعر النهائي قبل التنفيذ، ولا يتم الدفع هنا.", "This is a quote request. Scope and final pricing are confirmed before work starts. No payment is taken here.")));
+    if (totals.groups.length > 1) box.append(node("p", "cart-currency-note", text("كل عملة معروضة منفصلة؛ لا يتم تحويل العملات.", "Each currency is shown separately; no currency conversion is applied.")));
+    box.append(node("p", "cart-note", text("هذا طلب عرض سعر. أؤكد معك التفاصيل والسعر النهائي قبل التنفيذ، ولا يتم الدفع هنا.", "This is a quote request. I confirm the scope and final price with you before work starts. No payment is taken here.")));
     return box;
   }
   function setQuantity(id, quantity) {
@@ -289,7 +289,7 @@
     const body = node("div", "dialog-body");
     if (state.cartNotice) { const notice = node("p", "store-status store-warning", state.cartNotice); notice.setAttribute("role", "status"); body.append(notice); }
     if (state.loading && !state.loaded) body.append(node("p", "store-status", text("جارٍ التحقق من خدمات السلة…", "Checking the services in your cart…")));
-    else if (state.loadError && !state.loaded) { body.append(node("p", "store-status store-error", text("تعذر التحقق من خدمات السلة. اختياراتك محفوظة؛ حاول مجدداً.", "We could not verify your services. Your selection is saved; please try again.")), button(text("حاول مجدداً", "Try again"), "btn btn-secondary", loadInitial)); }
+    else if (state.loadError && !state.loaded) { body.append(node("p", "store-status store-error", text("تعذر التحقق من خدمات السلة. اختياراتك محفوظة؛ حاول مجدداً.", "Your services could not be verified. Your selection is saved; please try again.")), button(text("حاول مجدداً", "Try again"), "btn btn-secondary", loadInitial)); }
     else if (!items.length) {
       const empty = node("div", "cart-empty"); empty.append(node("span", "cart-empty-icon", "+"), node("h3", "", text("خلّينا نبدأ بفكرة", "Start with an idea")), node("p", "", text("اختَر الخدمات المناسبة لمشروعك، وراح تلاقيها هون.", "Choose the services for your project and find them here.")), button(text("استكشف الخدمات", "Explore services"), "btn btn-primary", () => { cartDialog.close(); if ($("#services")) $("#services").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); else location.href = "/services.html"; })); body.append(empty);
     } else {
@@ -342,7 +342,7 @@
     const changed = state.cart.filter(item => previous.has(item.id) && next.has(item.id) && priceSignature(previous.get(item.id)) !== priceSignature(next.get(item.id)));
     state.catalog = rows; state.cart = state.cart.filter(item => next.has(item.id)); state.loaded = true; state.loadError = false;
     if (removed.length) state.cartNotice = text("بعض الخدمات لم تعد متاحة وأُزيلت من السلة. راجع اختياراتك قبل المتابعة.", "Some services are no longer available and were removed. Review your selection before continuing.");
-    else if (changed.length) state.cartNotice = text("تغيّرت أسعار بعض الخدمات. عرضنا الأسعار الحالية؛ راجعها قبل المتابعة.", "Some service prices have changed. Review the current prices before continuing.");
+    else if (changed.length) state.cartNotice = text("تغيّرت أسعار بعض الخدمات. الأسعار الحالية ظاهرة في السلة؛ راجعها قبل المتابعة.", "Some service prices have changed. Review the current prices before continuing.");
     persist(); renderCatalog(); if (cartDialog.open) renderCart();
     return {removed, changed};
   }
@@ -370,7 +370,7 @@
   }
   function checkoutForm() {
     const items = currentItems();
-    checkoutDialog.replaceChildren(dialogHead(checkoutDialog, text("خلّينا نحكي عن مشروعك", "Tell us about your project"), text("خطوة أخيرة لطلب عرض سعر يناسبك.", "One last step to request your project quote.")));
+    checkoutDialog.replaceChildren(dialogHead(checkoutDialog, text("احكِ لي عن مشروعك", "Tell me about your project"), text("خطوة أخيرة لطلب عرض سعر يناسبك.", "One last step to request your project quote.")));
     const body = node("div", "dialog-body checkout-body"), summary = node("aside", "checkout-summary");
     summary.append(node("h3", "", text("خدماتك المختارة", "Your selected services")));
     const list = node("ul", "checkout-services"); items.forEach(item => list.append(node("li", "", label(item.service) + " × " + item.quantity))); summary.append(list, drawTotals(items));
@@ -380,9 +380,9 @@
     formField(form, "email", text("البريد الإلكتروني (اختياري)", "Email (optional)"), "email", 150);
     formField(form, "company", text("اسم المشروع / الشركة (اختياري)", "Project / company (optional)"), "text", 120);
     const remaining = Math.max(0, 2000 - orderMetadata(items).length);
-    const notes = formField(form, "details", text("احكي لنا عن فكرتك (اختياري)", "Tell us about your idea (optional)"), "textarea", remaining);
-    notes.placeholder = text("شو الفكرة؟ لمين موجّهة؟ وإذا عندك موعد مفضّل، احكيلنا عنه.", "What are you creating, who is it for, and do you have a preferred deadline?");
-    const privacy = node("p", "checkout-privacy form-field-wide", text("بياناتك وتفاصيل طلبك تصل إلى فريق الصفا للرد عليك. لا تُحفظ بيانات التواصل في متصفحك.", "Your contact details and request are sent to AL SAFA so we can respond. Contact details are not saved in your browser."));
+    const notes = formField(form, "details", text("احكِ لي عن فكرتك (اختياري)", "Tell me about your idea (optional)"), "textarea", remaining);
+    notes.placeholder = text("ما الفكرة؟ لمن موجّهة؟ وإذا كان لديك موعد مفضّل، أخبرني عنه.", "What are you creating, who is it for, and do you have a preferred deadline?");
+    const privacy = node("p", "checkout-privacy form-field-wide", text("تصلني بيانات التواصل وتفاصيل طلبك لأرد عليك. لا تُحفظ بيانات التواصل في متصفحك.", "I receive your contact details and request so I can respond. Contact details are not saved in your browser."));
     const error = node("p", "store-status store-error form-field-wide"); error.id = "storeCheckoutError"; error.setAttribute("role", "alert"); error.hidden = true;
     const action = node("div", "checkout-actions form-field-wide");
     const submit = node("button", "btn btn-primary", text("أرسل طلب عرض السعر", "Send quote request")); submit.type = "submit";
@@ -401,7 +401,7 @@
       if (changes.removed.length || changes.changed.length || !state.cart.length) { announce(state.cartNotice); return; }
       state.cartNotice = ""; checkoutForm(); showDialog(checkoutDialog);
     } catch {
-      state.cartNotice = text("تعذر التحقق من الخدمات والأسعار الحالية. اختياراتك محفوظة؛ حاول مجدداً.", "We could not verify current services and pricing. Your selection is saved; try again."); announce(state.cartNotice);
+      state.cartNotice = text("تعذر التحقق من الخدمات والأسعار الحالية. اختياراتك محفوظة؛ حاول مجدداً.", "Current services and pricing could not be verified. Your selection is saved; try again."); announce(state.cartNotice);
     } finally { state.refreshing = false; if (cartDialog.open) renderCart(); }
   }
 
@@ -413,7 +413,7 @@
       company:["اسم المشروع يجب ألا يتجاوز 120 حرفاً.", "The project name must be 120 characters or fewer."],
       details:["التفاصيل طويلة. اختصرها قليلاً حتى تتسع مع ملخص الخدمات.", "Please shorten your notes so they fit with the service summary."],
       cart:["راجع السلة واختر من 1 إلى 10 خدمات مختلفة.", "Review your cart and choose 1–10 different services."],
-      reference:["تعذر تجهيز مرجع الطلب. حدّث الصفحة وحاول مجدداً.", "We could not prepare a request reference. Refresh and try again."]
+      reference:["تعذر تجهيز مرجع الطلب. حدّث الصفحة وحاول مجدداً.", "A request reference could not be prepared. Refresh and try again."]
     };
     return text(...(messages[code] || messages.cart));
   }
@@ -447,7 +447,7 @@
     try {
       const changes = applyCatalog(await fetchCatalog());
       if (changes.removed.length || changes.changed.length || !state.cart.length) {
-        state.cartNotice = text("تغيّرت بعض خدمات السلة أو أسعارها. راجع التفاصيل الحالية، ثم اطلب عرض السعر للمتابعة. احتفظنا ببياناتك وتفاصيل مشروعك.", "Some services or prices changed. Review the current details, then choose Request a quote to continue. Your contact details and brief are retained.");
+        state.cartNotice = text("تغيّرت بعض خدمات السلة أو أسعارها. راجع التفاصيل الحالية، ثم اطلب عرض السعر للمتابعة. تم الاحتفاظ ببياناتك وتفاصيل مشروعك للمتابعة.", "Some services or prices changed. Review the current details, then choose Request a quote to continue. Your contact details and brief are retained.");
         openCart();
         checkoutDialog.replaceChildren();
         announce(state.cartNotice);
@@ -463,7 +463,7 @@
       } finally { clearTimeout(timer); }
       if (!response.ok) {
         if (response.status === 409 && state.attempt.ambiguous) {
-          error.textContent = text("قد يكون الطلب السابق وصل، لكن لم نتمكن من تأكيده. تواصل معنا قبل تكراره، واذكر المرجع ", "The previous request may have arrived, but we could not confirm it. Contact us before repeating it and mention reference ") + state.attempt.id.slice(0, 8).toUpperCase();
+          error.textContent = text("قد يكون الطلب السابق وصل، لكن تعذر تأكيده. تواصل معي قبل تكراره، واذكر المرجع ", "The previous request may have arrived, but it could not be confirmed. Contact me before repeating it and mention reference ") + state.attempt.id.slice(0, 8).toUpperCase();
           error.hidden = false; return;
         }
         posted = false; throw Error("submit");
@@ -472,14 +472,14 @@
       showReceipt(payload.id);
     } catch {
       if (posted && state.attempt) state.attempt.ambiguous = true;
-      error.textContent = posted ? text("تعذر التأكد من وصول الطلب بسبب الاتصال. اختياراتك محفوظة؛ إعادة المحاولة تستخدم المرجع نفسه لتجنّب التكرار.", "The connection ended before we could confirm receipt. Your selection is saved; retrying uses the same reference to avoid duplicates.") : text("تعذر إرسال الطلب حالياً. احتفظنا بالسلة والتفاصيل؛ حاول مجدداً أو تواصل معنا.", "We could not send the request. Your cart and details are retained; please try again or contact us."); error.hidden = false;
+      error.textContent = posted ? text("تعذر التأكد من وصول الطلب بسبب الاتصال. اختياراتك محفوظة؛ إعادة المحاولة تستخدم المرجع نفسه لتجنّب التكرار.", "The connection ended before receipt could be confirmed. Your selection is saved; retrying uses the same reference to avoid duplicates.") : text("تعذر إرسال الطلب حالياً. السلة والتفاصيل ما زالت محفوظة؛ حاول مجدداً أو تواصل معي.", "The request could not be sent. Your cart and details are retained; please try again or contact me."); error.hidden = false;
     } finally { state.sending = false; if (form.isConnected) setFormBusy(form, false); }
   }
   function showReceipt(id) {
     const reference = "SAFA-" + id.slice(0, 8).toUpperCase();
     checkoutDialog.replaceChildren(dialogHead(checkoutDialog, text("وصل طلبك للصفا", "Your request reached AL SAFA")));
     const body = node("div", "dialog-body checkout-success"); body.setAttribute("role", "status");
-    body.append(node("span", "success-mark", "✓"), node("h3", "", text("فكرتك صارت أقرب", "Your idea is one step closer")), node("p", "", text("تم حفظ طلب عرض السعر. سنراجع الخدمات والتفاصيل ونتواصل معك لتأكيد النطاق والسعر.", "Your quote request has been saved. We will review the services and your brief, then contact you to confirm the scope and price.")), node("bdi", "order-reference", reference));
+    body.append(node("span", "success-mark", "✓"), node("h3", "", text("فكرتك صارت أقرب", "Your idea is one step closer")), node("p", "", text("تم حفظ طلب عرض السعر. سأراجع الخدمات والتفاصيل وأتواصل معك لتأكيد النطاق والسعر.", "Your quote request has been saved. I will review the services and your brief, then contact you to confirm the scope and price.")), node("bdi", "order-reference", reference));
     const contact = node("a", "btn btn-secondary", text("تواصل بخصوص الطلب", "Ask about this request"));
     contact.dataset.storeWhatsapp = ""; contact.target = "_blank"; contact.rel = "noopener noreferrer";
     const contactURL = () => { const number = normalizePhone(window.SafaConfig?.whatsapp_number || "972594753699").replace(/^\+/, ""); return "https://wa.me/" + (/^\d{7,15}$/.test(number) ? number : "972594753699") + "?text=" + encodeURIComponent(text("مرحباً، أتابع طلب عرض السعر ", "Hello, I am following up on quote request ") + reference); };
