@@ -1,32 +1,362 @@
-(()=>{
-"use strict";
-const root=document.documentElement,page=root.dataset.page||"home",base="https://kihfrehwkbnlbizuftnz.supabase.co/rest/v1/",key="sb_publishable_s-U_XMfhmd7NlD3GywEzXw_BN0QCWEw";
-const $=s=>document.querySelector(s),el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined&&txt!==null)n.textContent=String(txt);if(cls)n.className=cls;return n},english=()=>root.lang==="en",tx=(ar,en)=>english()?en:ar;
-const tr=(row,key)=>english()?(row[key+"_en"]||row[key]||""):(row[key]||"");
-const t=()=>({portfolio:tx("معرض أعمالي","Portfolio"),offers:tx("الإعلانات والعروض","Announcements & offers"),empty:tx("لا توجد أعمال منشورة حالياً.","No published projects yet."),noOffers:tx("لا توجد عروض حالياً.","No current offers."),noVideos:tx("لا توجد فيديوهات منشورة حالياً.","No published videos yet."),error:tx("المحتوى غير متاح حالياً. حاول تحديث الصفحة.","Content is temporarily unavailable. Try refreshing."),loading:tx("جارٍ تحميل المحتوى…","Loading content…"),all:tx("الكل","All"),two:tx("عمودان","2 columns"),three:tx("3 أعمدة","3 columns"),view:tx("عرض المشروع","View project"),zoom:tx("تكبير الصورة","Enlarge image"),featured:tx("مشروع مميز","Featured"),other:tx("عام","General"),close:tx("إغلاق","Close"),more:tx("عرض المزيد","Load more")});
-let data={},category="",columns="2",visibleCount=6;
-const safeURL=v=>{try{const u=new URL(v);return u.protocol==="https:"?u.href:null}catch{return null}};
-const localProject=x=>(page==="home"?"project/":page==="project"?"./":"../project/")+"?id="+encodeURIComponent(x.id);
-const title=x=>tr(x,"title"),categoryName=x=>({general:t().other,graphic:tx("تصميم جرافيكي","Graphic design"),web:tx("مواقع إلكترونية","Websites"),identity:tx("هويات بصرية","Visual identities"),video:tx("فيديو ومونتاج","Video & editing"),marketing:tx("حملات إعلانية","Campaigns"),uiux:tx("واجهات وتجربة المستخدم","UI/UX"),offers:tx("العروض","Offers")})[String(x||"general")]||String(x||"general");
-async function load(table,query){const r=await fetch(base+table+"?"+query,{headers:{apikey:key}});if(!r.ok)throw Error("Content unavailable");return r.json()}
-function media(x,cls){const u=safeURL(x.media_url);if(!u)return null;const m=el(x.media_type==="video"?"video":"img",null,cls);m.src=u;if(m.tagName==="VIDEO"){m.controls=true;m.preload="none";m.playsInline=true;m.setAttribute("aria-label",title(x))}else{m.alt=title(x);m.loading="lazy";m.decoding="async"}return m}
-function openMedia(x){const m=media(x);if(!m)return;const dialog=el("dialog",null,"studio-lightbox"),head=el("header"),close=el("button","×"),prior=document.activeElement;dialog.setAttribute("aria-label",title(x));close.type="button";close.setAttribute("aria-label",t().close);head.append(el("h2",title(x)),close);dialog.append(head,m,el("p",tr(x,"description")||tr(x,"body")));document.body.append(dialog);dialog.addEventListener("close",()=>{dialog.remove();prior?.focus()},{once:true});close.onclick=()=>dialog.close();dialog.addEventListener("click",e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});dialog.showModal();close.focus()}
-function card(x,kind){const a=el("article",null,"cms-card"),m=media(x);if(m){if(m.tagName==="IMG"){const b=el("button",null,"studio-media-button");b.type="button";b.setAttribute("aria-label",t().zoom+": "+title(x));b.append(m);b.onclick=()=>openMedia(x);a.append(b)}else a.append(m)}
-const body=el("div",null,"cms-card-body");if(kind==="portfolio"){const cap=el("span",categoryName(x.category),"cms-category");if(x.is_featured)cap.append(el("span",t().featured,"project-featured"));body.append(cap)}
-body.append(el("h3",title(x)));if(kind==="offers")body.append(el("p",tr(x,"body")));
-if(kind==="offers"){body.prepend(el("span",tx("عرض · ليس مشروعاً","Offer · not a project"),"project-offer-label"))}if(kind==="portfolio"&&x.id){const link=el("a",t().view+" ↗","project-link");link.href=localProject(x);body.append(link)}a.append(body);return a}
-function filterBar(items){const bar=$("#portfolioFilters");if(!bar)return;bar.replaceChildren();if(!items.length)return;const cats=[...new Set(items.map(x=>String(x.category||"general")))];if(category&&!cats.includes(category))category="";const add=(name,pressed,fn,cls)=>{const b=el("button",name,cls);b.type="button";b.setAttribute("aria-pressed",String(pressed));b.onclick=fn;bar.append(b)};add(t().all,category==="",()=>{category="";visibleCount=6;draw()});cats.forEach(cat=>add(categoryName(cat),category===cat,()=>{category=cat;visibleCount=6;draw()}));}
-function renderList(id,items,kind,empty,limit){const n=$("#"+id);if(!n)return;n.replaceChildren();if(items===null){n.append(el("p",t().error,"cms-empty"));return}if(!Array.isArray(items)){n.append(el("p",t().loading,"cms-empty"));return}if(!items.length){n.append(el("p",empty,"cms-empty"));return}items.slice(0,limit).forEach(x=>n.append(card(x,x._offer?"offers":kind)));if(items.length>limit){const b=el("button",t().more,"btn g cms-more");b.type="button";b.onclick=()=>{visibleCount+=6;draw()};n.append(b)}}
-function renderProject(){const n=$("#projectDetail");if(!n)return;n.replaceChildren();if(data.portfolio===null){n.append(el("p",t().error,"cms-empty"));return}if(!Array.isArray(data.portfolio)){n.append(el("p",t().loading,"cms-empty"));return}
-const id=new URLSearchParams(location.search).get("id"),idx=data.portfolio.findIndex(x=>x.id===id);if(idx<0){n.append(el("h1",tx("المشروع غير متاح","Project unavailable")),el("p",tx("قد يكون المشروع غير منشور أو الرابط غير صحيح.","The project may be unpublished or the link is incorrect.")));return}
-const x=data.portfolio[idx],name=title(x);document.title=name+" | AL SAFA";document.querySelector('meta[name="description"]')?.setAttribute("content",tr(x,"description").slice(0,160));n.append(el("span",categoryName(x.category),"studio-section-tag"),el("h1",name),el("p",tr(x,"description"),"project-description"));const m=media(x,"project-media");if(m){if(m.tagName==="IMG"){m.loading="eager";m.addEventListener("click",()=>openMedia(x));}n.append(m)}for(const [key,ar,en] of [["challenge","التحديات","The challenge"],["approach","الحلول ومراحل التنفيذ","Approach & execution"],["outcome","النتيجة النهائية","Outcome"]]){const value=tr(x,key);if(value){const block=el("section",null,"case-study-section");block.append(el("h2",tx(ar,en)),el("p",value));n.append(block)}}const services=tr(x,"services_provided")||categoryName(x.category);const section=el("section",null,"project-services");section.append(el("h2",tx("الخدمات المقدمة","Services provided")),el("p",services));n.append(section);
-const nav=el("div",null,"project-nav");const link=(label,href)=>{const a=el("a",label);a.href=href;return a};if(idx>0)nav.append(link(tx("← المشروع السابق","← Previous project"),localProject(data.portfolio[idx-1])));nav.append(link(tx("كل الأعمال","All projects"),"../work/"));if(idx+1<data.portfolio.length)nav.append(link(tx("المشروع التالي →","Next project →"),localProject(data.portfolio[idx+1])));n.append(nav)}
-function draw(){for(const k of ["portfolio","offers"]){document.querySelectorAll('[data-cms-heading="'+k+'"],[data-cms-nav="'+k+'"]').forEach(n=>n.textContent=t()[k])}const v=data.portfolio;let filtered=v;if(Array.isArray(v)){let combined=v.slice().sort((a,b)=>Number(b.is_featured)-Number(a.is_featured));if($("#portfolioList")&&Array.isArray(data.offers))combined=combined.concat(data.offers.map(x=>({...x,category:"offers",_offer:true})));filterBar(combined);filtered=category?combined.filter(x=>String(x.category||"general")===category):combined}const n=$("#portfolioList");if(n)n.dataset.columns=columns;renderList("portfolioList",filtered,"portfolio",t().empty,visibleCount);renderList("videoList",Array.isArray(v)?v.filter(x=>x.media_type==="video"):v,"portfolio",t().noVideos,visibleCount);renderList("offersList",data.offers,"offers",t().noOffers,100);renderProject();renderServices()}
-let originalServices=null;
-function renderServices(){const n=$("#services .sl");if(!n||!Array.isArray(data.services))return;if(!originalServices)originalServices=Array.from(n.children);n.replaceChildren();const select=$("#serviceRequest select[name=service]");if(select){const old=select.selectedOptions[0],oldValue=select.value,oldLabel=old?.dataset.serviceLabel||old?.dataset.folioAr;select.replaceChildren();const opt=(id,label,ar)=>{const o=el("option",label);o.value=id;if(ar)o.dataset.serviceLabel=ar;select.append(o)};opt("",tx("اختر خدمة","Choose a service"));for(const x of data.services)opt(x.id,title(x),x.title);opt("other",tx("أخرى / غير متأكد","Other / not sure"),"أخرى / غير متأكد");const match=Array.from(select.options).find(o=>o.value===oldValue||oldLabel&&o.dataset.serviceLabel===oldLabel);if(match)select.value=match.value}if(!data.services.length){n.append(el("p",tx("لا توجد خدمات معروضة حالياً. يمكنك وصف طلبك أدناه.","No services are listed right now. Describe your request below."),"cms-empty"));return}data.services.forEach((x,i)=>{const a=el("article",null,"sv"),b=el("div",null,"service-copy"),tag=el("small",String(i+1).padStart(2,"0")+" /","studio-section-tag"),link=el("a",tx("اطلب خدمة","Request service"),"text-link");link.href="#request";b.append(tag,el("h3",title(x)),el("p",tr(x,"description")));a.append(b);n.append(a)})}
-const jobs=[];
-if($("#portfolioList")||$("#videoList")||$("#projectDetail"))jobs.push(["portfolio",load("portfolio_projects","select=id,title,title_en,description,description_en,category,services_provided,services_provided_en,challenge,challenge_en,approach,approach_en,outcome,outcome_en,media_url,media_type,is_featured,sort_order,created_at&is_published=eq.true&order=sort_order.asc,created_at.desc&limit=1000")]);
-if($("#offersList")||$("#portfolioList")){const now=encodeURIComponent(new Date().toISOString());jobs.push(["offers",load("announcements","select=id,title,title_en,body,body_en,media_url,media_type&is_published=eq.true&and=(or(starts_at.is.null,starts_at.lte."+now+"),or(ends_at.is.null,ends_at.gte."+now+"))&order=sort_order.asc,created_at.desc&limit=100")])}
-if($("#services .sl"))jobs.push(["services",load("services","select=id,title,title_en,description,description_en&is_active=eq.true&personal_visible=eq.true&order=sort_order.asc&limit=100")]);
-jobs.forEach(([k,p])=>p.then(x=>{data[k]=Array.isArray(x)?x:null;draw()}).catch(()=>{data[k]=null;draw()}));new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:["lang"]});draw();
+/* Published CMS content, fixed portfolio filters, and user-triggered media. */
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const page = root.dataset.page || "home";
+  const base = "https://kihfrehwkbnlbizuftnz.supabase.co/rest/v1/";
+  const key = "sb_publishable_s-U_XMfhmd7NlD3GywEzXw_BN0QCWEw";
+  const $ = selector => document.querySelector(selector);
+  const tx = (ar, en) => root.lang === "en" ? en : ar;
+  const tr = (row, field) => root.lang === "en" ? row[field + "_en"] || row[field] || "" : row[field] || "";
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    if (className) node.className = className;
+    return node;
+  };
+  const data = {}, requests = {}, queries = {};
+  let category = "", visibleCount = 6;
+  const groups = ["", "design", "video", "web"];
+  const groupName = value => ({
+    "": tx("الكل", "All"), design: tx("تصميم", "Design"),
+    video: tx("فيديو", "Video"), web: tx("موقع إلكتروني", "Website")
+  })[value] || tx("تصميم", "Design");
+  const normalizedCategory = row => String(row.category || "general").trim().toLowerCase();
+  const isOffer = row => ["offer", "offers", "announcement", "announcements", "عرض", "عروض", "العروض"].includes(normalizedCategory(row));
+  const projectGroup = row => {
+    const value = normalizedCategory(row);
+    if (["web", "website", "websites", "site", "موقع", "مواقع", "موقع إلكتروني", "مواقع إلكترونية"].includes(value)) return "web";
+    if (row.media_type === "video" || ["video", "videos", "فيديو", "فيديوهات"].includes(value)) return "video";
+    return "design";
+  };
+  const projectTitle = row => tr(row, "title") || tx("عمل منشور", "Published project");
+  const safeURL = value => {
+    if (typeof value !== "string" || !value.trim() || value.length > 2048) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password && url.href.length <= 2048 ? url.href : null;
+    } catch { return null; }
+  };
+  const localProject = row => (page === "home" ? "project/" : page === "project" ? "./" : "../project/") + "?id=" + encodeURIComponent(row.id);
+  const sortedProjects = () => Array.isArray(data.portfolio)
+    ? data.portfolio.filter(row => !isOffer(row)).slice().sort((a, b) => Number(Boolean(b.is_featured)) - Number(Boolean(a.is_featured)))
+    : data.portfolio;
+
+  async function load(table, query) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(base + table + "?" + query, { headers: { apikey: key }, signal: controller.signal });
+      if (!response.ok) throw new Error("Content unavailable");
+      const result = await response.json();
+      if (!Array.isArray(result)) throw new Error("Invalid content response");
+      return result;
+    } finally { window.clearTimeout(timeout); }
+  }
+  async function refresh(resource) {
+    if (!queries[resource] || requests[resource]) return;
+    requests[resource] = true;
+    data[resource] = undefined;
+    draw();
+    try { data[resource] = await load(...queries[resource]); }
+    catch { data[resource] = null; }
+    finally { requests[resource] = false; draw(); }
+  }
+  function state(kind, message, resource, detail) {
+    const box = el("div", null, "cms-state cms-state--" + kind);
+    if (kind === "error") box.setAttribute("role", "status");
+    const mark = el("span", kind === "loading" ? "· · ·" : kind === "error" ? "↻" : "↗", "cms-state-mark");
+    mark.setAttribute("aria-hidden", "true");
+    box.append(mark, el("p", message, "cms-state-title"));
+    if (detail) box.append(el("p", detail, "cms-state-detail"));
+    if (kind === "error") {
+      const retry = el("button", tx("إعادة المحاولة", "Try again"), "cms-retry");
+      retry.type = "button";
+      retry.addEventListener("click", () => refresh(resource));
+      box.append(retry);
+    } else if (kind === "empty" && category && Array.isArray(data.portfolio) && sortedProjects().length) {
+      const all = el("button", tx("استكشف كل الأعمال", "Explore all work"), "cms-retry");
+      all.type = "button";
+      all.addEventListener("click", () => { category = ""; visibleCount = 6; draw(); });
+      box.append(all);
+    }
+    return box;
+  }
+  function media(row, className) {
+    const url = safeURL(row.media_url);
+    if (!url) return null;
+    const node = el(row.media_type === "video" ? "video" : "img", null, className);
+    node.src = url;
+    if (node.tagName === "VIDEO") {
+      node.controls = true;
+      node.preload = "none";
+      node.playsInline = true;
+      node.setAttribute("aria-label", projectTitle(row));
+    } else {
+      node.alt = projectTitle(row);
+      node.loading = "lazy";
+      node.decoding = "async";
+    }
+    node.addEventListener("error", () => {
+      node.replaceWith(el("p", tx("تعذّر تحميل الوسائط لهذا العمل.", "The media for this project could not be loaded."), "cms-media-unavailable"));
+    }, { once: true });
+    return node;
+  }
+  function openMedia(row) {
+    const content = media(row, "cms-lightbox-media");
+    if (!content) return;
+    const dialog = el("dialog", null, "studio-lightbox"), header = el("header");
+    const close = el("button", "×", "cms-lightbox-close"), previousFocus = document.activeElement;
+    dialog.setAttribute("aria-label", projectTitle(row));
+    close.type = "button";
+    close.setAttribute("aria-label", tx("إغلاق", "Close"));
+    header.append(el("h2", projectTitle(row)), close);
+    dialog.append(header, content);
+    const description = tr(row, "description") || tr(row, "body");
+    if (description) dialog.append(el("p", description));
+    document.body.append(dialog);
+    dialog.addEventListener("close", () => {
+      if (content.tagName === "VIDEO") {
+        content.pause();
+        content.removeAttribute("src");
+        content.load();
+      }
+      dialog.remove();
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    }, { once: true });
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.showModal();
+    close.focus({ preventScroll: true });
+  }
+  function mediaPlaceholder(row) {
+    const placeholder = el("div", null, "cms-media-placeholder");
+    placeholder.append(el("span", groupName(projectGroup(row)), "cms-placeholder-category"),
+      el("small", tx("لا توجد صورة معاينة", "No preview image")));
+    return placeholder;
+  }
+  function websiteLink(row) {
+    if (projectGroup(row) !== "web") return null;
+    const url = safeURL(row.project_url);
+    if (!url) return null;
+    const link = el("a", tx("زيارة الموقع", "Visit website") + " ↗", "project-link project-visit");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", tx("زيارة الموقع: ", "Visit website: ") + projectTitle(row) + tx(" (نافذة جديدة)", " (new tab)"));
+    return link;
+  }
+  function card(row, kind) {
+    const article = el("article", null, "cms-card");
+    article.dataset.projectId = row.id || "";
+    article.dataset.category = projectGroup(row);
+    const url = safeURL(row.media_url);
+    if (!url) article.append(mediaPlaceholder(row));
+    else if (row.media_type === "video") {
+      const button = el("button", null, "studio-media-button cms-video-button"), icon = el("span", "▶", "cms-play-icon");
+      icon.setAttribute("aria-hidden", "true");
+      button.type = "button";
+      button.setAttribute("aria-label", tx("شاهد الفيديو: ", "Watch video: ") + projectTitle(row));
+      button.append(icon, el("span", tx("شاهد الفيديو", "Watch video"), "cms-video-label"));
+      button.addEventListener("click", () => openMedia(row));
+      article.append(button);
+    } else {
+      const button = el("button", null, "studio-media-button"), image = media(row);
+      button.type = "button";
+      button.setAttribute("aria-label", tx("تكبير الصورة: ", "Enlarge image: ") + projectTitle(row));
+      button.append(image);
+      button.addEventListener("click", () => openMedia(row));
+      image.addEventListener("error", () => button.replaceWith(mediaPlaceholder(row)), { once: true });
+      article.append(button);
+    }
+    const body = el("div", null, "cms-card-body"), label = el("div", null, "cms-category");
+    label.append(el("span", kind === "offers" ? tx("عرض", "Offer") : groupName(projectGroup(row))));
+    if (kind === "portfolio" && row.is_featured) label.append(el("span", tx("عمل مميز", "Featured"), "project-featured"));
+    body.append(label, el("h3", projectTitle(row)));
+    if (kind === "offers" && tr(row, "body")) body.append(el("p", tr(row, "body")));
+    if (kind === "portfolio" && row.id) {
+      const actions = el("div", null, "cms-card-actions"), detail = el("a", tx("تفاصيل العمل", "Project details") + " ↗", "project-link");
+      detail.href = localProject(row);
+      actions.append(detail);
+      const visit = websiteLink(row);
+      if (visit) actions.append(visit);
+      body.append(actions);
+    }
+    article.append(body);
+    return article;
+  }
+  function filterBar() {
+    const bar = $("#portfolioFilters");
+    if (!bar) return;
+    bar.classList.add("cms-filters");
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", tx("تصفية معرض الأعمال", "Filter portfolio"));
+    if (bar.children.length !== groups.length || !bar.querySelector("[data-portfolio-filter]")) {
+      bar.replaceChildren();
+      groups.forEach(value => {
+        const button = el("button", null, "cms-filter");
+        button.type = "button";
+        button.dataset.portfolioFilter = value;
+        button.setAttribute("aria-controls", "portfolioList");
+        button.addEventListener("click", () => { category = value; visibleCount = 6; draw(); });
+        bar.append(button);
+      });
+    }
+    bar.querySelectorAll("[data-portfolio-filter]").forEach(button => {
+      button.textContent = groupName(button.dataset.portfolioFilter);
+      button.setAttribute("aria-pressed", String(category === button.dataset.portfolioFilter));
+    });
+  }
+  function renderList(id, items, kind, resource, emptyMessage, limit) {
+    const list = $("#" + id);
+    if (!list) return;
+    list.replaceChildren();
+    list.setAttribute("aria-busy", String(items === undefined));
+    if (items === null) {
+      list.append(state("error", tx("تعذّر تحميل المحتوى الآن.", "The content could not be loaded right now."), resource,
+        tx("تحقق من الاتصال وأعد المحاولة.", "Check your connection and try again.")));
+      return;
+    }
+    if (!Array.isArray(items)) {
+      list.append(state("loading", tx("جارٍ تحميل المحتوى…", "Loading the content…"), resource));
+      return;
+    }
+    if (!items.length) { list.append(state("empty", emptyMessage, resource)); return; }
+    items.slice(0, limit).forEach(row => list.append(card(row, kind)));
+    if (items.length > limit) {
+      const button = el("button", tx("عرض المزيد", "Load more"), "cms-more");
+      button.type = "button";
+      button.addEventListener("click", () => {
+        const firstNewIndex = visibleCount;
+        visibleCount += 6;
+        draw();
+        list.querySelectorAll(".cms-card")[firstNewIndex]?.querySelector("button, a")?.focus({ preventScroll: true });
+      });
+      list.append(button);
+    }
+  }
+  function renderProject() {
+    const container = $("#projectDetail");
+    if (!container) return;
+    container.replaceChildren();
+    const projects = sortedProjects();
+    container.setAttribute("aria-busy", String(projects === undefined));
+    if (projects === null) { container.append(state("error", tx("تعذّر تحميل المشروع.", "The project could not be loaded."), "portfolio")); return; }
+    if (!Array.isArray(projects)) { container.append(state("loading", tx("جارٍ تحميل المشروع…", "Loading the project…"), "portfolio")); return; }
+    const id = new URLSearchParams(location.search).get("id"), index = projects.findIndex(row => String(row.id) === id);
+    if (index < 0) {
+      container.append(el("h1", tx("المشروع غير متاح", "Project unavailable")),
+        el("p", tx("قد يكون المشروع غير منشور أو الرابط غير صحيح.", "The project may be unpublished or the link is incorrect.")));
+      return;
+    }
+    const row = projects[index], name = projectTitle(row);
+    document.title = name + " | AL SAFA";
+    $('meta[name="description"]')?.setAttribute("content", String(tr(row, "description")).slice(0, 160));
+    container.append(el("span", groupName(projectGroup(row)), "studio-section-tag"), el("h1", name));
+    if (tr(row, "description")) container.append(el("p", tr(row, "description"), "project-description"));
+    const visit = websiteLink(row);
+    if (visit) container.append(visit);
+    const content = media(row, "project-media");
+    if (content) {
+      if (content.tagName === "IMG") {
+        content.loading = "eager";
+        const button = el("button", null, "studio-media-button project-detail-media");
+        button.type = "button";
+        button.setAttribute("aria-label", tx("تكبير الصورة: ", "Enlarge image: ") + name);
+        button.append(content);
+        button.addEventListener("click", () => openMedia(row));
+        container.append(button);
+      } else container.append(content);
+    }
+    for (const [field, ar, en] of [["challenge", "التحديات", "The challenge"], ["approach", "الحلول ومراحل التنفيذ", "Approach & execution"], ["outcome", "النتيجة النهائية", "Outcome"]]) {
+      const value = tr(row, field);
+      if (!value) continue;
+      const section = el("section", null, "case-study-section");
+      section.append(el("h2", tx(ar, en)), el("p", value));
+      container.append(section);
+    }
+    const services = tr(row, "services_provided");
+    if (services) {
+      const section = el("section", null, "project-services");
+      section.append(el("h2", tx("الخدمات المقدمة", "Services provided")), el("p", services));
+      container.append(section);
+    }
+    const navigation = el("nav", null, "project-nav");
+    navigation.setAttribute("aria-label", tx("التنقل بين المشاريع", "Project navigation"));
+    const link = (label, href) => { const anchor = el("a", label); anchor.href = href; return anchor; };
+    if (index > 0) navigation.append(link(tx("المشروع السابق", "Previous project"), localProject(projects[index - 1])));
+    navigation.append(link(tx("كل الأعمال", "All projects"), "../work/"));
+    if (index + 1 < projects.length) navigation.append(link(tx("المشروع التالي", "Next project"), localProject(projects[index + 1])));
+    container.append(navigation);
+  }
+  function renderServices() {
+    const container = $("#services .sl");
+    if (!container) return;
+    container.replaceChildren();
+    container.setAttribute("aria-live", "polite");
+    container.setAttribute("aria-busy", String(data.services === undefined));
+    if (data.services === null) {
+      container.append(state("error", tx("تعذّر تحميل الخدمات الآن.", "The services could not be loaded right now."), "services",
+        tx("تحقق من الاتصال وأعد المحاولة.", "Check your connection and try again.")));
+      return;
+    }
+    if (!Array.isArray(data.services)) {
+      container.append(state("loading", tx("جارٍ تحميل الخدمات…", "Loading services…"), "services"));
+      return;
+    }
+    const select = $('#serviceRequest select[name="service"]');
+    if (select) {
+      const oldValue = select.value, oldLabel = select.selectedOptions[0]?.dataset.serviceLabel;
+      select.replaceChildren();
+      const option = (id, label, ar) => {
+        const node = el("option", label); node.value = id;
+        if (ar) node.dataset.serviceLabel = ar;
+        select.append(node);
+      };
+      option("", tx("اختر خدمة", "Choose a service"));
+      data.services.forEach(row => option(row.id, projectTitle(row), row.title));
+      option("other", tx("أخرى / غير متأكد", "Other / not sure"), "أخرى / غير متأكد");
+      const selected = Array.from(select.options).find(node => node.value === oldValue || oldLabel && node.dataset.serviceLabel === oldLabel);
+      if (selected) select.value = selected.value;
+    }
+    if (!data.services.length) {
+      container.append(state("empty", tx("لا توجد خدمات معروضة حالياً.", "No services are listed right now."), "services",
+        tx("يمكنك وصف الخدمة التي تحتاجها في نموذج الطلب.", "Describe the service you need in the project form.")));
+      return;
+    }
+    data.services.forEach((row, index) => {
+      const article = el("article", null, "sv"), copy = el("div", null, "service-copy");
+      copy.append(el("small", String(index + 1).padStart(2, "0") + " /", "studio-section-tag"), el("h3", projectTitle(row)), el("p", tr(row, "description")));
+      article.append(copy); container.append(article);
+    });
+  }
+  function draw() {
+    for (const [kind, name] of [["portfolio", tx("معرض أعمالي", "Portfolio")], ["offers", tx("الإعلانات والعروض", "Announcements & offers")]]) {
+      document.querySelectorAll('[data-cms-heading="' + kind + '"],[data-cms-nav="' + kind + '"]').forEach(node => { node.textContent = name; });
+    }
+    filterBar();
+    const projects = sortedProjects(), filtered = Array.isArray(projects) && category ? projects.filter(row => projectGroup(row) === category) : projects;
+    const emptyMessage = category ? tx("لا توجد أعمال منشورة ضمن هذا التصنيف حالياً.", "No published work in this category yet.") : tx("لا توجد أعمال منشورة حالياً.", "No published work yet.");
+    renderList("portfolioList", filtered, "portfolio", "portfolio", emptyMessage, visibleCount);
+    renderList("videoList", Array.isArray(projects) ? projects.filter(row => projectGroup(row) === "video") : projects,
+      "portfolio", "portfolio", tx("لا توجد فيديوهات منشورة حالياً.", "No published videos yet."), visibleCount);
+    renderList("offersList", data.offers, "offers", "offers", tx("لا توجد عروض حالياً.", "No current offers."), 100);
+    document.querySelectorAll("[data-portfolio-count]").forEach(node => { node.textContent = Array.isArray(projects) ? String(projects.length).padStart(2, "0") : "—"; });
+    renderProject(); renderServices();
+  }
+  if ($("#portfolioList") || $("#videoList") || $("#projectDetail")) {
+    queries.portfolio = ["portfolio_projects", "select=id,title,title_en,description,description_en,category,project_url,services_provided,services_provided_en,challenge,challenge_en,approach,approach_en,outcome,outcome_en,media_url,media_type,is_featured,sort_order,created_at&is_published=eq.true&order=sort_order.asc,created_at.desc&limit=1000"];
+  }
+  if ($("#offersList")) {
+    const now = encodeURIComponent(new Date().toISOString());
+    queries.offers = ["announcements", "select=id,title,title_en,body,body_en,media_url,media_type&is_published=eq.true&and=(or(starts_at.is.null,starts_at.lte." + now + "),or(ends_at.is.null,ends_at.gte." + now + "))&order=sort_order.asc,created_at.desc&limit=100"];
+  }
+  if ($("#services .sl")) queries.services = ["services", "select=id,title,title_en,description,description_en&is_active=eq.true&personal_visible=eq.true&order=sort_order.asc&limit=100"];
+  new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  draw();
+  Object.keys(queries).forEach(refresh);
 })();
