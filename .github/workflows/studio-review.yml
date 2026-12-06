@@ -1,32 +1,61 @@
-name: Studio Pro review QA
+name: Simple studio browser regression
 on:
   push:
-    branches: [safa-personal-review]
+    branches: [safa-simple-studio]
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.css'
+      - assets/**
+      - qa/**
+      - .github/workflows/studio-review.yml
 permissions:
   contents: read
+concurrency:
+  group: studio-qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  review:
+  browser-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      QA_URL: http://127.0.0.1:4173
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Install pinned browser QA tools
+      - name: Install exact browser test dependency
         run: |
-          npm install --no-save --ignore-scripts --package-lock=false playwright@1.65.2 lighthouse@12.8.1
-          npx playwright install --with-deps chromium
-      - name: Syntax and browser smoke tests
+          npm install --no-save --ignore-scripts --package-lock=false playwright@1.62.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Check JavaScript syntax
+        shell: bash
         run: |
-          find . -path './node_modules' -prune -o -name '*.js' -print0 | xargs -0 -n1 node --check
-          node --check qa/smoke.mjs
-          python3 -m http.server 4173 > /tmp/safa-http.log 2>&1 &
-          sleep 2
-          node qa/smoke.mjs
-      - name: Measure Lighthouse performance and accessibility
+          set -euo pipefail
+          while IFS= read -r -d '' source; do
+            node --check "$source"
+          done < <(find . -path './node_modules' -prune -o -type f \( -name '*.js' -o -name '*.mjs' \) -print0)
+      - name: Run local browser regressions with fully mocked services
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-results
+          python3 -m http.server 4173 --bind 127.0.0.1 > qa-results/http-server.log 2>&1 &
+          QA_SERVER_PID=$!
+          trap 'kill "$QA_SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent "$QA_URL/" > /dev/null; then break; fi
+            sleep 0.2
+          done
+          curl --fail --silent "$QA_URL/" > /dev/null
+          node qa/smoke.mjs 2>&1 | tee qa-results/browser.log
+      - name: Preserve test screenshots and logs
         if: always()
-        run: |
-          python3 -m http.server 4174 > /tmp/safa-lighthouse-http.log 2>&1 &
-          sleep 2
-          npx lighthouse http://127.0.0.1:4174/ --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/safa-lighthouse.json
-          node -e 'const r=require("/tmp/safa-lighthouse.json");for(const [k,v] of Object.entries(r.categories))console.log(k,Math.round(v.score*100));for(const k of ["largest-contentful-paint","cumulative-layout-shift","total-blocking-time"])console.log(k,r.audits[k]?.displayValue)'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: simple-studio-browser-results
+          path: qa-results/
+          if-no-files-found: ignore
+          retention-days: 7
