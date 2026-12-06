@@ -17,20 +17,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/al-safa-mark.svg" />
     <link rel="stylesheet" href="styles.css?v=20261130" />
     <link rel="stylesheet" href="corporate.css?v=20261130" />
-    <script defer src="app.js?v=20261206"></script>
+    <script defer src="app.js?v=20261206folio"></script>
     <script defer src="agent-chat.js?v=20261130"></script>
     <script defer src="corporate.js?v=20261130"></script>
     <script defer src="request.js?v=20261206"></script>
-  <link rel="stylesheet" href="cms-public.css?v=20261206"><script defer src="cms-public.js?v=20261206"></script></head>
+  <link rel="stylesheet" href="cms-public.css?v=20261206"><script defer src="cms-public.js?v=20261206folio"></script><link rel="stylesheet" href="folio.css?v=1"><script defer src="folio.js?v=1"></script></head>
   <body>
-    <dialog id="welcome" class="welcome" aria-labelledby="welcome-title">
-      <div class="welcome-content" dir="ltr" lang="en">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <h2 id="welcome-title">Welcome</h2>
-        <p>AL SAFA</p>
-      </div>
-      <button id="skipWelcome" type="button" data-i="skipWelcome" autofocus>تخطّي الترحيب</button>
-    </dialog>
+    
 
     <a class="skip-link" href="#content" data-i="skipContent"
       >انتقل إلى المحتوى</a
@@ -58,19 +51,11 @@
             <small>AL SAFA ADVERTISING &amp; MEDIA</small>
           </span>
         </a>
-        <nav id="navigation">
-          <a href="#home" data-i="n0">الرئيسية</a
-          ><a href="#about" data-i="n1">من نحن</a
-          ><a href="#services" data-i="n2">خدماتنا</a
-          ><a href="#request" data-i="n3">طلب خدمة</a
-          ><a href="#business" data-i="n4">مجالات الإنتاج</a
-          ><a href="#why" data-i="n5">لماذا الصفا</a
-          ><a href="#contact" data-i="n6">تواصل معنا</a>
-        <a href="admin/" data-admin-link="true">دخول الإدارة</a></nav>
+        <nav id="navigation"><a href="#home" data-i="n0">الرئيسية</a><a href="work/" data-folio-ar="الأعمال" data-folio-en="Work">الأعمال</a><a href="#services" data-i="n2">خدماتنا</a><a href="blog/" data-folio-ar="المدونة" data-folio-en="Journal">المدونة</a><a href="#about" data-i="n1">من نحن</a><a href="#contact" data-i="n6">تواصل معنا</a><a href="admin/" data-folio-ar="تسجيل دخول" data-folio-en="Sign in">تسجيل دخول</a></nav>
         <a class="nav-cta" href="#request" data-i="quote">اطلب خدمة</a>
         <div class="lang" role="group" aria-label="Language">
           <button data-l="ar">عربي</button><button data-l="en">EN</button
-          ><button data-l="zh">中文</button>
+          >
         </div>
         <button
           id="themeToggle"
@@ -144,7 +129,7 @@
           </div>
         </div>
       </section>
-      <div class="quicklinks">
+      <section id="portfolio" class="cms-section"><div class="in"><div class="section-head folio-heading"><h2 data-cms-heading="portfolio">معرض أعمالنا</h2><a href="work/" data-folio-ar="جميع الأعمال" data-folio-en="All projects">جميع الأعمال</a></div><div class="cms-grid" id="portfolioList" aria-live="polite"></div></div></section><section id="offers" class="cms-section"><div class="in"><div class="section-head"><h2 data-cms-heading="offers">الإعلانات والعروض</h2></div><div class="cms-grid" id="offersList" aria-live="polite"></div></div></section><section id="blog" class="cms-section"><div class="in"><div class="section-head folio-heading"><h2 data-folio-ar="المدونة" data-folio-en="Journal">المدونة</h2><a href="blog/" data-folio-ar="كل المقالات" data-folio-en="All articles">كل المقالات</a></div><div id="blogList" class="cms-grid" aria-live="polite"></div></div></section><div class="quicklinks">
         <div class="in">
           <a href="#design"><strong data-i="v1t">التصميم الجرافيكي والإعلاني</strong></a>
           <a href="#video"
@@ -162,7 +147,7 @@
             <p class="lead" data-i="aP">نحوّل أفكار العلامات التجارية إلى رسائل بصرية مؤثرة. نجمع بين التصميم والإنتاج الإعلامي والتصوير والتسويق الرقمي، من فهم احتياجات المشروع حتى التنفيذ والتسليم وفق الاتفاق.</p>
             <div class="stats">
               <div><b>4</b><span data-i="s1">مجالات رئيسية</span></div>
-              <div><b>3</b><span data-i="s2">لغات للموقع</span></div>
+              <div><b>2</b><span data-i="s2">لغات للموقع</span></div>
             </div>
           </div>
           <figure class="aboutvisual">
@@ -276,7 +261,7 @@
           </div>
         </div>
       </section>
-      <section id="portfolio" class="cms-section"><div class="in"><div class="section-head"><h2 data-cms-heading="portfolio">معرض أعمالنا</h2></div><div class="cms-grid" id="portfolioList" aria-live="polite"></div></div></section><section id="offers" class="cms-section"><div class="in"><div class="section-head"><h2 data-cms-heading="offers">الإعلانات والعروض</h2></div><div class="cms-grid" id="offersList" aria-live="polite"></div></div></section><section id="request" class="request-section"><div class="in"><div class="section-head"><h2 data-i="requestTitle">اطلب خدماتك</h2><p class="lead" data-i="requestIntro">اختر الخدمات وأضف معلومات مشروعك. سيُرسل الطلب إلى فريق الصفا مباشرة.</p></div><form id="serviceRequest" class="service-request"><fieldset><legend data-i="formServices">اختر الخدمات المطلوبة</legend><div class="request-choices"><label class="request-choice"><input type="checkbox" name="services" value="d1"><span data-i="d1">تصميم جرافيكي</span></label><label class="request-choice"><input type="checkbox" name="services" value="d2"><span data-i="d2">تصميم إعلان أو بوستر</span></label><label class="request-choice"><input type="checkbox" name="services" value="d3"><span data-i="d3">تصميم منشورات سوشيال ميديا</span></label><label class="request-choice"><input type="checkbox" name="services" value="d4"><span data-i="d4">فيديو إعلاني</span></label><label class="request-choice"><input type="checkbox" name="services" value="d5"><span data-i="d5">مونتاج وتحرير فيديو</span></label><label class="request-choice"><input type="checkbox" name="services" value="d6"><span data-i="d6">تصوير فوتوغرافي</span></label><label class="request-choice"><input type="checkbox" name="services" value="d7"><span data-i="d7">تصوير منتجات وتصوير تجاري</span></label><label class="request-choice"><input type="checkbox" name="services" value="d8"><span data-i="d8">إدارة صفحات التواصل</span></label><label class="request-choice"><input type="checkbox" name="services" value="d9"><span data-i="d9">حملة تسويق رقمي</span></label><label class="request-choice"><input type="checkbox" name="services" value="d10"><span data-i="d10">صناعة محتوى إعلاني</span></label></div><p id="requestError" role="alert" hidden data-i="formError">اختر خدمة واحدة على الأقل.</p></fieldset><div class="request-grid"><label><span data-i="formName">الاسم الكامل</span><input name="name" autocomplete="name" required maxlength="100"></label><label><span data-i="formPhone">رقم التواصل</span><input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label><label><span data-i="formCompany">اسم الشركة أو المشروع (اختياري)</span><input name="company" autocomplete="organization" maxlength="120"></label><label><span data-i="formEmail">البريد الإلكتروني (اختياري)</span><input name="email" type="email" autocomplete="email" maxlength="150"></label><label class="wide"><span data-i="formDeadline">الموعد المطلوب (اختياري)</span><input name="deadline" type="date"></label><label class="wide"><span data-i="formDetails">تفاصيل المشروع والأهداف</span><textarea name="details" required rows="5" maxlength="2000"></textarea></label></div><p class="photo-note" data-i="formPrivacy">عند الإرسال، تُحفظ بياناتك لدى الصفا لمعالجة طلبك والتواصل معك. لا تُدخل معلومات حساسة.</p><button type="submit" class="btn p" data-i="formSend">إرسال الطلب</button><details id="requestPreview" hidden><summary data-i="formPreview">معاينة الطلب</summary><pre id="requestMessage" dir="auto"></pre></details></form></div></section>
+      <section id="request" class="request-section"><div class="in"><div class="section-head"><h2 data-i="requestTitle">اطلب خدماتك</h2><p class="lead" data-i="requestIntro">اختر الخدمات وأضف معلومات مشروعك. سيُرسل الطلب إلى فريق الصفا مباشرة.</p></div><form id="serviceRequest" class="service-request"><fieldset><legend data-i="formServices">اختر الخدمات المطلوبة</legend><div class="request-choices"><label class="request-choice"><input type="checkbox" name="services" value="d1"><span data-i="d1">تصميم جرافيكي</span></label><label class="request-choice"><input type="checkbox" name="services" value="d2"><span data-i="d2">تصميم إعلان أو بوستر</span></label><label class="request-choice"><input type="checkbox" name="services" value="d3"><span data-i="d3">تصميم منشورات سوشيال ميديا</span></label><label class="request-choice"><input type="checkbox" name="services" value="d4"><span data-i="d4">فيديو إعلاني</span></label><label class="request-choice"><input type="checkbox" name="services" value="d5"><span data-i="d5">مونتاج وتحرير فيديو</span></label><label class="request-choice"><input type="checkbox" name="services" value="d6"><span data-i="d6">تصوير فوتوغرافي</span></label><label class="request-choice"><input type="checkbox" name="services" value="d7"><span data-i="d7">تصوير منتجات وتصوير تجاري</span></label><label class="request-choice"><input type="checkbox" name="services" value="d8"><span data-i="d8">إدارة صفحات التواصل</span></label><label class="request-choice"><input type="checkbox" name="services" value="d9"><span data-i="d9">حملة تسويق رقمي</span></label><label class="request-choice"><input type="checkbox" name="services" value="d10"><span data-i="d10">صناعة محتوى إعلاني</span></label></div><p id="requestError" role="alert" hidden data-i="formError">اختر خدمة واحدة على الأقل.</p></fieldset><div class="request-grid"><label><span data-i="formName">الاسم الكامل</span><input name="name" autocomplete="name" required maxlength="100"></label><label><span data-i="formPhone">رقم التواصل</span><input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label><label><span data-i="formCompany">اسم الشركة أو المشروع (اختياري)</span><input name="company" autocomplete="organization" maxlength="120"></label><label><span data-i="formEmail">البريد الإلكتروني (اختياري)</span><input name="email" type="email" autocomplete="email" maxlength="150"></label><label class="wide"><span data-i="formDeadline">الموعد المطلوب (اختياري)</span><input name="deadline" type="date"></label><label class="wide"><span data-i="formDetails">تفاصيل المشروع والأهداف</span><textarea name="details" required rows="5" maxlength="2000"></textarea></label></div><p class="photo-note" data-i="formPrivacy">عند الإرسال، تُحفظ بياناتك لدى الصفا لمعالجة طلبك والتواصل معك. لا تُدخل معلومات حساسة.</p><button type="submit" class="btn p" data-i="formSend">إرسال الطلب</button><details id="requestPreview" hidden><summary data-i="formPreview">معاينة الطلب</summary><pre id="requestMessage" dir="auto"></pre></details></form></div></section>
 
       <section id="business" class="biz">
         <div class="in">
