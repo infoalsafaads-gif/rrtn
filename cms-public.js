@@ -111,7 +111,7 @@
       const card = link(null, projectURL(row), "showcase-card");
       const cover = image(row, "showcase-image");
       cover.alt = "";
-      if (index < 3) cover.loading = "eager";
+      if (index < 3) cover.setAttribute("loading", "eager");
       const frame = el("span", null, "showcase-frame");
       frame.append(cover);
       card.append(frame, el("span", title(row), "showcase-title"), el("span", categoryName(row.category), "showcase-category"));
