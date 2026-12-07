@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>صفا أبو صفا | تصميم جرافيك، تطوير مواقع وتسويق إلكتروني</title>
-  <meta name="description" content="صفا أبو صفا، مصمم جرافيك ومطوّر مواقع ومسوق إلكتروني من فلسطين. هوية بصرية، مواقع ومحتوى لمشروعك. اختر خدماتك واطلب عرض سعر يناسب احتياجك.">
-  <meta name="theme-color" content="#121211">
+  <meta name="description" content="صفا أبو صفا، مصمم جرافيك ومطوّر مواقع ومسوق إلكتروني من فلسطين. هوية بصرية، مواقع ومحتوى لمشروعك. شاهد المشاريع المختارة وتواصل مباشرة لمناقشة فكرتك.">
+  <meta name="theme-color" content="#fafaf9">
   <link rel="icon" type="image/jpeg" href="assets/alsafa-logo-original.jpg">
   <link rel="canonical" href="https://alsafa.online/">
   <meta property="og:type" content="website">
@@ -23,46 +23,76 @@
   <link rel="preload" href="assets/fonts/noto-sans-arabic-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="storefront.css?v=accounts1">
   <link rel="stylesheet" href="accounts.css?v=accounts1">
-  <link rel="stylesheet" href="motion-portfolio.css?v=2">
-  <script defer src="motion-portfolio.js?v=1"></script>
-  <script defer src="public-config.js?v=accounts1"></script>
+  <link rel="stylesheet" href="motion-portfolio.css?v=3">
+  <script defer src="motion-portfolio.js?v=2"></script>
+  <script defer src="public-config.js?v=selected-work1"></script>
   <script defer src="storefront.js?v=accounts1"></script>
   <script defer src="assets/vendor/supabase-2.120.0.js"></script>
   <script defer src="auth-client.js?v=accounts1"></script>
-  <script defer src="account-ui.js?v=accounts1"></script>
-  <script defer src="store.js?v=accounts1"></script>
-  <script defer src="cms-public.js?v=accounts1"></script>
+  <script defer src="account-ui.js?v=portfolio1"></script>
+  <script defer src="data/selected-work.js?v=1"></script>
+  <script defer src="cms-public.js?v=selected-work1"></script>
   <script defer src="agent-chat.js?v=accounts1"></script>
-  <script defer src="assistant-ui.js?v=accounts1"></script>
+  <script defer src="assistant-ui.js?v=portfolio1"></script>
 </head>
 <body class="motion-portfolio">
   <a class="skip-link" href="#content" data-en="Skip to content">انتقل إلى المحتوى</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="الصفا — الرئيسية" data-aria-en="AL SAFA — home"><img src="assets/alsafa-logo-original.jpg" width="64" height="64" alt="شعار الصفا الأصلي"><span>الصفا<span class="brand-dot">.</span><small>AL SAFA STUDIO</small></span></a>
-      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي" data-aria-en="Main navigation"><a href="#services" data-en="Services">الخدمات</a><a href="#portfolio" data-en="My work">أعمالي</a><a href="#about" data-en="About Safa">عن صفا</a><a href="#contact" data-en="Let’s talk">تواصل</a></nav>
-      <div class="header-actions"><a class="account-trigger" href="/account/" data-account-link><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span data-account-label>تسجيل الدخول</span></a><button class="language-button" type="button" data-language-toggle aria-label="Switch to English">EN</button><button class="cart-trigger" type="button" data-cart-open aria-label="افتح سلة الخدمات"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span class="cart-label" data-en="Your bag">سلّتك</span><span data-cart-count>0</span></button><button class="menu-button" type="button" aria-label="القائمة" data-aria-en="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button></div>
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي" data-aria-en="Main navigation"><a href="#portfolio" data-en="My work">أعمالي</a><a href="#services" data-en="Services">الخدمات</a><a href="#about" data-en="About Safa">عن صفا</a><a href="#process" data-en="My process">طريقة عملي</a><a href="#contact" data-en="Let’s talk">تواصل</a></nav>
+      <div class="header-actions"><a class="account-trigger" href="/account/" data-account-link><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span data-account-label>تسجيل الدخول</span></a><button class="language-button" type="button" data-language-toggle aria-label="Switch to English">EN</button><button class="menu-button" type="button" aria-label="القائمة" data-aria-en="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button></div>
     </div>
   </header>
   <main id="content">
     <div class="motion-progress" aria-hidden="true"></div>
     <section class="hero" id="home" aria-labelledby="heroTitle">
-      <div class="hero-topline"><span>SAFA ABU SAFA / AL SAFA</span><span data-en="From Tulkarm, Palestine. For your next idea.">من طولكرم، فلسطين. لفكرتك القادمة.</span></div>
-      <div class="hero-grid">
-        <div class="hero-copy"><p class="eyebrow hero-person" data-en="SAFA ABU SAFA · DESIGN, DEVELOPMENT & MARKETING">صفا أبو صفا · تصميم، تطوير وتسويق</p><h1 id="heroTitle" data-setting="hero_title"><span data-en="I shape brands.">أصمّم هويتك.</span><span class="hero-title-bottom" data-en="I build presence.">وأبني <span class="title-circle">حضورك.</span></span></h1><p class="hero-description" data-en="I’m Safa, a graphic designer, web developer and digital marketer. I turn your ideas into a clear visual identity, an easy-to-use website and content that reflects your business." data-setting="hero_description">أنا صفا، مصمم جرافيك ومطوّر مواقع ومسوق إلكتروني. أحوّل فكرتك إلى هوية واضحة، موقع سهل الاستخدام ومحتوى يعبّر عن مشروعك.</p><div class="hero-actions"><a class="btn btn-ink" href="#portfolio" data-en="Explore my work">شاهد أعمالي</a><a class="hero-work-link" href="#services"><span class="hero-link-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span><span data-en="Explore services">استكشف الخدمات</span></a></div></div>
-        <div class="hero-art logo-showcase"><span class="motion-coordinate" aria-hidden="true">31 / CREATIVE STUDIO</span><span class="motion-cross cross-a" aria-hidden="true">+</span><span class="motion-cross cross-b" aria-hidden="true">+</span><span class="art-orbit orbit-one" aria-hidden="true"></span><span class="art-orbit orbit-two" aria-hidden="true"></span><img class="original-logo-hero" src="assets/alsafa-logo-original.jpg" width="1254" height="1254" alt="شعار الصفا: حرف A أبيض داخل دائرة ذهبية" fetchpriority="high"><span class="art-caption">AL SAFA / DESIGN · CODE · MARKETING</span></div>
+      <div class="hero-stage">
+        <div class="hero-orbit" aria-hidden="true">
+          <span class="orbit-chip" dir="ltr"><span class="chip-mark" style="--chip-color:#31a8ff">Ps</span> <span class="chip-name">Photoshop</span></span>
+          <span class="orbit-chip" dir="ltr"><span class="chip-mark" style="--chip-color:#ff9a00">Ai</span> <span class="chip-name">Illustrator</span></span>
+          <span class="orbit-chip" dir="ltr"><span class="chip-mark" style="--chip-color:#b5abff">Pr</span> <span class="chip-name">Premiere Pro</span></span>
+          <span class="orbit-chip" dir="ltr"><span class="chip-mark" style="--chip-color:#fff">✦</span> <span class="chip-name">Kling AI</span></span>
+        </div>
+        <div class="hero-copy">
+          <div class="hero-signature">
+            <img src="assets/alsafa-logo-original.jpg" width="58" height="58" alt="" fetchpriority="high">
+            <div>
+              <p class="hero-name" data-en="Safa Abu Safa">صفا أبو صفا</p>
+              <p class="hero-location" data-en="Tulkarm, Palestine">طولكرم، فلسطين</p>
+            </div>
+          </div>
+          <h1 id="heroTitle" data-setting="hero_title"><span data-en="Design with a purpose.">أصمّم هويتك.</span> <span class="hero-title-bottom" data-en="A presence made for you.">وأبني حضورك.</span></h1>
+          <p class="hero-description" data-en="I’m a graphic designer, web developer and digital marketer. I help businesses express their ideas through visual identities, websites and creative campaigns." data-setting="hero_description">مصمم جرافيك ومطوّر مواقع ومسوق إلكتروني. أساعد أصحاب المشاريع في تقديم أفكارهم بهوية بصرية واضحة، وموقع سهل الاستخدام، وحملات تحكي قصتهم.</p>
+          <div class="hero-actions">
+            <a class="btn btn-ink hero-project-cta" href="#contact"><span data-en="Start your project">ابدأ مشروعك</span><span class="hero-arrow" aria-hidden="true">←</span></a>
+            <a class="btn btn-secondary" href="#portfolio" data-en="Explore my work">شاهد أعمالي</a>
+          </div>
+        </div>
       </div>
-      <div class="hero-bottom"><p data-en="One person. From the first idea to the final detail.">تواصل مباشر معي، من الفكرة للتسليم.</p><div class="hero-disciplines"><span data-en="Identity">هوية</span><i></i><span data-en="Digital">تجربة رقمية</span><i></i><span data-en="Marketing">تسويق</span></div><a href="#process" data-en="HOW WE WORK TOGETHER">كيف نشتغل سوا؟</a></div>
     </section>
-    <div class="ticker" aria-hidden="true"><div><span>DESIGN</span><b>✳</b><span>DEVELOPMENT</span><b>✳</b><span>GOOD IDEAS</span><b>✳</b><span>AL SAFA</span><b>✳</b><span>DESIGN</span><b>✳</b><span>DEVELOPMENT</span><b>✳</b><span>GOOD IDEAS</span><b>✳</b><span>AL SAFA</span><b>✳</b></div></div>
-    <section class="section work-section" id="portfolio" aria-labelledby="workTitle"><div class="section-heading"><div><p class="eyebrow" data-en="SELECTED WORK">من أعمالي</p><h2 id="workTitle" data-en="Every project has a story.">كل مشروع إله حكاية.</h2></div><a class="btn btn-secondary" href="work/" data-en="All projects">كل الأعمال</a></div><div class="service-filters portfolio-filters" id="portfolioFilters"></div><div id="portfolioList" class="cms-grid" aria-live="polite"></div></section>
-    <section class="section shop-section" id="services" aria-labelledby="servicesTitle">
-      <div class="section-heading"><div><p class="eyebrow" data-en="SERVICES FOR YOUR NEXT CHAPTER">خدماتي لمشروعك القادم</p><h2 id="servicesTitle"><span data-en="One idea.">فكرة واحدة.</span><br><em data-en="Everything it needs.">وكل ما تحتاجه.</em></h2></div><p class="section-description" data-en="Choose one service or combine several in one request. Tell me about your idea, and we’ll agree on the scope, price and timeline together.">اختر خدمة أو اجمع أكثر من خدمة في طلب واحد. احكي لي عن فكرتك، ونحدّد معًا نطاق العمل والسعر والمدة.</p></div>
-      <div class="shop-toolbar"><div class="service-filters" id="serviceFilters" aria-label="تصنيفات الخدمات" data-aria-en="Service categories"></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="serviceSearch" placeholder="شو بتدور عليه؟" data-placeholder-en="What are you looking for?" aria-label="ابحث عن خدمة" data-aria-en="Search services" maxlength="100"></label></div>
-      <div class="shop-caption"><p id="serviceCount" role="status" aria-live="polite"></p><span data-en="Illustrative concepts · suggested starting prices">نماذج تخيّلية · أسعار بداية مقترحة</span></div>
-      <p class="catalog-disclosure" data-en="Choose your services to see the total. These are suggested starting prices informed by published local offers, subject to your project scope. Monthly services are labeled separately. Images illustrate the service and are not completed client projects.">اختر خدماتك ليظهر المجموع. الأسعار المقترحة تسترشد بعروض محلية منشورة، وتتأكد حسب نطاق مشروعك. الخدمات الشهرية موضّحة بشكل منفصل. الصور نماذج تخيّلية للتوضيح وليست أعمال عملاء منفّذة.</p>
-      <div class="service-grid" id="serviceGrid" aria-live="polite"><p class="store-status" data-en="Loading services…">جارٍ تحميل الخدمات…</p></div>
-      <div class="shop-foot"><p data-en="Not sure where to start? Tell me what your project needs.">مش عارف من وين تبدأ؟ احكي لي عن مشروعك.</p><a class="text-link" href="https://wa.me/972594753699" data-en="Let’s find your starting point">نختار البداية سوا</a></div>
+    <section class="section work-section" id="portfolio" aria-labelledby="workTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-en="Selected work">مختارات من أعمالي</p>
+          <h2 id="workTitle" data-en="Designs and campaigns">تصاميم وحملات</h2>
+        </div>
+        <a class="btn btn-secondary" href="work/" data-en="All projects">كل الأعمال</a>
+      </div>
+      <div class="service-filters portfolio-filters" id="portfolioFilters"></div>
+      <div id="portfolioList" class="cms-grid" aria-live="polite"></div>
+    </section>
+    <section class="section services-overview" id="services" aria-labelledby="servicesTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-en="Services">خدماتي</p><h2 id="servicesTitle" data-en="What I can help with">كيف بقدر أساعدك؟</h2></div>
+        <a class="btn btn-secondary" href="#contact" data-en="Talk about your project">احكي لي عن مشروعك</a>
+      </div>
+      <div class="practice-grid">
+        <article><span class="practice-icon" aria-hidden="true">✦</span><h3 data-en="Visual identity">الهوية البصرية</h3><p data-en="Logos, brand identities and print materials that reflect your business.">شعارات وهويات بصرية ومطبوعات تعبّر عن مشروعك.</p></article>
+        <article><span class="practice-icon" aria-hidden="true">↗</span><h3 data-en="Web development">تطوير المواقع</h3><p data-en="Business websites and landing pages designed for mobile and desktop.">مواقع تعريفية وصفحات هبوط تناسب الجوال والكمبيوتر.</p></article>
+        <article><span class="practice-icon" aria-hidden="true">▷</span><h3 data-en="Video and motion">الفيديو والمونتاج</h3><p data-en="Short ads, editing and motion for digital campaigns.">إعلانات قصيرة ومونتاج ومحتوى متحرّك للحملات الرقمية.</p></article>
+        <article><span class="practice-icon" aria-hidden="true">◎</span><h3 data-en="Digital marketing">التسويق الإلكتروني</h3><p data-en="Social media designs and creative campaigns built around your message.">تصاميم للسوشال ميديا وحملات إبداعية تعكس رسالتك.</p></article>
+      </div>
     </section>
     <section class="studio-section" id="about" aria-labelledby="aboutTitle">
       <div class="studio-layout">
@@ -76,14 +106,21 @@
           <a class="btn btn-primary" href="#contact" data-en="Tell me about your project">احكي لي عن مشروعك</a>
         </div>
       </div>
-      <div class="toolkit" aria-labelledby="toolkitTitle"><div><p class="eyebrow" data-en="MY CREATIVE TOOLKIT">أدوات تساعدني أصنع الفرق</p><h3 id="toolkitTitle" data-en="Good tools. Thoughtful work.">الأداة مهمة.<br>والفكرة أهم.</h3></div><dl class="toolkit-list"><div><dt data-en="Design">التصميم</dt><dd lang="en" dir="ltr">Photoshop · Illustrator · Canva</dd></div><div><dt data-en="Video & motion">الفيديو والحركة</dt><dd lang="en" dir="ltr">Premiere Pro · After Effects · CapCut</dd></div><div><dt data-en="AI-assisted creativity">الإبداع بمساعدة الذكاء الاصطناعي</dt><dd lang="en" dir="ltr">Kling AI · Higgsfield</dd></div></dl></div>
+      <div class="toolkit" aria-labelledby="toolkitTitle"><div><p class="eyebrow" data-en="MY CREATIVE TOOLKIT">أدوات تساعدني أصنع الفرق</p><h3 id="toolkitTitle" data-en="Good tools. Thoughtful work.">الأداة مهمة.<br>والفكرة أهم.</h3></div><dl class="toolkit-list"><div><dt data-en="Design">التصميم</dt><dd lang="en" dir="ltr" data-setting-shared data-setting="tool_design">Photoshop · Illustrator · Canva</dd></div><div><dt data-en="Video & motion">الفيديو والحركة</dt><dd lang="en" dir="ltr" data-setting-shared data-setting="tool_motion">Premiere Pro · After Effects · CapCut</dd></div><div><dt data-en="AI-assisted creativity">الإبداع بمساعدة الذكاء الاصطناعي</dt><dd lang="en" dir="ltr" data-setting-shared data-setting="tool_ai">Kling AI · Higgsfield</dd></div></dl></div>
     </section>
 
-    <section class="process-section" id="process" aria-labelledby="processTitle"><div class="section-heading"><div><p class="eyebrow" data-en="HOW WE WORK TOGETHER">كيف نشتغل سوا</p><h2 id="processTitle" data-en="A clear path from idea to launch.">من الفكرة للتنفيذ،<br>بخطوات واضحة.</h2></div><p class="section-description" data-en="A clear process. Room for ideas. Attention to the details.">خطوات واضحة، مساحة للأفكار، واهتمام بكل تفصيلة.</p></div><div class="process-grid"><article><span class="process-symbol" aria-hidden="true">✳</span><h3 data-en="Choose what you need">اختر ما تحتاجه</h3><p data-en="Add your services and tell me about your project and the result you have in mind.">أضف خدماتك، واحكي لي عن مشروعك والنتيجة اللي تتطلع إلها.</p></article><article><span class="process-symbol process-violet" aria-hidden="true">＋</span><h3 data-en="Agree on the details">نحدّد التفاصيل</h3><p data-en="I review your request, then we agree on the scope, price and timeline before work starts.">أراجع طلبك، ونتفق على نطاق العمل والتكلفة والمدة قبل ما نبدأ.</p></article><article><span class="process-symbol process-lime" aria-hidden="true">✓</span><h3 data-en="Create, review and deliver">ننفّذ، نراجع ونسلّم</h3><p data-en="I create the agreed deliverables, and we review the details together before handover.">أشتغل على التفاصيل المتفق عليها، ونراجع النتيجة سوا قبل التسليم.</p></article></div></section>
-    <section class="section faq-section"><div><p class="eyebrow" data-en="A FEW GOOD QUESTIONS">أسئلة بتهمك</p><h2 data-en="Before we start.">قبل ما نبدأ.</h2></div><div class="faq-list"><details><summary data-en="Can I request more than one service?">بقدر أطلب أكثر من خدمة؟</summary><p data-en="Absolutely. Add services to your bag, adjust quantities, then send everything as one project request.">أكيد. ضيف الخدمات لسلتك، عدّل الكميات، وأرسلها معًا كطلب مشروع واحد.</p></details><details><summary data-en="How is the price agreed?">كيف بيتحدد السعر؟</summary><p data-en="A published price appears on the service card. Custom services need a quote based on your brief. We agree on the final scope and price before starting.">إذا كان للخدمة سعر منشور، بيظهر على بطاقتها. الخدمات المخصصة بتحتاج عرض سعر حسب التفاصيل، وبنتفق على السعر النهائي ونطاق العمل قبل ما نبدأ.</p></details><details><summary data-en="Does submitting a request charge me?">إرسال الطلب عليه دفع؟</summary><p data-en="No payment is taken on this website. Your bag submits a project request, and I contact you to confirm the details.">الموقع ما بيخصم أي مبلغ. السلة بترسل طلب مشروع، وبتواصل معك لتأكيد التفاصيل والاتفاق.</p></details><details><summary data-en="Can you help me choose?">مش عارف أي خدمة أنسب لمشروعي؟</summary><p data-en="Tell me what you want to achieve on WhatsApp. I’ll help you choose a suitable starting point.">احكي لي على واتساب شو بدك تحقق، وبساعدك تختار نقطة البداية المناسبة.</p></details></div></section>
+    <section class="process-section" id="process" aria-labelledby="processTitle"><div class="section-heading"><div><p class="eyebrow" data-en="HOW WE WORK TOGETHER">كيف نشتغل سوا</p><h2 id="processTitle" data-en="A clear path from idea to launch.">من الفكرة للتنفيذ،<br>بخطوات واضحة.</h2></div><p class="section-description" data-en="A clear process. Room for ideas. Attention to the details.">خطوات واضحة، مساحة للأفكار، واهتمام بكل تفصيلة.</p></div><div class="process-grid"><article><span class="process-symbol" aria-hidden="true">✳</span><h3 data-en="Tell me about the idea">احكي لي عن الفكرة</h3><p data-en="Tell me about your project, who it is for and what you want to achieve.">احكي لي عن مشروعك، مين جمهوره، والنتيجة اللي تتطلع إلها.</p></article><article><span class="process-symbol process-violet" aria-hidden="true">＋</span><h3 data-en="Agree on the details">نحدّد التفاصيل</h3><p data-en="We agree on the scope, budget and timeline before work starts.">نتفق على نطاق العمل والتكلفة والمدة قبل ما نبدأ.</p></article><article><span class="process-symbol process-lime" aria-hidden="true">✓</span><h3 data-en="Create, review and deliver">ننفّذ، نراجع ونسلّم</h3><p data-en="I create the agreed deliverables, and we review the details together before handover.">أشتغل على التفاصيل المتفق عليها، ونراجع النتيجة سوا قبل التسليم.</p></article></div></section>
+    <section class="section faq-section" id="faq" aria-labelledby="faqTitle">
+      <div><p class="eyebrow" data-en="Questions">الأسئلة الشائعة</p><h2 id="faqTitle" data-en="Before we start">قبل ما نبدأ</h2></div>
+      <div class="faq-list">
+        <details><summary data-en="What should I send first?">شو أرسل لك بالبداية؟</summary><p data-en="Send a short description of your project, what you want to achieve and any references you already have.">أرسل نبذة عن مشروعك، والنتيجة اللي تتطلع إلها، وأي أمثلة أو مراجع متوفرة عندك.</p></details>
+        <details><summary data-en="How do you set the budget and timeline?">كيف بتحدد التكلفة ومدة التنفيذ؟</summary><p data-en="I review what you need, then we agree on the deliverables, cost and timing before I start.">أراجع احتياجات مشروعك، وبنتفق على المطلوب والتكلفة ومدة التنفيذ قبل ما نبدأ.</p></details>
+        <details><summary data-en="Can we combine design, development and marketing?">بقدر أجمع التصميم والتطوير والتسويق؟</summary><p data-en="Yes. We can agree on a scope that covers the identity, website and content your project needs.">أكيد. بنحدد معًا نطاق العمل حسب احتياج مشروعك للهوية والموقع والمحتوى.</p></details>
+      </div>
+    </section>
     <section class="contact-section" id="contact"><div class="contact-top"><span class="eyebrow" data-en="LET’S MAKE SOMETHING THAT FEELS LIKE YOU">لمشروعك بصمة. خلّينا نظهرها.</span><span class="contact-star" aria-hidden="true">✳</span></div><h2 data-en="Let’s start with your idea.">خلّينا نبدأ<br>بفكرتك.</h2><p class="contact-intro" data-en="Starting something new or improving your existing presence? Tell me what you have in mind, and we’ll work out the next step.">عندك مشروع جديد أو بدك تطوّر حضورك الحالي؟ احكي لي شو ببالك، ونحدّد الخطوة المناسبة.</p><div class="contact-actions"><a class="btn btn-ink" href="https://wa.me/972594753699" target="_blank" rel="noopener" data-en="Message me on WhatsApp">تواصل معي على واتساب</a><a class="contact-email" href="mailto:info.alsafa.ads@gmail.com">info.alsafa.ads@gmail.com</a></div></section>
   </main>
-  <footer class="site-footer"><div class="footer-top"><a class="footer-brand" href="/"><img src="assets/alsafa-logo-original.jpg" width="76" height="76" alt="شعار الصفا">AL SAFA</a><p data-en="Safa Abu Safa.<br>Design, development & marketing.">صفا أبو صفا.<br>تصميم، تطوير وتسويق.</p><div class="footer-links"><a href="/account/" data-en="My account">حسابي وطلباتي</a><a href="/privacy/" data-en="Privacy">الخصوصية</a><a href="services.html" data-en="Services">الخدمات</a><a href="work/" data-en="My work">أعمالي</a><a href="blog/" data-en="Journal">المدونة</a><a href="tel:+972594753699" dir="ltr">+972 59 475 3699</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> AL SAFA STUDIO</span><div id="studioSocials" class="studio-socials"><a href="https://www.facebook.com/profile.php?id=61596477453982" target="_blank" rel="noopener">Facebook</a></div><button class="assistant-launch" type="button" id="chatToggle" aria-controls="chatPanel" aria-expanded="false" data-en="Ask the studio assistant">اسأل مساعد الصفا</button></div></footer>
+  <footer class="site-footer"><div class="footer-top"><a class="footer-brand" href="/"><img src="assets/alsafa-logo-original.jpg" width="76" height="76" alt="شعار الصفا">AL SAFA</a><p data-en="Safa Abu Safa.<br>Design, development & marketing.">صفا أبو صفا.<br>تصميم، تطوير وتسويق.</p><div class="footer-links"><a href="/account/" data-en="My account">حسابي وطلباتي</a><a href="/privacy/" data-en="Privacy">الخصوصية</a><a href="services.html" data-en="Services">الخدمات</a><a href="work/" data-en="My work">أعمالي</a><a href="blog/" data-en="Journal">المدونة</a><a href="/admin/" data-en="Manage portfolio">إدارة الأعمال</a><a href="tel:+972594753699" dir="ltr">+972 59 475 3699</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> AL SAFA STUDIO</span><div id="studioSocials" class="studio-socials"><a href="https://www.facebook.com/profile.php?id=61596477453982" target="_blank" rel="noopener">Facebook</a></div><button class="assistant-launch" type="button" id="chatToggle" aria-controls="chatPanel" aria-expanded="false" data-en="Ask the studio assistant">اسأل مساعد الصفا</button></div></footer>
   <button class="assistant-fab" type="button" data-assistant-open aria-controls="chatPanel" aria-expanded="false"><span aria-hidden="true">✦</span><span data-en="Ask the AI assistant">اسأل المساعد الذكي</span></button>
   <div class="chat-panel" id="chatPanel" role="dialog" aria-label="مساعد الصفا" data-aria-en="AL SAFA assistant" hidden><div class="chat-head"><div><strong data-en="Studio assistant">مساعد الصفا</strong><small id="chatStatus" data-en="Ask about my services">اسأل عن خدماتي</small></div><button type="button" id="chatClose" aria-label="إغلاق" data-aria-en="Close">×</button></div><div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div><form id="chatForm"><label class="sr-only" for="chatInput" data-en="Your question">سؤالك</label><input id="chatInput" maxlength="1200" placeholder="كيف ممكن نساعدك؟" data-placeholder-en="How can we help?" required><button type="submit" data-en="Send">إرسال</button></form><p class="chat-note" data-en="Responses use ElevenLabs. Avoid sharing sensitive details.">الردود عبر ElevenLabs. تجنّب مشاركة معلومات حساسة.</p></div>
 </body>

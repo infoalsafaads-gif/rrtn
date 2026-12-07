@@ -1,4 +1,4 @@
-/* Published CMS content only. All descriptions and article bodies are plain text. */
+/* Published CMS content and the original AL SAFA portfolio collection. */
 (() => {
   "use strict";
   const root = document.documentElement, page = root.dataset.page || "home";
@@ -12,6 +12,20 @@
   const button = (value, className, handler) => { const node = el("button", value, className); node.type = "button"; if (handler) node.addEventListener("click", handler); return node; };
   const link = (value, href, className) => { const node = el("a", value, className); node.href = href; return node; };
   const safeURL = value => { try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; } catch { return null; } };
+  const archive = Array.isArray(window.SafaSelectedWork) ? window.SafaSelectedWork : [];
+  let archiveReady = location.origin !== "https://alsafa.online";
+  if (archive.length && !archiveReady) {
+    window.SafaConfigReady?.then(loaded => { if (loaded) { archiveReady = true; draw(); } });
+  }
+  const portfolioRows = () => {
+    if (!archiveReady || !archive.length || window.SafaConfig?.selected_work_source === "cms") return state.portfolio;
+    const published = state.portfolio || [];
+    const ids = new Set(published.map(row => row.id));
+    const byTitle = new Set(published.flatMap(row => [row.title, row.title_en]).filter(Boolean).map(value => String(value).trim().toLowerCase()));
+    return [...published, ...archive.filter(row => !ids.has(row.id) &&
+      ![row.title, row.title_en].some(value => byTitle.has(value.trim().toLowerCase())))];
+  };
+  const mediaURL = row => archive.includes(row) ? "/assets/selected-work/" + row.cover + ".webp" : safeURL(row.media_url);
   const projectURL = row => "/project/?id=" + encodeURIComponent(row.id);
   const state = {portfolio:undefined, blog:undefined, offers:undefined, category:"", visible:page === "home" ? 4 : 12, blogVisible:12, videoVisible:12};
   const busy = new Set(), definitions = {}, versions = {};
@@ -52,19 +66,19 @@
   }
 
   function image(row, className) {
-    const url = safeURL(row.media_url); if (!url) return null;
+    const url = mediaURL(row); if (!url) return null;
     const node = el("img", null, className); node.src = url; node.alt = title(row); node.loading = "lazy"; node.decoding = "async";
     node.addEventListener("error", () => { node.hidden = true; }, {once:true}); return node;
   }
   function fullMedia(row, className) {
-    const url = safeURL(row.media_url); if (!url) return null;
+    const url = mediaURL(row); if (!url) return null;
     if (row.media_type !== "video") return image(row, className);
     const video = el("video", null, className); video.src = url; video.controls = true; video.preload = "none"; video.playsInline = true; video.autoplay = false;
     video.setAttribute("aria-label", title(row));
     video.append(el("p", tx("متصفحك لا يدعم تشغيل هذا الفيديو.", "Your browser cannot play this video."))); return video;
   }
   function mediaButton(row) {
-    if (!safeURL(row.media_url)) return null;
+    if (!mediaURL(row)) return null;
     const trigger = button(null, "studio-media-button", () => openMedia(row));
     trigger.setAttribute("aria-label", (row.media_type === "video" ? tx("شاهد الفيديو: ", "Watch video: ") : tx("تكبير الصورة: ", "Enlarge image: ")) + title(row));
     if (row.media_type === "video") {
@@ -119,9 +133,10 @@
   function renderPortfolio() {
     const container = $("#portfolioList"); if (!container) return;
     container.replaceChildren(); container.setAttribute("aria-busy", String(busy.has("portfolio")));
-    if (!Array.isArray(state.portfolio)) { if ($("#portfolioFilters")) $("#portfolioFilters").replaceChildren(); container.append(statusBox("portfolio")); return; }
-    renderFilters(state.portfolio);
-    const rows = state.category ? state.portfolio.filter(row => String(row.category || "general") === state.category) : state.portfolio;
+    const projects = portfolioRows();
+    if (!Array.isArray(projects)) { if ($("#portfolioFilters")) $("#portfolioFilters").replaceChildren(); container.append(statusBox("portfolio")); return; }
+    renderFilters(projects);
+    const rows = state.category ? projects.filter(row => String(row.category || "general") === state.category) : projects;
     if (!rows.length) { container.append(emptyState("portfolio")); return; }
     rows.slice(0, state.visible).forEach(row => container.append(projectCard(row)));
     if (rows.length > state.visible) {
@@ -141,10 +156,11 @@
   function renderProject() {
     const container = $("#projectDetail"); if (!container) return;
     container.replaceChildren(); container.setAttribute("aria-busy", String(busy.has("portfolio")));
-    if (!Array.isArray(state.portfolio)) { container.append(statusBox("portfolio")); return; }
-    const id = new URLSearchParams(location.search).get("id"), index = state.portfolio.findIndex(row => row.id === id);
-    if (index < 0) { container.append(emptyState("project")); return; }
-    const row = state.portfolio[index], copy = tr(row, "description");
+    const projects = portfolioRows();
+    if (!Array.isArray(projects)) { container.append(statusBox("portfolio")); return; }
+    const id = new URLSearchParams(location.search).get("id"), index = projects.findIndex(row => row.id === id);
+    if (index < 0) { container.append(Array.isArray(state.portfolio) ? emptyState("project") : statusBox("portfolio")); return; }
+    const row = projects[index], copy = tr(row, "description");
     document.title = title(row) + " | AL SAFA"; $('meta[name="description"]')?.setAttribute("content", copy.slice(0, 160));
     container.append(el("span", categoryName(row.category), "cms-category"), el("h1", title(row)), el("p", copy, "project-description"));
     const media = row.media_type === "video" ? fullMedia(row, "project-media") : mediaButton(row); if (media) { media.classList.add("project-media"); container.append(media); }
@@ -156,9 +172,9 @@
     const external = safeURL(row.project_url);
     if (external) { const visit = link(tx("زيارة الموقع", "Visit website"), external, "btn btn-primary project-external-link"); visit.target = "_blank"; visit.rel = "noopener noreferrer"; container.append(visit); }
     const nav = el("nav", null, "project-nav"); nav.setAttribute("aria-label", tx("تصفّح المشاريع", "Browse projects"));
-    if (index > 0) nav.append(link(tx("المشروع السابق", "Previous project"), projectURL(state.portfolio[index - 1])));
+    if (index > 0) nav.append(link(tx("المشروع السابق", "Previous project"), projectURL(projects[index - 1])));
     nav.append(link(tx("كل الأعمال", "All projects"), "/work/"));
-    if (index + 1 < state.portfolio.length) nav.append(link(tx("المشروع التالي", "Next project"), projectURL(state.portfolio[index + 1])));
+    if (index + 1 < projects.length) nav.append(link(tx("المشروع التالي", "Next project"), projectURL(projects[index + 1])));
     container.append(nav);
   }
   function articleCard(row) {
@@ -202,6 +218,11 @@
   if ($("#blogList")) definitions.blog = {table:"blog_posts", query:"select=id,title,title_en,body,body_en,media_url,media_type,is_published,sort_order,created_at&is_published=eq.true&order=sort_order.asc,created_at.desc&limit=1000"};
   if ($("#offersList")) { const now = encodeURIComponent(new Date().toISOString()); definitions.offers = {table:"announcements", query:"select=id,title,title_en,body,body_en,media_url,media_type,is_published,sort_order,created_at&is_published=eq.true&and=(or(starts_at.is.null,starts_at.lte." + now + "),or(ends_at.is.null,ends_at.gte." + now + "))&order=sort_order.asc,created_at.desc&limit=100"}; }
   new MutationObserver(() => { draw(); if (activeDialog && dialogContent) { const current = dialogContent; openDialog(current.row, current.kind); } }).observe(root, {attributes:true, attributeFilter:["lang"]});
-  document.addEventListener("safa:config", () => { if ([state.portfolio, state.blog, state.offers].some(rows => Array.isArray(rows) && !rows.length)) draw(); });
+  let portfolioSource = window.SafaConfig?.selected_work_source;
+  document.addEventListener("safa:config", () => {
+    const changed = portfolioSource !== window.SafaConfig?.selected_work_source;
+    portfolioSource = window.SafaConfig?.selected_work_source;
+    if (changed || [state.portfolio, state.blog, state.offers].some(rows => Array.isArray(rows) && !rows.length)) draw();
+  });
   draw(); Object.keys(definitions).forEach(loadDataset);
 })();
