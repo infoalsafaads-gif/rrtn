@@ -23,14 +23,14 @@
   <link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="storefront.css?v=accounts1">
   <link rel="stylesheet" href="accounts.css?v=accounts1">
-  <link rel="stylesheet" href="motion-portfolio.css?v=4">
+  <link rel="stylesheet" href="motion-portfolio.css?v=5">
   <script defer src="public-config.js?v=portfolio2"></script>
   <script defer src="storefront.js?v=accounts1"></script>
-  <script defer src="motion-portfolio.js?v=3"></script>
+  <script defer src="motion-portfolio.js?v=4"></script>
   <script defer src="assets/vendor/supabase-2.120.0.js"></script>
   <script defer src="auth-client.js?v=accounts1"></script>
   <script defer src="account-ui.js?v=portfolio1"></script>
-  <script defer src="cms-public.js?v=portfolio2"></script>
+  <script defer src="cms-public.js?v=showcase1"></script>
   <script defer src="agent-chat.js?v=accounts1"></script>
   <script defer src="assistant-ui.js?v=portfolio1"></script>
 </head>
@@ -40,7 +40,7 @@
     <div class="header-inner">
       <a class="brand" href="/" aria-label="الصفا — الرئيسية" data-aria-en="AL SAFA — home"><img src="assets/alsafa-logo-original.jpg" width="64" height="64" alt="شعار الصفا الأصلي"><span>الصفا<span class="brand-dot">.</span><small>AL SAFA STUDIO</small></span></a>
       <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي" data-aria-en="Main navigation"><a href="#portfolio" data-en="My work">أعمالي</a><a href="#services" data-en="Services">الخدمات</a><a href="#about" data-en="About Safa">عن صفا</a><a href="#process" data-en="My process">طريقة عملي</a><a href="#contact" data-en="Let’s talk">تواصل</a></nav>
-      <div class="header-actions"><a class="account-trigger" href="/account/" data-account-link><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span data-account-label>تسجيل الدخول</span></a><button class="language-button" type="button" data-language-toggle aria-label="Switch to English">EN</button><button class="menu-button" type="button" aria-label="القائمة" data-aria-en="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button></div>
+      <div class="header-actions"><a class="account-trigger" href="/account/" data-account-link><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span data-account-label>تسجيل الدخول</span></a><button class="language-button" type="button" data-language-toggle aria-label="Switch to English">EN</button><a class="btn btn-ink header-project-cta" href="#contact" data-en="Start your project">ابدأ مشروعك</a><button class="menu-button" type="button" aria-label="القائمة" data-aria-en="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button></div>
     </div>
   </header>
   <dialog id="welcome" class="welcome" aria-labelledby="welcomeTitle">
@@ -80,8 +80,8 @@
               <p class="hero-location" data-en="Tulkarm, Palestine">طولكرم، فلسطين</p>
             </div>
           </div>
-          <h1 id="heroTitle" tabindex="-1" data-setting="hero_title"><span data-en="Design with a purpose.">أصمّم هويتك.</span> <span class="hero-title-bottom" data-en="A presence made for you.">وأبني حضورك.</span></h1>
-          <p class="hero-description" data-en="I’m a graphic designer, web developer and digital marketer. I help businesses express their ideas through visual identities, websites and creative campaigns." data-setting="hero_description">مصمم جرافيك ومطوّر مواقع ومسوق إلكتروني. أساعد أصحاب المشاريع في تقديم أفكارهم بهوية بصرية واضحة، وموقع سهل الاستخدام، وحملات تحكي قصتهم.</p>
+          <h1 id="heroTitle" tabindex="-1" data-setting="hero_title"><span data-en="Design that feels like you.">تصميم يحمل هويتك،</span> <span class="hero-title-bottom" data-en="A presence that grows with you.">وحضور يكبر معك.</span></h1>
+          <p class="hero-description" data-en="I’m Safa Abu Safa, a graphic designer, web developer and digital marketer based in Tulkarm, Palestine. I design visual identities, websites and campaigns for businesses." data-setting="hero_description">أنا صفا أبو صفا، مصمم جرافيك ومطوّر مواقع ومسوق إلكتروني من طولكرم. أصمّم الهويات البصرية والمواقع والحملات لأصحاب المشاريع.</p>
           <div class="hero-actions">
             <a class="btn btn-ink hero-project-cta" href="#contact"><span data-en="Start your project">ابدأ مشروعك</span><span class="hero-arrow" aria-hidden="true">←</span></a>
             <a class="btn btn-secondary" href="#portfolio" data-portfolio-link data-en="Explore my work" hidden>شاهد أعمالي</a>
@@ -90,10 +90,18 @@
         </div>
       </div>
     </section>
+    <section class="work-showcase" id="workShowcase" aria-label="معاينة مشاريع مختارة" data-aria-en="Selected project previews" hidden>
+      <div class="showcase-track" id="showcaseTrack" tabindex="0" aria-label="بطاقات المشاريع" data-aria-en="Project cards"></div>
+      <div class="showcase-controls" hidden>
+        <button type="button" class="showcase-arrow" data-showcase-prev aria-controls="showcaseTrack" aria-label="المشروع السابق" data-aria-en="Previous project"><span aria-hidden="true">‹</span></button>
+        <button type="button" class="showcase-motion" data-showcase-motion aria-controls="showcaseTrack"></button>
+        <button type="button" class="showcase-arrow" data-showcase-next aria-controls="showcaseTrack" aria-label="المشروع التالي" data-aria-en="Next project"><span aria-hidden="true">›</span></button>
+      </div>
+    </section>
     <section class="section work-section" id="portfolio" aria-labelledby="workTitle">
       <div class="section-heading">
         <div>
-          <h2 id="workTitle" data-en="My work">أعمالي</h2>
+          <p class="eyebrow" data-en="Selected work">مختارات من أعمالي</p><h2 id="workTitle" data-en="From concept to launch">من الفكرة إلى التنفيذ</h2>
         </div>
         <a class="btn btn-secondary" href="work/" data-portfolio-link data-en="All projects" hidden>كل الأعمال</a>
       </div>

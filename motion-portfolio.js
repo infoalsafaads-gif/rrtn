@@ -110,6 +110,63 @@
     finePointer.addEventListener('change', resetOrbit);
   }
 
+  const showcase = document.querySelector('#workShowcase');
+  if (showcase) {
+    const track = showcase.querySelector('#showcaseTrack');
+    const controls = showcase.querySelector('.showcase-controls');
+    const previous = showcase.querySelector('[data-showcase-prev]');
+    const next = showcase.querySelector('[data-showcase-next]');
+    const motion = showcase.querySelector('[data-showcase-motion]');
+    let visible = false;
+    let paused = false;
+    let direction = 1;
+
+    function overflowing() {
+      return track.scrollWidth - track.clientWidth > 2;
+    }
+    function updateShowcaseControls() {
+      const maximum = track.scrollWidth - track.clientWidth;
+      const offset = Math.abs(track.scrollLeft);
+      controls.hidden = !overflowing();
+      previous.disabled = offset < 2;
+      next.disabled = maximum - offset < 2;
+      motion.hidden = reduced.matches || !('IntersectionObserver' in window);
+      motion.textContent = document.documentElement.lang === 'en'
+        ? (paused ? 'Play reel' : 'Pause reel')
+        : (paused ? 'شغّل الحركة' : 'أوقف الحركة');
+    }
+    function moveShowcase(step) {
+      const card = track.firstElementChild;
+      if (!card) return;
+      const cardWidth = card.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const sign = document.documentElement.dir === 'rtl' ? -1 : 1;
+      track.scrollBy({left: (cardWidth + gap) * sign * step, behavior: reduced.matches ? 'instant' : 'smooth'});
+    }
+    previous.addEventListener('click', () => moveShowcase(-1));
+    next.addEventListener('click', () => moveShowcase(1));
+    motion.addEventListener('click', () => {
+      paused = !paused;
+      updateShowcaseControls();
+    });
+    track.addEventListener('scroll', updateShowcaseControls, {passive: true});
+    document.addEventListener('safa:language', updateShowcaseControls);
+    reduced.addEventListener('change', updateShowcaseControls);
+    new MutationObserver(updateShowcaseControls).observe(track, {childList: true});
+    if ('ResizeObserver' in window) new ResizeObserver(updateShowcaseControls).observe(track);
+    if ('IntersectionObserver' in window) {
+      const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, {threshold: .4});
+      visibility.observe(showcase);
+      setInterval(() => {
+        if (!visible || paused || reduced.matches || document.hidden || !overflowing() || showcase.matches(':hover, :focus-within')) return;
+        if (next.disabled) direction = -1;
+        if (previous.disabled) direction = 1;
+        moveShowcase(direction);
+      }, 3700);
+    }
+    updateShowcaseControls();
+  }
+
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
