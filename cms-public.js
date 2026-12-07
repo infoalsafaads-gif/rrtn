@@ -1,4 +1,4 @@
-/* Published CMS content and the original AL SAFA portfolio collection. */
+/* Published CMS content only. All descriptions and article bodies are plain text. */
 (() => {
   "use strict";
   const root = document.documentElement, page = root.dataset.page || "home";
@@ -12,20 +12,6 @@
   const button = (value, className, handler) => { const node = el("button", value, className); node.type = "button"; if (handler) node.addEventListener("click", handler); return node; };
   const link = (value, href, className) => { const node = el("a", value, className); node.href = href; return node; };
   const safeURL = value => { try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; } catch { return null; } };
-  const archive = Array.isArray(window.SafaSelectedWork) ? window.SafaSelectedWork : [];
-  let archiveReady = location.origin !== "https://alsafa.online";
-  if (archive.length && !archiveReady) {
-    window.SafaConfigReady?.then(loaded => { if (loaded) { archiveReady = true; draw(); } });
-  }
-  const portfolioRows = () => {
-    if (!archiveReady || !archive.length || window.SafaConfig?.selected_work_source === "cms") return state.portfolio;
-    const published = state.portfolio || [];
-    const ids = new Set(published.map(row => row.id));
-    const byTitle = new Set(published.flatMap(row => [row.title, row.title_en]).filter(Boolean).map(value => String(value).trim().toLowerCase()));
-    return [...published, ...archive.filter(row => !ids.has(row.id) &&
-      ![row.title, row.title_en].some(value => byTitle.has(value.trim().toLowerCase())))];
-  };
-  const mediaURL = row => archive.includes(row) ? "/assets/selected-work/" + row.cover + ".webp" : safeURL(row.media_url);
   const projectURL = row => "/project/?id=" + encodeURIComponent(row.id);
   const state = {portfolio:undefined, blog:undefined, offers:undefined, category:"", visible:page === "home" ? 4 : 12, blogVisible:12, videoVisible:12};
   const busy = new Set(), definitions = {}, versions = {};
@@ -40,15 +26,11 @@
     const box = el("div", null, "cms-empty");
     const symbol = el("span", kind === "blog" ? "✦" : "✳", "empty-symbol"); symbol.setAttribute("aria-hidden", "true"); box.append(symbol);
     const titles = {
-      portfolio:["أعمال مختارة قيد الإضافة", "Selected work is being prepared"],
-      video:["مساحة للأفكار المتحركة", "A place for ideas in motion"],
       blog:["أفكار جديدة، قريباً", "Fresh ideas, coming soon"],
       offers:["كل مشروع إله فرصته", "Every project has its moment"],
       project:["المشروع غير متاح", "Project unavailable"]
     };
     const descriptions = {
-      portfolio:["لا توجد أعمال منشورة حالياً. احكِ لي عن فكرتك، وخلّينا نحدّد ما يناسب مشروعك.", "There are no published projects yet. Tell me your idea, and let's find the right direction for your project."],
-      video:["لا توجد فيديوهات منشورة حالياً. تواصل معي لنحكي عن الفيديو الذي تفكّر فيه.", "There are no published videos yet. Contact me to discuss the video you have in mind."],
       blog:["لا توجد مقالات منشورة حالياً. تواصل معي إذا كان لديك سؤال عن التصميم أو مشروعك.", "There are no published articles yet. Contact me with a question about design or your project."],
       offers:["لا توجد عروض منشورة حالياً. تواصل معي لطلب عرض سعر لمشروعك.", "There are no current offers. Contact me for a quote for your project."],
       project:["قد يكون الرابط غير صحيح أو المشروع غير منشور.", "The link may be incorrect or this project may be unpublished."]
@@ -66,19 +48,19 @@
   }
 
   function image(row, className) {
-    const url = mediaURL(row); if (!url) return null;
+    const url = safeURL(row.media_url); if (!url) return null;
     const node = el("img", null, className); node.src = url; node.alt = title(row); node.loading = "lazy"; node.decoding = "async";
     node.addEventListener("error", () => { node.hidden = true; }, {once:true}); return node;
   }
   function fullMedia(row, className) {
-    const url = mediaURL(row); if (!url) return null;
+    const url = safeURL(row.media_url); if (!url) return null;
     if (row.media_type !== "video") return image(row, className);
     const video = el("video", null, className); video.src = url; video.controls = true; video.preload = "none"; video.playsInline = true; video.autoplay = false;
     video.setAttribute("aria-label", title(row));
     video.append(el("p", tx("متصفحك لا يدعم تشغيل هذا الفيديو.", "Your browser cannot play this video."))); return video;
   }
   function mediaButton(row) {
-    if (!mediaURL(row)) return null;
+    if (!safeURL(row.media_url)) return null;
     const trigger = button(null, "studio-media-button", () => openMedia(row));
     trigger.setAttribute("aria-label", (row.media_type === "video" ? tx("شاهد الفيديو: ", "Watch video: ") : tx("تكبير الصورة: ", "Enlarge image: ")) + title(row));
     if (row.media_type === "video") {
@@ -133,11 +115,12 @@
   function renderPortfolio() {
     const container = $("#portfolioList"); if (!container) return;
     container.replaceChildren(); container.setAttribute("aria-busy", String(busy.has("portfolio")));
-    const projects = portfolioRows();
-    if (!Array.isArray(projects)) { if ($("#portfolioFilters")) $("#portfolioFilters").replaceChildren(); container.append(statusBox("portfolio")); return; }
-    renderFilters(projects);
-    const rows = state.category ? projects.filter(row => String(row.category || "general") === state.category) : projects;
-    if (!rows.length) { container.append(emptyState("portfolio")); return; }
+    const hasProjects = Boolean(state.portfolio?.length);
+    document.querySelectorAll("[data-portfolio-link]").forEach(node => { node.hidden = !hasProjects; });
+    document.querySelectorAll("[data-portfolio-alternative]").forEach(node => { node.hidden = hasProjects; });
+    if (!Array.isArray(state.portfolio)) { if ($("#portfolioFilters")) $("#portfolioFilters").replaceChildren(); container.append(statusBox("portfolio")); return; }
+    renderFilters(state.portfolio);
+    const rows = state.category ? state.portfolio.filter(row => String(row.category || "general") === state.category) : state.portfolio;
     rows.slice(0, state.visible).forEach(row => container.append(projectCard(row)));
     if (rows.length > state.visible) {
       if (page === "home") container.append(link(tx("استكشف كل الأعمال", "Explore all projects"), "/work/", "btn btn-secondary cms-more"));
@@ -149,18 +132,16 @@
     container.replaceChildren(); container.setAttribute("aria-busy", String(busy.has("portfolio")));
     if (!Array.isArray(state.portfolio)) { container.append(statusBox("portfolio")); return; }
     const rows = state.portfolio.filter(row => row.media_type === "video");
-    if (!rows.length) { container.append(emptyState("video")); return; }
     rows.slice(0, state.videoVisible).forEach(row => container.append(projectCard(row)));
     if (rows.length > state.videoVisible) container.append(button(tx("عرض المزيد", "Load more"), "btn btn-secondary cms-more", () => { state.videoVisible += 12; renderVideos(); }));
   }
   function renderProject() {
     const container = $("#projectDetail"); if (!container) return;
     container.replaceChildren(); container.setAttribute("aria-busy", String(busy.has("portfolio")));
-    const projects = portfolioRows();
-    if (!Array.isArray(projects)) { container.append(statusBox("portfolio")); return; }
-    const id = new URLSearchParams(location.search).get("id"), index = projects.findIndex(row => row.id === id);
-    if (index < 0) { container.append(Array.isArray(state.portfolio) ? emptyState("project") : statusBox("portfolio")); return; }
-    const row = projects[index], copy = tr(row, "description");
+    if (!Array.isArray(state.portfolio)) { container.append(statusBox("portfolio")); return; }
+    const id = new URLSearchParams(location.search).get("id"), index = state.portfolio.findIndex(row => row.id === id);
+    if (index < 0) { container.append(emptyState("project")); return; }
+    const row = state.portfolio[index], copy = tr(row, "description");
     document.title = title(row) + " | AL SAFA"; $('meta[name="description"]')?.setAttribute("content", copy.slice(0, 160));
     container.append(el("span", categoryName(row.category), "cms-category"), el("h1", title(row)), el("p", copy, "project-description"));
     const media = row.media_type === "video" ? fullMedia(row, "project-media") : mediaButton(row); if (media) { media.classList.add("project-media"); container.append(media); }
@@ -172,9 +153,9 @@
     const external = safeURL(row.project_url);
     if (external) { const visit = link(tx("زيارة الموقع", "Visit website"), external, "btn btn-primary project-external-link"); visit.target = "_blank"; visit.rel = "noopener noreferrer"; container.append(visit); }
     const nav = el("nav", null, "project-nav"); nav.setAttribute("aria-label", tx("تصفّح المشاريع", "Browse projects"));
-    if (index > 0) nav.append(link(tx("المشروع السابق", "Previous project"), projectURL(projects[index - 1])));
+    if (index > 0) nav.append(link(tx("المشروع السابق", "Previous project"), projectURL(state.portfolio[index - 1])));
     nav.append(link(tx("كل الأعمال", "All projects"), "/work/"));
-    if (index + 1 < projects.length) nav.append(link(tx("المشروع التالي", "Next project"), projectURL(projects[index + 1])));
+    if (index + 1 < state.portfolio.length) nav.append(link(tx("المشروع التالي", "Next project"), projectURL(state.portfolio[index + 1])));
     container.append(nav);
   }
   function articleCard(row) {
@@ -218,11 +199,6 @@
   if ($("#blogList")) definitions.blog = {table:"blog_posts", query:"select=id,title,title_en,body,body_en,media_url,media_type,is_published,sort_order,created_at&is_published=eq.true&order=sort_order.asc,created_at.desc&limit=1000"};
   if ($("#offersList")) { const now = encodeURIComponent(new Date().toISOString()); definitions.offers = {table:"announcements", query:"select=id,title,title_en,body,body_en,media_url,media_type,is_published,sort_order,created_at&is_published=eq.true&and=(or(starts_at.is.null,starts_at.lte." + now + "),or(ends_at.is.null,ends_at.gte." + now + "))&order=sort_order.asc,created_at.desc&limit=100"}; }
   new MutationObserver(() => { draw(); if (activeDialog && dialogContent) { const current = dialogContent; openDialog(current.row, current.kind); } }).observe(root, {attributes:true, attributeFilter:["lang"]});
-  let portfolioSource = window.SafaConfig?.selected_work_source;
-  document.addEventListener("safa:config", () => {
-    const changed = portfolioSource !== window.SafaConfig?.selected_work_source;
-    portfolioSource = window.SafaConfig?.selected_work_source;
-    if (changed || [state.portfolio, state.blog, state.offers].some(rows => Array.isArray(rows) && !rows.length)) draw();
-  });
+  document.addEventListener("safa:config", () => { if ([state.blog, state.offers].some(rows => Array.isArray(rows) && !rows.length)) draw(); });
   draw(); Object.keys(definitions).forEach(loadDataset);
 })();

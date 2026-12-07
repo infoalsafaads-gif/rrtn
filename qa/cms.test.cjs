@@ -40,12 +40,17 @@ domTest("Work pagination and category filters remain available",async t=>{
  assert.equal(h.w.document.querySelector('[data-category="web"]').getAttribute('aria-pressed'),'true');
 });
 
-domTest("Empty published data produces an honest contact state without fabricated projects",async t=>{
- const h=await setup();t.after(h.close);
- assert.equal(h.w.document.querySelectorAll('.cms-card').length,0);
- assert.match(h.w.document.querySelector('.cms-empty p').textContent,/لا توجد أعمال منشورة/);
- assert.equal(h.w.document.querySelector('.cms-empty a').href,'https://wa.me/972594753699');
- assert.ok(h.w.document.querySelector('.empty-symbol'));
+domTest("The gallery stays blank until projects are published",async t=>{
+ const markup = '<a data-portfolio-link href="/work/">Work</a><a data-portfolio-alternative href="/#about">About</a><div id="portfolioFilters"></div><div id="portfolioList"></div>';
+ const empty=await setup({markup});t.after(empty.close);
+ assert.equal(empty.w.document.querySelector('#portfolioList').childElementCount,0);
+ assert.equal(empty.w.document.querySelector('#portfolioFilters').hidden,true);
+ assert.equal(empty.w.document.querySelector('[data-portfolio-link]').hidden,true);
+ assert.equal(empty.w.document.querySelector('[data-portfolio-alternative]').hidden,false);
+ const published=await setup({markup,rows:[project("new-work")]});t.after(published.close);
+ assert.equal(published.w.document.querySelectorAll('.cms-card').length,1);
+ assert.equal(published.w.document.querySelector('[data-portfolio-link]').hidden,false);
+ assert.equal(published.w.document.querySelector('[data-portfolio-alternative]').hidden,true);
 });
 
 domTest("Load errors have a working retry and never become a false empty state",async t=>{

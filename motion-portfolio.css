@@ -1,11 +1,43 @@
 /* Public portfolio. The signed-in administration workspace has its own styles. */
+@font-face {
+  font-family: "Thmanyah Sans Installed";
+  src: local("thmanyah sans Regular"), local("thmanyahsans-Regular");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Thmanyah Sans Installed";
+  src: local("thmanyah sans Medium"), local("thmanyahsans-Medium");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Thmanyah Sans Installed";
+  src: local("thmanyah sans Bold"), local("thmanyahsans-Bold");
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("assets/fonts/alexandria-arabic.woff2") format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("assets/fonts/alexandria-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 html:has(body:is(.motion-portfolio, .light-portfolio)) {
   background: #fafaf9;
   color-scheme: light;
 }
 
 body:is(.motion-portfolio, .light-portfolio) {
-  --safa-bg: #fafaf9;
+  font-family: "Thmanyah Sans Installed", Alexandria, Safa, Arial, sans-serif;
+  --safa-bg: #fdfdfc;
   --safa-panel: #fff;
   --safa-raised: #f2f3f4;
   --safa-gold: #0768ac;
@@ -18,7 +50,7 @@ body:is(.motion-portfolio, .light-portfolio) {
   --violet: #0768ac;
   --brand-accent: #0d99ff !important;
   --gutter: clamp(20px, 5vw, 74px);
-  --motion-ease: cubic-bezier(.2, .72, .24, 1);
+  --motion-ease: cubic-bezier(.2, .75, .22, 1);
   color-scheme: light;
 }
 
@@ -76,8 +108,8 @@ html body.motion-portfolio .hero {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(480px, 55vh, 610px);
-  padding-block: clamp(49px, 7vh, 82px) clamp(44px, 6vh, 76px);
+  min-height: clamp(485px, 60vh, 640px);
+  padding-block: clamp(50px, 9vh, 99px) clamp(48px, 8vh, 89px);
 }
 
 .hero-stage::before {
@@ -87,7 +119,7 @@ html body.motion-portfolio .hero {
   z-index: -1;
   background: radial-gradient(#b8c4d1 1px, transparent 1px) 0 0 / 22px 22px;
   mask-image: radial-gradient(ellipse, #000 0%, transparent 73%);
-  opacity: .33;
+  opacity: .36;
   pointer-events: none;
 }
 
@@ -114,15 +146,17 @@ html body.motion-portfolio .hero {
 html body.motion-portfolio .hero h1 {
   max-width: 100%;
   color: var(--ink);
-  font-size: clamp(2.55rem, 5.9vw, 5.5rem);
-  line-height: 1.27;
+  font-size: clamp(2.45rem, 5.4vw, 4.85rem);
+  line-height: 1.29;
+  font-weight: 700;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
 html[dir="ltr"] body.motion-portfolio .hero h1 { font-size: clamp(2.45rem, 5.3vw, 5.15rem); line-height: 1.1; }
 .motion-portfolio .hero h1 > span { white-space: normal; }
-.motion-portfolio .hero-title-bottom { color: #272a30; }
+.motion-portfolio .hero-title-bottom { color: var(--ink); }
+.motion-portfolio #heroTitle:focus { outline: none; }
 .motion-portfolio .hero-description { color: var(--muted); max-width: 61ch; margin: 23px auto 0; line-height: 1.95; }
 .motion-portfolio .hero-actions { justify-content: center; gap: 12px; margin-top: 24px; }
 .motion-portfolio .hero-actions .btn { min-height: 52px; }
@@ -150,18 +184,23 @@ html[dir="ltr"] .hero-project-cta:hover .hero-arrow { translate: 4px 0; }
   box-shadow: 0 14px 24px #151a2613;
   font: 700 .82rem/1.4 Arial, sans-serif;
   text-overflow: ellipsis;
-  transform: translate(calc(-50% + var(--orbit-x, 0px)), calc(-50% + var(--orbit-y, 0px))) rotate(var(--angle));
+  transform: translate(
+    calc(-50% + var(--orbit-x, 0px) * var(--depth, 1)),
+    calc(-50% + var(--orbit-y, 0px) * var(--depth, 1))
+  ) rotate(calc(var(--angle) + var(--orbit-turn, 0deg) * var(--depth, 1)));
 }
 
-.orbit-chip:nth-child(1) { --chip-x: 10%; --chip-y: 35%; --angle: -9deg; --float-delay: -.5s; }
-.orbit-chip:nth-child(2) { --chip-x: 89%; --chip-y: 29%; --angle: 8deg; --float-delay: -1.7s; }
-.orbit-chip:nth-child(3) { --chip-x: 14%; --chip-y: 74%; --angle: 7deg; --float-delay: -3.6s; }
-.orbit-chip:nth-child(4) { --chip-x: 87%; --chip-y: 76%; --angle: -7deg; --float-delay: -4.9s; }
+.orbit-chip:nth-child(1) { --chip-x: 10%; --chip-y: 33%; --angle: -9deg; --depth: .9; --float-height: -9px; --arrival-delay: .22s; }
+.orbit-chip:nth-child(2) { --chip-x: 89%; --chip-y: 26%; --angle: 8deg; --depth: -.65; --float-height: 7px; --arrival-delay: .34s; }
+.orbit-chip:nth-child(3) { --chip-x: 13%; --chip-y: 73%; --angle: 7deg; --depth: -.5; --float-height: 8px; --arrival-delay: .44s; }
+.orbit-chip:nth-child(4) { --chip-x: 88%; --chip-y: 74%; --angle: -7deg; --depth: 1.1; --float-height: -10px; --arrival-delay: .53s; }
 .orbit-chip:nth-child(even) { color: #fff; background: #111216; border-color: #111216; }
 .chip-mark { color: var(--chip-color); background: #161821; border-radius: 4px; padding: 2px 4px; min-width: 21px; text-align: center; }
 
 .motion-portfolio .section { padding-block: clamp(55px, 7vw, 94px); }
-.motion-portfolio .work-section { padding-top: 15px; }
+.motion-portfolio .work-section { padding-top: 24px; }
+.work-section .section-heading { border-top: 1px solid var(--line); padding-top: 24px; }
+#portfolioList:empty { min-height: clamp(84px, 15vh, 150px); }
 .motion-portfolio .section-heading { gap: 24px; margin-bottom: 20px; }
 .motion-portfolio .section-heading h2 { font-size: clamp(2.05rem, 4.1vw, 3.6rem); line-height: 1.4; }
 :is(.motion-portfolio, .light-portfolio) .eyebrow { color: #0768ac; margin-bottom: 9px; }
@@ -169,9 +208,9 @@ html[dir="ltr"] .hero-project-cta:hover .hero-arrow { translate: 4px 0; }
 :is(.motion-portfolio, .light-portfolio) .service-filters button:hover { color: var(--ink); background: #e8f2fa; }
 :is(.motion-portfolio, .light-portfolio) .service-filters button[aria-pressed="true"] { background: #0b0b0b; color: #fff; border-color: #0b0b0b; }
 :is(.motion-portfolio, .light-portfolio) .portfolio-filters { margin-bottom: 18px; }
-.motion-portfolio .work-section .cms-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.motion-portfolio .work-section .cms-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
-:is(.motion-portfolio, .light-portfolio) .cms-card { padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+:is(.motion-portfolio, .light-portfolio) .cms-card { padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 20px; transition: transform .4s var(--motion-ease), box-shadow .4s var(--motion-ease); }
 :is(.motion-portfolio, .light-portfolio) .cms-card .studio-media-button {
   position: relative;
   overflow: hidden;
@@ -244,34 +283,143 @@ html body.motion-portfolio .contact-section { padding: clamp(25px, 5vw, 65px); b
 .light-portfolio :is(.request-status, .account-status:not([data-kind="error"]):not([data-kind="success"])) { background: #eaf5fd; }
 .light-portfolio .auth-tabs button[aria-selected="true"] { color: #fff; background: #0b0b0b; }
 
+/* A short, skippable welcome built around AL SAFA's existing mark. */
+body.motion-portfolio .welcome {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: none;
+  background: #f8f9f9;
+  color: var(--ink);
+  text-align: center;
+}
+
+.welcome[open] { display: grid; grid-template-rows: 1fr auto; place-items: center; }
+.welcome::backdrop { background: #f8f9f9; backdrop-filter: none; }
+.welcome.is-leaving::backdrop { background: transparent; }
+.welcome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(#9da6b4 1px, transparent 1px) center / 21px 21px;
+  mask-image: radial-gradient(ellipse, #0005, transparent 73%);
+}
+.welcome-scene { position: relative; isolation: isolate; width: min(96%, 870px); height: min(400px, 62dvh); }
+.welcome-center { position: absolute; left: 50%; top: 45%; translate: -50% -50%; z-index: 2; }
+.welcome-mark { position: relative; width: clamp(68px, 12vw, 112px); aspect-ratio: 1; }
+.welcome-mark img { width: 100%; height: 100%; object-fit: contain; border: 4px solid #fff; border-radius: 50%; box-shadow: 0 12px 25px #142d471f; }
+.welcome-ring { position: absolute; inset: -23%; border: 1px solid #a1d7fc; border-radius: 50%; }
+.welcome-frame { position: absolute; inset: -9px; border: 1px solid #0d99ff90; border-radius: 10px; }
+.welcome-frame i { position: absolute; width: 7px; height: 7px; background: #fff; border: 1px solid #0d99ff; }
+.welcome-frame i:nth-child(1) { top: -4px; left: -4px; }
+.welcome-frame i:nth-child(2) { top: -4px; right: -4px; }
+.welcome-frame i:nth-child(3) { bottom: -4px; left: -4px; }
+.welcome-frame i:nth-child(4) { bottom: -4px; right: -4px; }
+.welcome-center :is(h2, p) { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.welcome-center h2 { top: calc(100% + 22px); font-size: clamp(1.32rem, 3vw, 2.1rem); line-height: 1.25; }
+.welcome-center p { top: calc(100% + 60px); color: var(--muted); font-size: clamp(.72rem, 1.65vw, .92rem); }
+.welcome-tools, .welcome-links { position: absolute; inset: 0; pointer-events: none; }
+.welcome-tools .orbit-chip { position: absolute; transform: translate(-50%, -50%) rotate(var(--angle)); transform-origin: center; }
+.welcome-tools .orbit-chip:nth-child(1) { --chip-x: 20%; --chip-y: 20%; --enter-x: 140px; --enter-y: 72px; --angle: -8deg; }
+.welcome-tools .orbit-chip:nth-child(2) { --chip-x: 80%; --chip-y: 17%; --enter-x: -140px; --enter-y: 75px; --angle: 8deg; }
+.welcome-tools .orbit-chip:nth-child(3) { --chip-x: 15%; --chip-y: 68%; --enter-x: 155px; --enter-y: -68px; --angle: 7deg; }
+.welcome-tools .orbit-chip:nth-child(4) { --chip-x: 86%; --chip-y: 66%; --enter-x: -155px; --enter-y: -62px; --angle: -7deg; }
+.welcome-links i {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 32%;
+  height: 1px;
+  background: linear-gradient(90deg, #0d99ff66, #b6bbc2);
+  transform-origin: 0 50%;
+  rotate: var(--line-angle);
+}
+.welcome-links i:nth-child(1) { --line-angle: -159deg; }
+.welcome-links i:nth-child(2) { --line-angle: -23deg; }
+.welcome-links i:nth-child(3) { --line-angle: 164deg; width: 37%; }
+.welcome-links i:nth-child(4) { --line-angle: 15deg; width: 37%; }
+.welcome-footer { z-index: 2; display: grid; justify-items: center; gap: 12px; padding-bottom: clamp(28px, 8dvh, 80px); }
+.welcome-meter { direction: ltr; width: 124px; height: 2px; border-radius: 2px; background: #d9dfe4; overflow: hidden; }
+.welcome-meter span { display: block; height: 100%; background: #141519; transform-origin: left; }
+.welcome-skip { min-height: 44px; padding-inline: 12px; color: var(--muted); font-size: .78rem; }
+.welcome-skip:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+@keyframes welcome-mark { from { opacity: 0; scale: .78; } to { opacity: 1; scale: 1; } }
+@keyframes welcome-ring { from { opacity: .9; scale: .84; } to { opacity: 0; scale: 1.3; } }
+@keyframes welcome-lines { from { opacity: 0; scale: .15 1; } to { opacity: .85; scale: 1; } }
+@keyframes welcome-tools {
+  0% { opacity: 0; translate: var(--enter-x) var(--enter-y); scale: .64; }
+  68% { opacity: 1; translate: calc(var(--enter-x) * -.075) calc(var(--enter-y) * -.075); scale: 1.025; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes welcome-meter { from { scale: 0 1; } to { scale: 1; } }
+@keyframes welcome-exit { to { opacity: 0; translate: 0 -12px; } }
 @keyframes safa-entrance {
-  from { opacity: .25; filter: blur(5px); translate: 0 22px; }
+  from { opacity: .15; filter: blur(8px); translate: 0 22px; }
   to { opacity: 1; filter: none; translate: 0 0; }
 }
 @keyframes safa-chip-enter {
-  from { opacity: 0; scale: .8; }
-  to { opacity: 1; scale: 1; }
+  from { opacity: 0; filter: blur(3px); scale: .72; }
+  to { opacity: 1; filter: none; scale: 1; }
 }
 @keyframes safa-float {
   0%, 100% { translate: 0 0; }
-  50% { translate: 0 -8px; }
+  50% { translate: 0 var(--float-height); }
 }
 @keyframes safa-reveal {
-  from { opacity: .42; translate: 0 20px; }
+  from { opacity: .35; translate: 0 23px; }
   to { opacity: 1; translate: 0 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: safa-entrance .7s var(--motion-ease) both; }
-  .hero-copy > h1 { animation-delay: .10s; }
-  .hero-copy > .hero-description { animation-delay: .20s; }
-  .hero-copy > .hero-actions { animation-delay: .30s; }
-  .orbit-chip { animation: safa-chip-enter .8s .18s var(--motion-ease) both, safa-float 6s var(--float-delay) ease-in-out 2; transition: transform .42s var(--motion-ease); }
-  .motion-in { animation: safa-reveal .65s var(--card-delay, 0s) var(--motion-ease) both; }
+  .welcome[open] .welcome-mark { animation: welcome-mark .63s var(--motion-ease) both; }
+  .welcome[open] .welcome-ring { animation: welcome-ring 1.55s .28s ease-out 2; }
+  .welcome[open] .welcome-links i { animation: welcome-lines .73s .22s var(--motion-ease) both; }
+  .welcome[open] .welcome-tools .orbit-chip { animation: welcome-tools .86s var(--arrival-delay) var(--motion-ease) both; }
+  .welcome[open] .welcome-center :is(h2, p) { animation: safa-entrance .62s .58s var(--motion-ease) both; }
+  .welcome[open] .welcome-meter span { animation: welcome-meter var(--intro-duration) linear both; }
+  .welcome.is-leaving { animation: welcome-exit .26s ease-in both; }
+  .portfolio-ready .hero-copy > * { animation: safa-entrance .74s var(--motion-ease) both; }
+  .portfolio-ready .hero-copy > h1 { animation-delay: .09s; }
+  .portfolio-ready .hero-copy > .hero-description { animation-delay: .2s; }
+  .portfolio-ready .hero-copy > .hero-actions { animation-delay: .3s; }
+  .portfolio-ready .hero-orbit .orbit-chip {
+    animation: safa-chip-enter .6s var(--arrival-delay) var(--motion-ease) both, safa-float 4.5s calc(var(--arrival-delay) + .55s) ease-in-out 2;
+    transition: transform .38s var(--motion-ease);
+  }
+  .motion-in { animation: safa-reveal .68s var(--card-delay, 0s) var(--motion-ease) both; }
   .motion-in:focus-within { animation: none; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.motion-portfolio, .light-portfolio) .cms-card:hover { transform: translateY(-5px); box-shadow: 0 16px 28px #18243e16; }
   :is(.motion-portfolio, .light-portfolio) .cms-card:hover img { transform: scale(1.05); }
   :is(.motion-portfolio, .light-portfolio) .cms-card:hover .studio-media-button::after { transform: rotate(9deg); }
+}
+@media (max-width: 640px) {
+  .welcome-tools .orbit-chip { position: absolute; max-width: 118px; }
+  .welcome-tools .orbit-chip:nth-child(1) { --chip-x: 23%; --chip-y: 15%; --enter-x: 54px; --enter-y: 48px; }
+  .welcome-tools .orbit-chip:nth-child(2) { --chip-x: 76%; --chip-y: 13%; --enter-x: -54px; --enter-y: 48px; }
+  .welcome-tools .orbit-chip:nth-child(3) { --chip-x: 24%; --chip-y: 83%; --enter-x: 58px; --enter-y: -65px; }
+  .welcome-tools .orbit-chip:nth-child(4) { --chip-x: 77%; --chip-y: 83%; --enter-x: -58px; --enter-y: -65px; }
+  .welcome-center p { top: calc(100% + 51px); }
+  .welcome-links { opacity: .55; }
+  .welcome-links i { width: min(35vw, 150px); }
+  .welcome-links i:nth-child(1) { --line-angle: -124deg; }
+  .welcome-links i:nth-child(2) { --line-angle: -57deg; }
+  .welcome-links i:nth-child(3) { --line-angle: 123deg; width: min(38vw, 165px); }
+  .welcome-links i:nth-child(4) { --line-angle: 55deg; width: min(38vw, 165px); }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .welcome-scene { height: 70dvh; }
+  .welcome-center p { top: calc(100% + 48px); }
+  .welcome-footer { gap: 0; padding-bottom: 5px; }
 }
 @media (max-width: 1050px) {
   .motion-portfolio .work-section .cms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

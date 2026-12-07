@@ -4,7 +4,7 @@
   const base = 'https://kihfrehwkbnlbizuftnz.supabase.co/rest/v1/';
   const key = 'sb_publishable_s-U_XMfhmd7NlD3GywEzXw_BN0QCWEw';
   const defaults = { contact_phone: '+972594753699', contact_email: 'info.alsafa.ads@gmail.com', whatsapp_number: '972594753699', facebook_url: 'https://www.facebook.com/profile.php?id=61596477453982', brand_accent: '#ff5e52' };
-  const supported = ['hero_title','hero_title_en','hero_description','hero_description_en','about_text','about_text_en','selected_work_source','tool_design','tool_motion','tool_ai','contact_phone','contact_email','whatsapp_number','facebook_url','instagram_url','behance_url','linkedin_url','youtube_url','brand_accent'];
+  const supported = ['hero_title','hero_title_en','hero_description','hero_description_en','about_text','about_text_en','tool_design','tool_motion','tool_ai','contact_phone','contact_email','whatsapp_number','facebook_url','instagram_url','behance_url','linkedin_url','youtube_url','brand_accent'];
   const settings = {...defaults};
   window.SafaConfig = settings;
   // Keep the authored defaults before a CMS response can replace nested markup.
@@ -55,13 +55,12 @@
   apply();
   document.addEventListener('safa:language', apply);
   const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 10000);
-  window.SafaConfigReady = fetch(base + 'site_settings?select=key,value&key=in.(' + supported.join(',') + ')', {headers: {apikey: key}, signal: controller.signal})
+  fetch(base + 'site_settings?select=key,value&key=in.(' + supported.join(',') + ')', {headers: {apikey: key}, signal: controller.signal})
     .then(response => { if (!response.ok) throw Error('settings'); return response.json(); })
     .then(rows => {
-      if (!Array.isArray(rows)) return false;
+      if (!Array.isArray(rows)) return;
       for (const row of rows) if (supported.includes(row.key) && typeof row.value === 'string') settings[row.key] = row.value;
       apply();
-      return true;
     })
-    .catch(() => false).finally(() => clearTimeout(timeout));
+    .catch(() => {}).finally(() => clearTimeout(timeout));
 })();

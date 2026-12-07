@@ -6,7 +6,7 @@ An Arabic-first portfolio with English support, a public services overview and d
 
 ## Manage the site
 
-Open `/admin/` and sign in with an existing authorized account. **معرض الأعمال** manages project descriptions, images, videos, links, order and publication. On alsafa.online, an owner or administrator can choose **استيراد الأعمال المختارة** to bring the six projects from the original portfolio archive into the dashboard. After import, project visibility follows the dashboard and existing project links stay valid. **محتوى الصفحات** manages the main text and tool lists. Customers sign in at `/account/` to update their details and view historical requests.
+Open `/admin/` and sign in with an existing authorized account. **معرض الأعمال** manages project descriptions, images, videos, links, order and publication. **محتوى الصفحات** manages the main text and tool lists. Customers sign in at `/account/` to update their details and view historical requests.
 
 ## Personal identity
 
@@ -14,7 +14,7 @@ The homepage introduces Safa Abu Safa as a graphic designer, web developer and d
 
 CMS page-content fields still override the authored text. If a translation is empty, the matching language falls back to its authored default; missing English content never reuses an Arabic override. All CMS content remains plain text.
 
-Public pages use the exact supplied `assets/alsafa-logo-original.jpg` for logo presentation, favicon and sharing metadata. The original JPEG bytes are preserved. The six original project covers come from the repository’s `improve/import-portfolio` branch.
+Public pages use the exact supplied `assets/alsafa-logo-original.jpg` for logo presentation, favicon and sharing metadata. The original JPEG bytes are preserved.
 
 ## Customer platform
 
@@ -23,12 +23,12 @@ The new `/account/` workspace supports email sign-in/signup/recovery, customer p
 ## Source layout
 
 - `index.html`, `motion-portfolio.css`, `motion-portfolio.js`, `storefront.js`: public portfolio, visual motion, navigation and language.
-- `cms-public.js` and `data/selected-work.js`: published portfolio, archived covers, videos, project details and journal.
+- `cms-public.js`: published portfolio, project details, videos and journal. The gallery is empty until work is published in the dashboard.
 - `store.js`: retained legacy catalog code and regressions. The public pages do not load it.
 - `public-config.js`: CMS text, contact links and accent settings.
 - `agent-chat.js`, `assistant-ui.js`: existing ElevenLabs text assistant.
 - `admin/`: current Supabase authentication and refreshed management interface.
-- `assets/`: original portfolio covers and locally hosted licensed Arabic fonts.
+- `assets/`: the original logo and licensed fonts. Public pages use Thmanyah Sans when installed on the visitor’s device, with Alexandria (SIL Open Font License) as the webfont.
 - `tools/sync-pages.py`: refreshes the existing secondary pages from shared header/footer markup.
 - `qa/`: isolated DOM regressions and a locked test dependency.
 - `docs/service-store.md`: behavior, design decisions, verification and limits.

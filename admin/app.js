@@ -45,26 +45,11 @@ async function render(){
  const draw=()=>{const q=normalize($("#requestSearch").value),filter=$("#requestStatus").value,visible=d.filter(x=>(!filter||x.status===filter)&&(hasText(x,["id","name","phone","email","company","services","details"],q)||(q.startsWith("safa-")&&q.length>5&&normalize(x.id).includes(q.slice(5)))));$("#resultCount").textContent=visible.length+" طلب";$("#requestResults").innerHTML=visible.length?adminRequestTable(visible):empty("لا توجد طلبات مطابقة. جرّب كلمة أو حالة أخرى.")};
  $("#requestSearch").addEventListener("input",draw);$("#requestStatus").addEventListener("change",draw);draw();
  }else if(Object.hasOwn(tables,p)){
- const table=tables[p];
- const [d, archiveSettings] = await Promise.all([
-   rows(table,"&order=sort_order.asc,created_at.desc"),
-   p === "portfolio" && canSettings() && Array.isArray(window.SafaSelectedWork) && location.origin === "https://alsafa.online"
-     ? rows("site_settings", "&key=eq.selected_work_source").catch(() => [])
-     : Promise.resolve(null)
- ]);
- if(run!==epoch)return;
+ const table=tables[p],d=await rows(table,"&order=sort_order.asc,created_at.desc");if(run!==epoch)return;
  $("#content").innerHTML='<div class="section-head"><div><h2>'+titles[p]+'</h2><p class="muted">إضافة وتعديل وترتيب المحتوى</p></div><button type="button" class="primary" id="addItem">إضافة جديد</button></div><div id="editor"></div><div class="toolbar"><input type="search" id="contentSearch" placeholder="ابحث في المحتوى…" aria-label="بحث المحتوى"><select id="publishFilter" aria-label="حالة المحتوى"><option value="">كل الحالات</option><option value="live">منشور / مفعّل</option><option value="draft">غير منشور / معطّل</option></select><span id="resultCount" class="count"></span></div><div id="items" class="grid"></div>';
  const published=x=>table==="services"?(x.is_active&&x.personal_visible):x.is_published;
  const draw=()=>{const q=normalize($("#contentSearch").value),filter=$("#publishFilter").value,list=d.filter(x=>(!filter||(published(x)?filter==="live":filter==="draft"))&&hasText(x,["title","description","body","category"],q));$("#resultCount").textContent=list.length+" عنصر";$("#items").innerHTML=list.length?list.map(x=>{const u=mediaURL(x.media_url);const media=table==="services"?adminServiceCardMedia(x):'<div class="item-media">'+(u?(x.media_type==="video"?'<video src="'+esc(u)+'" preload="metadata" muted playsinline controls></video>':'<img src="'+esc(u)+'" alt="'+esc(x.title)+'" loading="lazy">'):'<span>بدون وسائط</span>')+'</div>';return '<article class="item">'+media+'<div class="item-body"><span class="state '+(published(x)?"live":"")+'">'+(published(x)?(table==="services"?"في المتجر":"منشور"):(table==="services"?"مخفية":"مسودة"))+'</span><b>'+esc(x.title)+'</b><p class="muted">'+esc(x.description||x.body||"")+'</p><small>'+esc(x.category||"")+'</small><div class="actions"><button type="button" class="secondary" data-edit="'+esc(x.id)+'">تعديل</button><button type="button" class="danger" data-delete="'+esc(x.id)+'">حذف</button></div></div></article>'}).join(""):empty("لا يوجد محتوى مطابق. يمكنك إضافة عنصر جديد.");$("#items").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editorForm(table,d.find(x=>x.id===b.dataset.edit)));$("#items").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("هل تريد حذف هذا العنصر نهائياً؟"))return;b.disabled=true;try{await remove(table,b.dataset.delete);await render();notice("تم حذف العنصر")}catch(err){notice(err.message,true);b.disabled=false}})};
  $("#addItem").onclick=()=>editorForm(table);
- if (archiveSettings && !archiveSettings.some(setting => setting.value === "cms")) {
-   const importButton = document.createElement("button");
-   importButton.type = "button";
-   importButton.className = "secondary";
-   importButton.textContent = "استيراد الأعمال المختارة";
-   importButton.onclick = () => importSelectedWork(importButton, run);
-   $("#addItem").before(importButton);
- }
  if(p==="portfolio"){const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent="ترتيب المشاريع";b.onclick=()=>{if(d.length>=1000){notice("قائمة المشاريع كبيرة؛ يلزم تحميلها كاملة قبل إعادة الترتيب.",true);return}proReorder(d)};$("#addItem").before(b)}$("#contentSearch").addEventListener("input",draw);$("#publishFilter").addEventListener("change",draw);draw();
  }else if(p==="settings"){
  const fields=[["hero_title","العنوان الرئيسي","نص قصير يظهر أعلى الصفحة"],["hero_description","وصف الصفا","النص أسفل العنوان الرئيسي"],["about_text","نبذة من نحن","عرّف الزوار بشركتك وخدماتك"],["hero_title_en","Main heading · English","English headline"],["hero_description_en","Studio description · English","English homepage description"],["about_text_en","About · English","Introduce the studio in English"],["skills_design","برامج التصميم والمونتاج","Adobe · Canva · CapCut"],["skills_web","تقنيات تطوير المواقع","HTML · CSS · JavaScript"],["skills_ai","أدوات الذكاء الاصطناعي","ChatGPT · Kling AI"],["process_1","الخطوة الأولى","فهم الاحتياجات"],["process_2","الخطوة الثانية","التخطيط"],["process_3","الخطوة الثالثة","التصميم والتطوير"],["process_4","الخطوة الرابعة","المراجعة"],["process_5","الخطوة الخامسة","التسليم"],["process_1_en","Step 1 · English","Discover"],["process_2_en","Step 2 · English","Plan"],["process_3_en","Step 3 · English","Create"],["process_4_en","Step 4 · English","Refine"],["process_5_en","Step 5 · English","Deliver"]];
@@ -79,42 +64,6 @@ async function render(){
  }
  }catch(err){if(run===epoch){$("#content").innerHTML='<div class="panel error">'+esc(err.message)+'</div>';notice(err.message,true)}}
 }
-async function importSelectedWork(button, run) {
- if (!canSettings() || run !== epoch) return;
- const owner = user.id;
- button.disabled = true;
- try {
-   const projects = window.SafaSelectedWork.map(({cover, ...project}, order) => ({
-     ...project,
-     media_url: location.origin + "/assets/selected-work/" + cover + ".webp",
-     media_type: "image",
-     is_published: true,
-     is_featured: order < 4,
-     sort_order: order
-   }));
-   // Stable IDs keep project links intact and let a failed import resume without replacing edits.
-   await api("/rest/v1/portfolio_projects?on_conflict=id", {
-     method: "POST",
-     headers: {Prefer: "resolution=ignore-duplicates"},
-     body: JSON.stringify(projects)
-   });
-   if (user?.id !== owner || !canSettings()) return;
-   await api("/rest/v1/site_settings?on_conflict=key", {
-     method: "POST",
-     headers: {Prefer: "resolution=merge-duplicates"},
-     body: JSON.stringify({key: "selected_work_source", value: "cms", updated_by: owner})
-   });
-   if (run === epoch) {
-     await render();
-     notice("صارت الأعمال المختارة قابلة للتعديل من معرض الأعمال.");
-   }
- } catch (error) {
-   if (run === epoch) notice(error.message, true);
- } finally {
-   button.disabled = false;
- }
-}
-
 async function uploadMedia(file){
  if(!file) return null;if(token&&expiresAt&&Date.now()>expiresAt-60000)await refreshSession();file=await proOptimizeImage(file);
  if(!["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm"].includes(file.type)) throw Error("صيغة الملف غير مدعومة. استخدم JPG أو PNG أو WEBP أو GIF أو MP4 أو WEBM.");
