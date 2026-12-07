@@ -254,20 +254,18 @@
     const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520"><rect width="800" height="520" fill="'+bg+'"/><circle cx="730" cy="30" r="155" fill="'+paper+'" opacity=".28"/><circle cx="50" cy="402" r="138" fill="'+paper+'" opacity=".22"/><path d="M42 43h716M42 402h716" stroke="'+ink+'" stroke-opacity=".35"/><text x="43" y="31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="'+ink+'" letter-spacing="2">AL SAFA / STUDIO</text><text x="756" y="31" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="'+ink+'">'+String(i+1).padStart(2,"0")+' / 40</text>'+scene+'<text x="43" y="463" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-1" fill="'+ink+'">'+name+'</text><text x="45" y="490" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="'+ink+'">ILLUSTRATIVE SERVICE CONCEPT</text></svg>';
     return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   }
+  // Curated object-only stock photographs from Pexels. Do not render unreviewed CMS covers in the public service catalog.
+  const servicePhotoIds = Object.freeze([6193661,8489948,38164328,5292240,8702216,6956184,27200831,18979926,8066713,5717407,11286081,8250882,14557521,35075263,24017763,12096472,27854661,15778996,12470762,5717452,6446252,669619,6120209,669613,34804003,11036404,8524595,11382769,19743300,38791395,26578948,6424590,34804019,34804016,6214479,28353121,6214473,34803966,27427258,34804004]);
   function serviceImage(row) {
-    const title = [row.title, row.title_en].join(" ");
-    const art = /social|سوشيال|كاروسيل|Canva|مصغرة/i.test(title) ? "social" : /identity|هويات|هوية|شعار/i.test(title) ? "branding" : ({design:"branding",web:"web",video:"video",marketing:"marketing",print:"print",other:"web"})[row.category];
-    const fallback = "/assets/catalog-" + art + ".webp";
-    const custom = row.image_url && !/^https:\/\/alsafa\.online\/assets\/catalog-(?:social|branding|web|video|marketing|print)\.webp(?:\?.*)?$/i.test(row.image_url);
-    const concept = uniqueServiceArt(row);
-    // Pexels stock photography, for service illustration rather than claims of completed work.
-    const photoIds = [15525898,8367791,38840595,9617887,7598073,33206540,8546658,11748185,6620968,4968672,9594430,6592356,8100060,33899322,40813002,36786131,37893943,6802994,7634159,5417639,4968504,6016365,5466250,12969403,34804005,38840587,196645,29509500,20251480,5926389,34069,36496927,37880101,34804016,4464482,17668838,34804019,34803966,3888149,30530419];
-    const photoId = photoIds[serviceArtwork[row.id]?.[0]];
-    const photo = photoId ? "https://images.pexels.com/photos/"+photoId+"/pexels-photo-"+photoId+".jpeg?auto=compress&cs=tinysrgb&w=960" : "";
-    const image = node("img", ""); image.referrerPolicy = "no-referrer";
-    image.src = custom ? row.image_url : (photo || concept || row.image_url || fallback);
-    image.alt = text("صورة توضيحية لخدمة ", "Illustrative image for ") + label(row); image.loading = "lazy"; image.decoding = "async"; image.width = 1536; image.height = 1024;
-    image.addEventListener("error", () => { image.src = concept || fallback; }, {once:true});
+    const photoId = servicePhotoIds[serviceArtwork[row.id]?.[0]] || 8524595;
+    const photo = "https://images.pexels.com/photos/"+photoId+"/pexels-photo-"+photoId+".jpeg?auto=compress&cs=tinysrgb&w=960";
+    const fallback = uniqueServiceArt(row) || "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520"><rect width="800" height="520" fill="#e9e0f8"/><rect x="195" y="110" width="410" height="280" rx="20" fill="#30225a"/><rect x="213" y="130" width="374" height="224" rx="10" fill="#fff"/><rect x="155" y="390" width="490" height="18" rx="9" fill="#30225a"/></svg>');
+    const image = node("img", "");
+    image.referrerPolicy = "no-referrer";
+    image.src = photo;
+    image.alt = text("صورة توضيحية لخدمة ", "Illustrative image for ") + label(row);
+    image.loading = "lazy"; image.decoding = "async"; image.width = 800; image.height = 520;
+    image.addEventListener("error", () => { image.src = fallback; }, {once:true});
     return image;
   }
   function addService(id) {
