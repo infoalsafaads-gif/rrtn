@@ -26,15 +26,11 @@
     const box = el("div", null, "cms-empty");
     const symbol = el("span", kind === "blog" ? "✦" : "✳", "empty-symbol"); symbol.setAttribute("aria-hidden", "true"); box.append(symbol);
     const titles = {
-      portfolio:["أعمال مختارة قيد الإضافة", "Selected work is being prepared"],
-      video:["مساحة للأفكار المتحركة", "A place for ideas in motion"],
       blog:["أفكار جديدة، قريباً", "Fresh ideas, coming soon"],
       offers:["كل مشروع إله فرصته", "Every project has its moment"],
       project:["المشروع غير متاح", "Project unavailable"]
     };
     const descriptions = {
-      portfolio:["لا توجد أعمال منشورة حالياً. احكِ لي عن فكرتك، وخلّينا نحدّد ما يناسب مشروعك.", "There are no published projects yet. Tell me your idea, and let's find the right direction for your project."],
-      video:["لا توجد فيديوهات منشورة حالياً. تواصل معي لنحكي عن الفيديو الذي تفكّر فيه.", "There are no published videos yet. Contact me to discuss the video you have in mind."],
       blog:["لا توجد مقالات منشورة حالياً. تواصل معي إذا كان لديك سؤال عن التصميم أو مشروعك.", "There are no published articles yet. Contact me with a question about design or your project."],
       offers:["لا توجد عروض منشورة حالياً. تواصل معي لطلب عرض سعر لمشروعك.", "There are no current offers. Contact me for a quote for your project."],
       project:["قد يكون الرابط غير صحيح أو المشروع غير منشور.", "The link may be incorrect or this project may be unpublished."]
@@ -119,10 +115,12 @@
   function renderPortfolio() {
     const container = $("#portfolioList"); if (!container) return;
     container.replaceChildren(); container.setAttribute("aria-busy", String(busy.has("portfolio")));
+    const hasProjects = Boolean(state.portfolio?.length);
+    document.querySelectorAll("[data-portfolio-link]").forEach(node => { node.hidden = !hasProjects; });
+    document.querySelectorAll("[data-portfolio-alternative]").forEach(node => { node.hidden = hasProjects; });
     if (!Array.isArray(state.portfolio)) { if ($("#portfolioFilters")) $("#portfolioFilters").replaceChildren(); container.append(statusBox("portfolio")); return; }
     renderFilters(state.portfolio);
     const rows = state.category ? state.portfolio.filter(row => String(row.category || "general") === state.category) : state.portfolio;
-    if (!rows.length) { container.append(emptyState("portfolio")); return; }
     rows.slice(0, state.visible).forEach(row => container.append(projectCard(row)));
     if (rows.length > state.visible) {
       if (page === "home") container.append(link(tx("استكشف كل الأعمال", "Explore all projects"), "/work/", "btn btn-secondary cms-more"));
@@ -134,7 +132,6 @@
     container.replaceChildren(); container.setAttribute("aria-busy", String(busy.has("portfolio")));
     if (!Array.isArray(state.portfolio)) { container.append(statusBox("portfolio")); return; }
     const rows = state.portfolio.filter(row => row.media_type === "video");
-    if (!rows.length) { container.append(emptyState("video")); return; }
     rows.slice(0, state.videoVisible).forEach(row => container.append(projectCard(row)));
     if (rows.length > state.videoVisible) container.append(button(tx("عرض المزيد", "Load more"), "btn btn-secondary cms-more", () => { state.videoVisible += 12; renderVideos(); }));
   }
@@ -202,6 +199,6 @@
   if ($("#blogList")) definitions.blog = {table:"blog_posts", query:"select=id,title,title_en,body,body_en,media_url,media_type,is_published,sort_order,created_at&is_published=eq.true&order=sort_order.asc,created_at.desc&limit=1000"};
   if ($("#offersList")) { const now = encodeURIComponent(new Date().toISOString()); definitions.offers = {table:"announcements", query:"select=id,title,title_en,body,body_en,media_url,media_type,is_published,sort_order,created_at&is_published=eq.true&and=(or(starts_at.is.null,starts_at.lte." + now + "),or(ends_at.is.null,ends_at.gte." + now + "))&order=sort_order.asc,created_at.desc&limit=100"}; }
   new MutationObserver(() => { draw(); if (activeDialog && dialogContent) { const current = dialogContent; openDialog(current.row, current.kind); } }).observe(root, {attributes:true, attributeFilter:["lang"]});
-  document.addEventListener("safa:config", () => { if ([state.portfolio, state.blog, state.offers].some(rows => Array.isArray(rows) && !rows.length)) draw(); });
+  document.addEventListener("safa:config", () => { if ([state.blog, state.offers].some(rows => Array.isArray(rows) && !rows.length)) draw(); });
   draw(); Object.keys(definitions).forEach(loadDataset);
 })();

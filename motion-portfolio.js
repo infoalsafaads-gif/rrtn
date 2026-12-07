@@ -1,70 +1,148 @@
-/* Progressive motion: no hidden content, no runtime dependencies. */
+/* Welcome and portfolio motion. Content stays available without animation. */
 (() => {
   'use strict';
-  const init = () => {
-    const body = document.body;
-    if (!body || !body.classList.contains('motion-portfolio')) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    let scrollFrame = 0;
-    const update = () => {
-      scrollFrame = 0;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      body.style.setProperty('--motion-scroll', String(max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0));
-    };
-    const schedule = () => { if (!scrollFrame && !reduce.matches) scrollFrame = requestAnimationFrame(update); };
-    addEventListener('scroll', schedule, {passive:true});
-    addEventListener('resize', schedule, {passive:true});
-    schedule();
-    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(body);
-    const art = document.querySelector('.logo-showcase');
-    if (art && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      let frame = 0, x = 0, y = 0;
-      const paint = () => {
-        frame = 0;
-        art.style.setProperty('--motion-x', x * 16 + 'px');
-        art.style.setProperty('--motion-y', y * 16 + 'px');
-        art.style.setProperty('--motion-rx', -y * 9 + 'deg');
-        art.style.setProperty('--motion-ry', x * 9 + 'deg');
-      };
-      art.addEventListener('pointermove', e => {
-        if (reduce.matches) return;
-        const r = art.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        x = (e.clientX-r.left)/r.width-.5;
-        y = (e.clientY-r.top)/r.height-.5;
-        if (!frame) frame = requestAnimationFrame(paint);
-      }, {passive:true});
-      const reset = () => { if(frame) cancelAnimationFrame(frame); frame=0; x=0; y=0; paint(); };
-      art.addEventListener('pointerleave', reset);
-      reduce.addEventListener?.('change', reset);
-    }
-    if (!('IntersectionObserver' in window) || reduce.matches) return;
-    const selector = '.section-heading,.studio-layout,.toolkit,.process-grid article,.faq-list,.contact-section,.service-card,.cms-card';
-    const seen = new WeakSet();
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        observer.unobserve(entry.target);
-        if (!reduce.matches) entry.target.classList.add('motion-in');
+  const body = document.body;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const stage = document.querySelector('.hero-stage');
+
+  if (stage) {
+    const welcome = document.querySelector('#welcome');
+    const heroTools = [...stage.querySelectorAll('.orbit-chip')];
+    const welcomeTools = heroTools.map(chip => chip.cloneNode(true));
+    welcome.querySelector('.welcome-tools').append(...welcomeTools);
+
+    const splitTools = value => String(value || '').split(/[·,،\n]/).map(name => name.trim()).filter(Boolean);
+    const defaults = heroTools.map(chip => chip.querySelector('.chip-name').textContent);
+    function updateTools() {
+      const settings = window.SafaConfig || {};
+      const design = splitTools(settings.tool_design);
+      const motion = splitTools(settings.tool_motion);
+      const ai = splitTools(settings.tool_ai);
+      const values = [design[0], design[1], motion[0], ai[0]];
+      for (const tools of [heroTools, welcomeTools]) {
+        tools.forEach((chip, index) => {
+          const name = values[index] || defaults[index];
+          chip.querySelector('.chip-name').textContent = name;
+          chip.querySelector('.chip-mark').hidden = name !== defaults[index];
+        });
       }
-    }, {threshold:0.12});
-    const watch = node => {
-      if (seen.has(node)) return;
-      seen.add(node);
-      // Already visible elements are never abruptly faded after async rendering.
-      const r = node.getBoundingClientRect();
-      if (r.top >= innerHeight - 20) observer.observe(node);
-    };
-    document.querySelectorAll('main '+selector.split(',').join(',main ')).forEach(watch);
-    for (const grid of document.querySelectorAll('#serviceGrid,#portfolioList')) {
-      new MutationObserver(records => {
-        for (const record of records) for (const node of record.addedNodes) {
-          if (node.nodeType !== 1) continue;
-          if (node.matches(selector)) watch(node);
-          node.querySelectorAll(selector).forEach(watch);
-        }
-      }).observe(grid,{childList:true,subtree:true});
     }
-    reduce.addEventListener?.('change', () => { if(reduce.matches) observer.disconnect(); });
-  };
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+    document.addEventListener('safa:config', updateTools);
+    updateTools();
+
+    const ready = () => body.classList.add('portfolio-ready');
+    const previewIntro = new URLSearchParams(location.search).get('intro') === '1';
+    let seenIntro = false;
+    try { seenIntro = sessionStorage.getItem('safa-welcome-v1') === 'seen'; } catch {}
+    if (reduced.matches || location.hash || (seenIntro && !previewIntro) || !welcome.showModal) {
+      ready();
+    } else {
+      const duration = 2450;
+      welcome.style.setProperty('--intro-duration', duration + 'ms');
+      welcome.showModal();
+      try { sessionStorage.setItem('safa-welcome-v1', 'seen'); } catch {}
+
+      let leaving = false;
+      function closeWelcome(focusHeading) {
+        welcome.close();
+        ready();
+        if (focusHeading) document.querySelector('#heroTitle').focus({preventScroll: true});
+      }
+      function finishWelcome(skipped) {
+        if (leaving) return;
+        leaving = true;
+        clearTimeout(timer);
+        if (reduced.matches) {
+          closeWelcome(skipped);
+          return;
+        }
+        welcome.classList.add('is-leaving');
+        setTimeout(() => closeWelcome(skipped), 260);
+      }
+      const timer = setTimeout(() => finishWelcome(false), duration);
+      welcome.querySelector('.welcome-skip').addEventListener('click', () => finishWelcome(true));
+      welcome.addEventListener('cancel', event => {
+        event.preventDefault();
+        finishWelcome(true);
+      });
+      reduced.addEventListener('change', () => {
+        if (reduced.matches) finishWelcome(false);
+      });
+    }
+
+    let scrollFrame = 0;
+    function measureProgress() {
+      scrollFrame = 0;
+      const distance = document.documentElement.scrollHeight - innerHeight;
+      const progress = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+      body.style.setProperty('--motion-scroll', String(progress));
+    }
+    function scheduleProgress() {
+      if (!scrollFrame && !reduced.matches) scrollFrame = requestAnimationFrame(measureProgress);
+    }
+    addEventListener('scroll', scheduleProgress, {passive: true});
+    addEventListener('resize', scheduleProgress, {passive: true});
+    reduced.addEventListener('change', scheduleProgress);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(body);
+    scheduleProgress();
+
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 851px)');
+    let pointerFrame = 0;
+    function resetOrbit() {
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      for (const variable of ['--orbit-x', '--orbit-y', '--orbit-turn']) stage.style.removeProperty(variable);
+    }
+    stage.addEventListener('pointermove', event => {
+      if (!finePointer.matches || reduced.matches || pointerFrame) return;
+      const {left, top, width, height} = stage.getBoundingClientRect();
+      const x = (event.clientX - left) / width - .5;
+      const y = (event.clientY - top) / height - .5;
+      pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0;
+        stage.style.setProperty('--orbit-x', x * 37 + 'px');
+        stage.style.setProperty('--orbit-y', y * 27 + 'px');
+        stage.style.setProperty('--orbit-turn', x * 5 + 'deg');
+      });
+    }, {passive: true});
+    stage.addEventListener('pointerleave', resetOrbit);
+    reduced.addEventListener('change', resetOrbit);
+    finePointer.addEventListener('change', resetOrbit);
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (!reduced.matches) target.classList.add('motion-in');
+    }
+  }, {threshold: .12});
+
+  const selector = '.section-heading, .studio-layout, .toolkit, .process-grid article, .practice-grid article, .faq-list, .contact-section';
+  for (const node of document.querySelectorAll(selector)) {
+    if (node.getBoundingClientRect().top >= innerHeight) observer.observe(node);
+  }
+
+  for (const grid of document.querySelectorAll('#portfolioList, #videoList')) {
+    function observeCards() {
+      grid.querySelectorAll('.cms-card').forEach((card, index) => {
+        card.style.setProperty('--card-delay', Math.min(index, 3) * 75 + 'ms');
+        if (card.getBoundingClientRect().top < innerHeight) {
+          if (!reduced.matches) card.classList.add('motion-in');
+        } else {
+          observer.observe(card);
+        }
+      });
+    }
+    new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.removedNodes) {
+          if (node.matches?.('.cms-card')) observer.unobserve(node);
+        }
+      }
+      observeCards();
+    }).observe(grid, {childList: true});
+    observeCards();
+  }
 })();

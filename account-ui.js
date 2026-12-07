@@ -64,7 +64,7 @@
     $('#accountPassword').autocomplete=signup?'new-password':'current-password';
     $('#accountPassword').minLength=signup?8:1;
     $('#authTitle').textContent=signup?tx('خلّينا نبدأ بفكرتك.','Let’s start with your idea.'):tx('أهلًا برجعتك.','Welcome back.');
-    $('#authIntro').textContent=signup?tx('أنشئ حسابك، واجمع خدمات مشروعك بمكان واحد.','Create your account and bring your project services together.'):tx('سجّل دخولك وتابع أفكارك وطلباتك.','Sign in and follow your ideas and requests.');
+    $('#authIntro').textContent=signup?tx('أنشئ حسابك واحفظ بيانات التواصل مع الصفا.','Create your account and save your contact details with AL SAFA.'):tx('سجّل دخولك وتابع أفكارك وطلباتك.','Sign in and follow your ideas and requests.');
     $('#emailAuthSubmit').textContent=signup?tx('أنشئ حسابي','Create my account'):tx('تسجيل الدخول','Sign in');
   }
   function providers() {
@@ -104,7 +104,7 @@
   function renderRequests() {
     const box=$('#customerRequests');if(!box)return;
     box.replaceChildren();
-    if(!requests.length){const empty=el('div','account-empty');empty.append(el('h3','',tx('مشروعك القادم يبدأ من هنا.','Your next project starts here.')),el('p','',tx('عندما ترسل طلبًا وأنت مسجّل الدخول، تظهر خدماته وحالته هنا.','Requests you send while signed in appear here with their services and status.')));box.append(empty);}
+    if(!requests.length){const empty=el('div','account-empty');empty.append(el('h3','',tx('لا توجد طلبات سابقة.','No past requests.')),el('p','',tx('تظهر هنا طلباتك السابقة وحالة كل طلب.','Past requests and their status appear here.')));box.append(empty);}
     for(const row of requests){
       const card=el('details','request-card'),summary=el('summary',''),heading=el('div','request-title');
       const lines=Array.isArray(row.order_items)?row.order_items:[];

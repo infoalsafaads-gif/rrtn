@@ -63,9 +63,9 @@
     suggestions.setAttribute('aria-label', tx('أسئلة مقترحة عن الخدمات', 'Suggested service questions'));
     const context = publicContext();
     const values = [
-      {label:tx('ساعدني أختار', 'Help me choose'), question:tx('ساعدني أختار الخدمات المناسبة لفكرة مشروعي.', 'Help me choose suitable services for my project.')},
-      {label:tx('اشرح مجموع سلّتي', 'Explain my bag total'), question:tx('اشرح مجموع الخدمات في سلّتي، مع فصل رسوم الشهر عن المرة الواحدة.', 'Explain my current bag total, separating monthly fees from one-time work.')}
+      {label:tx('ساعدني أختار', 'Help me choose'), question:tx('ساعدني أختار الخدمات المناسبة لفكرة مشروعي.', 'Help me choose suitable services for my project.')}
     ];
+    if (window.SafaStore) values.push({label:tx('اشرح مجموع سلّتي', 'Explain my bag total'), question:tx('اشرح مجموع الخدمات في سلّتي، مع فصل رسوم الشهر عن المرة الواحدة.', 'Explain my current bag total, separating monthly fees from one-time work.')});
     const catalog = context.catalog_loaded && Array.isArray(context.services) ? context.services : [];
     const selected = new Set((Array.isArray(context.cart) ? context.cart : []).map(item => item.id));
     const ordered = [...catalog.filter(item => selected.has(item.id)), ...catalog.filter(item => !selected.has(item.id))];
@@ -88,7 +88,7 @@
   }
 
   function localize() {
-    status.textContent = sending ? tx('جارٍ تحضير الرد…', 'Preparing your reply…') : tx('اسأل عن الخدمات أو سلّتك', 'Ask about services or your bag');
+    status.textContent = sending ? tx('جارٍ تحضير الرد…', 'Preparing your reply…') : window.SafaStore ? tx('اسأل عن الخدمات أو سلّتك', 'Ask about services or your bag') : tx('اسأل عن خدمات الصفا', 'Ask about AL SAFA services');
     close.setAttribute('aria-label', tx('إغلاق المساعد', 'Close assistant'));
     panel.setAttribute('aria-label', tx('مساعد الصفا', 'AL SAFA assistant'));
     const ar = owner
@@ -197,7 +197,7 @@
   function open(trigger) {
     if (!panel.hidden && trigger.id === 'chatToggle') return dismiss();
     returnFocus = trigger; panel.hidden = false; syncExpanded(); syncIdentity();
-    if (!log.children.length) message(tx('أهلاً! احكِ لي عن فكرة مشروعك، أو اختر سؤالاً عن خدماتنا وسلّتك.', 'Hello! Tell me about your project, or choose a question about our services and your bag.'), 'notice');
+    if (!log.children.length) message(tx('أهلاً! احكِ لي عن فكرة مشروعك، أو اختر سؤالاً عن خدمات الصفا.', 'Hello! Tell me about your project, or choose a question about AL SAFA services.'), 'notice');
     input.focus();
   }
 
