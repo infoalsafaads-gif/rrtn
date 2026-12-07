@@ -107,10 +107,11 @@
     const track = $("#showcaseTrack"); if (!track) return;
     const cards = (state.portfolio || []).filter(row => row.media_type !== "video" && safeURL(row.media_url)).slice(0, 8);
     $("#workShowcase").hidden = !cards.length;
-    track.replaceChildren(...cards.map(row => {
+    track.replaceChildren(...cards.map((row, index) => {
       const card = link(null, projectURL(row), "showcase-card");
       const cover = image(row, "showcase-image");
       cover.alt = "";
+      if (index < 3) cover.loading = "eager";
       const frame = el("span", null, "showcase-frame");
       frame.append(cover);
       card.append(frame, el("span", title(row), "showcase-title"), el("span", categoryName(row.category), "showcase-category"));

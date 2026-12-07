@@ -39,6 +39,7 @@ domTest("The showcase links to published image projects and refreshes with the l
  assert.equal(cards.length,1);
  assert.equal(cards[0].getAttribute('href'),'/project/?id=photo');
  assert.equal(cards[0].querySelector('img').alt,'');
+ assert.equal(cards[0].querySelector('img').getAttribute('loading'),'eager');
  h.w.document.documentElement.lang='en';
  await waitFor(()=>h.w.document.querySelector('.showcase-title').textContent==='Project photo');
 });
