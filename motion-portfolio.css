@@ -6,12 +6,14 @@ body.motion-portfolio{--motion-bg:#121211;--motion-panel:#1b1b19;--motion-text:#
 .motion-portfolio .brand img{box-shadow:none}
 .motion-portfolio main>section,.motion-portfolio .ticker,.motion-portfolio .site-footer{max-width:1360px;margin-inline:auto}
 .motion-portfolio .hero{position:relative;isolation:isolate;background:transparent;border:0;border-radius:0;padding:28px var(--gutter) 0;overflow:hidden;margin-top:0}
+html body.motion-portfolio .hero{background:transparent;border:0;border-radius:0}
 .motion-portfolio .hero-topline,.motion-portfolio .hero-bottom{border-color:var(--motion-line);color:var(--motion-muted)}
 .motion-portfolio .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,85px);min-height:clamp(500px,70vh,760px)}
 .motion-portfolio .hero-copy{padding:70px 0}
 .motion-portfolio .hero-copy .eyebrow{color:var(--motion-gold);display:flex;align-items:center;gap:10px}
 .motion-portfolio .hero-copy .eyebrow:before{content:'';width:8px;height:8px;background:var(--motion-gold);border-radius:50%;box-shadow:0 0 18px #d6b46c66;flex:none}
-.motion-portfolio .hero h1,.motion-portfolio[dir=ltr] .hero h1{font-size:clamp(3.2rem,6.4vw,6.7rem);line-height:1.25;letter-spacing:-.06em;color:var(--motion-text);font-weight:800}
+.motion-portfolio .hero h1{font-size:clamp(3.2rem,6.4vw,6.7rem);line-height:1.25;letter-spacing:-.06em;color:var(--motion-text);font-weight:800}
+html[dir=rtl] body.motion-portfolio .hero h1{letter-spacing:normal}
 html[dir=ltr] .motion-portfolio .hero h1{font-size:clamp(3.3rem,6.2vw,6.5rem);line-height:1.02}
 .motion-portfolio .hero-title-bottom{color:var(--motion-gold)}
 .motion-portfolio .title-circle:after{display:none}
@@ -55,6 +57,7 @@ html[dir=ltr] .motion-portfolio .hero h1{font-size:clamp(3.3rem,6.2vw,6.5rem);li
 .motion-portfolio .studio-layout{padding:clamp(30px,5vw,76px)}
 .motion-portfolio .toolkit{padding-inline:clamp(30px,5vw,76px)}
 .motion-portfolio .contact-section{background:#d6b46c;color:#18150e;border-radius:22px;width:calc(100% - 2 * var(--gutter));max-width:calc(1360px - 2 * var(--gutter));padding:clamp(28px,5vw,75px)}
+html body.motion-portfolio .contact-section{background:#d6b46c;color:#18150e}
 .motion-portfolio .contact-section h2,.motion-portfolio .contact-section .contact-intro,.motion-portfolio .contact-section .eyebrow,.motion-portfolio .contact-section .contact-email{color:#18150e}
 .motion-portfolio .contact-section .btn-ink{background:#18150e;color:#f7f0df}
 .motion-portfolio .contact-star{color:#18150e}
@@ -73,3 +76,4 @@ html[dir=ltr] .motion-portfolio .hero h1{font-size:clamp(3.3rem,6.2vw,6.5rem);li
 @media(max-width:850px){.motion-portfolio .hero-grid{grid-template-columns:1fr;gap:0;min-height:0}.motion-portfolio .hero-copy{padding:45px 0 28px}.motion-portfolio .hero h1{font-size:clamp(2.7rem,7.5vw,4.5rem)}html[dir=ltr] .motion-portfolio .hero h1{font-size:clamp(2.7rem,8.2vw,4.5rem)}.motion-portfolio .logo-showcase{max-width:420px;min-height:0;height:auto;margin:0 auto 32px}.motion-portfolio .studio-layout{grid-template-columns:1fr;gap:30px}.motion-portfolio .section-heading{align-items:flex-start}.motion-portfolio .process-section{margin-inline:12px}}
 @media(max-width:600px){.motion-portfolio .hero{padding-inline:20px;margin-inline:0}.motion-portfolio .hero-copy{padding:35px 0 22px}.motion-portfolio .hero h1{font-size:clamp(2.35rem,10vw,3.6rem)}.motion-portfolio .logo-showcase{width:100%;max-width:325px;margin-bottom:22px}.motion-portfolio .original-logo-hero{width:57%}.motion-portfolio .hero-bottom{gap:12px}.motion-portfolio .hero-disciplines{display:none}.motion-portfolio .work-section .cms-grid{grid-template-columns:1fr}.motion-portfolio .work-section .cms-card .studio-media-button{border-radius:13px}.motion-portfolio .section{padding-block:60px}.motion-portfolio .section-heading h2{font-size:2.1rem}.motion-portfolio .studio-section,.motion-portfolio .contact-section{width:calc(100% - 24px);max-width:none;margin-inline:12px}.motion-portfolio .studio-layout,.motion-portfolio .toolkit{padding-inline:22px}.motion-portfolio .contact-section h2{font-size:clamp(2.4rem,10vw,4rem)}}
 @media(prefers-reduced-motion:reduce){.motion-portfolio .motion-progress{display:none}.motion-portfolio .original-logo-hero{transform:none}.motion-portfolio .ticker>div{animation:none}}
+@media(max-width:360px){body.motion-portfolio .brand>span{display:none}}
