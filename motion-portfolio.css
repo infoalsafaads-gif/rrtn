@@ -129,7 +129,7 @@ html body.motion-portfolio .hero {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 19px;
+  margin-bottom: 23px;
   text-align: start;
 }
 
@@ -146,18 +146,19 @@ html body.motion-portfolio .hero {
 html body.motion-portfolio .hero h1 {
   max-width: 100%;
   color: var(--ink);
-  font-size: clamp(2.25rem, 5.05vw, 4.65rem);
-  line-height: 1.31;
+  font-size: clamp(2.85rem, calc(3.125vw + 19px), 4rem);
+  line-height: 1.27;
   font-weight: 700;
+  text-wrap: balance;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
-html[dir="ltr"] body.motion-portfolio .hero h1 { font-size: clamp(2.45rem, 5.3vw, 5.15rem); line-height: 1.1; }
+html[dir="ltr"] body.motion-portfolio .hero h1 { font-size: clamp(1.95rem, 4.55vw, 4.1rem); line-height: 1.15; }
 .motion-portfolio .hero h1 > span { white-space: normal; }
 .motion-portfolio .hero-title-bottom { color: var(--ink); }
 .motion-portfolio #heroTitle:focus { outline: none; }
-.motion-portfolio .hero-description { color: var(--muted); max-width: 61ch; margin: 20px auto 0; line-height: 1.95; font-size: clamp(.92rem, 1.25vw, 1.03rem); }
+.motion-portfolio .hero-description { color: var(--muted); max-width: 62ch; margin: 21px auto 0; line-height: 1.85; font-size: clamp(.91rem, 1.36vw, 1rem); text-wrap: pretty; }
 .motion-portfolio .hero-actions { justify-content: center; gap: 12px; margin-top: 24px; }
 .motion-portfolio .hero-actions .btn { min-height: 52px; }
 .hero-arrow { display: inline-block; transition: translate .25s var(--motion-ease); }
@@ -202,7 +203,7 @@ html[dir="ltr"] .hero-project-cta:hover .hero-arrow { translate: 4px 0; }
 .work-section .section-heading { border-top: 1px solid var(--line); padding-top: 29px; }
 #portfolioList:empty { min-height: clamp(84px, 15vh, 150px); }
 .motion-portfolio .section-heading { gap: 24px; margin-bottom: 20px; }
-.motion-portfolio .section-heading h2 { font-size: clamp(2.05rem, 4.1vw, 3.6rem); line-height: 1.4; }
+.motion-portfolio .section-heading h2 { font-size: clamp(1.9rem, 3.5vw, 2.95rem); line-height: 1.37; text-wrap: balance; }
 :is(.motion-portfolio, .light-portfolio) .eyebrow { color: #0768ac; margin-bottom: 9px; }
 :is(.motion-portfolio, .light-portfolio) .service-filters button { border-radius: 999px; }
 :is(.motion-portfolio, .light-portfolio) .service-filters button:hover { color: var(--ink); background: #e8f2fa; }
@@ -514,6 +515,7 @@ body.motion-portfolio .welcome {
 @media (max-width: 850px) {
   :is(.motion-portfolio, .light-portfolio) .main-nav { top: 71px; background: #fff; border-color: var(--line); box-shadow: 0 16px 35px #0b0b0b17; }
   .hero-stage { min-height: 0; padding-block: 50px 38px; row-gap: 24px; }
+  html[dir="rtl"] body.motion-portfolio .hero h1 { font-size: clamp(2.3rem, 5.47vw, 2.85rem); }
   .hero-orbit { position: static; order: 1; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
   .orbit-chip { position: static; max-width: 120px; padding: 5px 9px; transform: rotate(calc(var(--angle) / 2)); font-size: .72rem; border-radius: 9px; }
   .motion-portfolio .studio-layout { grid-template-columns: 1fr; gap: 30px; }
@@ -523,6 +525,10 @@ body.motion-portfolio .welcome {
   :is(.motion-portfolio, .light-portfolio) .main-nav { top: 65px; }
   :is(.motion-portfolio, .light-portfolio) .account-trigger { display: flex; flex-direction: row; gap: 5px; padding-inline: 10px; }
   .hero-stage { padding-block: 42px 32px; }
+  html[dir="rtl"] body.motion-portfolio .hero h1 {
+    font-size: clamp(1.58rem, 7.7vw, 2.35rem);
+    line-height: 1.35;
+  }
   .hero-signature { margin-bottom: 22px; }
   .motion-portfolio .hero-description { font-size: .92rem; margin-top: 16px; }
   .motion-portfolio .hero-actions { gap: 8px; margin-top: 19px; }
