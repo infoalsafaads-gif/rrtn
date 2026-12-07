@@ -13,7 +13,8 @@
   const link = (value, href, className) => { const node = el("a", value, className); node.href = href; return node; };
   const safeURL = value => { try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; } catch { return null; } };
   const projectURL = row => "/project/?id=" + encodeURIComponent(row.id);
-  const state = {portfolio:undefined, blog:undefined, offers:undefined, category:"", visible:page === "home" ? 4 : 12, blogVisible:12, videoVisible:12};
+  const pageSize = page === "home" ? 3 : 12;
+  const state = {portfolio:undefined, blog:undefined, offers:undefined, category:"", visible:pageSize, blogVisible:12, videoVisible:12};
   const busy = new Set(), definitions = {}, versions = {};
   const labels = {general:["إبداع الصفا", "AL SAFA creative"], graphic:["تصميم جرافيكي", "Graphic design"], design:["تصميم", "Design"], web:["مواقع إلكترونية", "Websites"], website:["مواقع إلكترونية", "Websites"], identity:["هوية بصرية", "Visual identity"], video:["فيديو ومونتاج", "Video & editing"], marketing:["تسويق وإعلانات", "Marketing & advertising"], uiux:["واجهات وتجربة مستخدم", "UI / UX"], print:["طباعة", "Print"]};
   const categoryName = value => { const key = String(value || "general").toLowerCase(); return Object.hasOwn(labels, key) ? tx(...labels[key]) : String(value); };
@@ -43,7 +44,7 @@
   function statusBox(key) {
     const box = el("div", null, "cms-empty cms-status");
     if (busy.has(key) || state[key] === undefined) { box.setAttribute("role", "status"); box.append(el("p", tx("جارٍ تحميل المحتوى…", "Loading content…"))); }
-    else { box.setAttribute("role", "alert"); box.append(el("h3", tx("تعذر تحميل المحتوى", "Content could not be loaded")), el("p", tx("حاول مجدداً. اختياراتك في السلة تبقى محفوظة.", "Please try again. Your service selection remains saved.")), button(tx("حاول مجدداً", "Try again"), "btn btn-secondary", () => loadDataset(key))); }
+    else { box.setAttribute("role", "alert"); box.append(el("h3", tx("تعذر تحميل المحتوى", "Content could not be loaded")), el("p", tx("أعد المحاولة لتحميل المحتوى.", "Try again to load the content.")), button(tx("حاول مجدداً", "Try again"), "btn btn-secondary", () => loadDataset(key))); }
     return box;
   }
 
@@ -102,13 +103,27 @@
     const copy = tr(row, "description"); if (copy) body.append(el("p", copy.length > 180 ? copy.slice(0, 180) + "…" : copy));
     body.append(link(tx("اكتشف المشروع", "Explore project"), projectURL(row), "project-link")); card.append(body); return card;
   }
+  function renderShowcase() {
+    const track = $("#showcaseTrack"); if (!track) return;
+    const cards = (state.portfolio || []).filter(row => row.media_type !== "video" && safeURL(row.media_url)).slice(0, 8);
+    $("#workShowcase").hidden = !cards.length;
+    track.replaceChildren(...cards.map(row => {
+      const card = link(null, projectURL(row), "showcase-card");
+      const cover = image(row, "showcase-image");
+      cover.alt = "";
+      const frame = el("span", null, "showcase-frame");
+      frame.append(cover);
+      card.append(frame, el("span", title(row), "showcase-title"), el("span", categoryName(row.category), "showcase-category"));
+      return card;
+    }));
+  }
   function renderFilters(rows) {
     const container = $("#portfolioFilters"); if (!container) return;
     container.replaceChildren(); container.hidden = !rows.length;
     const categories = [...new Set(rows.map(row => String(row.category || "general")))];
     if (state.category && !categories.includes(state.category)) state.category = "";
     for (const category of ["", ...categories]) {
-      const control = button(category ? categoryName(category) : tx("كل الأعمال", "All projects"), "service-filter", () => { state.category = category; state.visible = page === "home" ? 4 : 12; draw(); });
+      const control = button(category ? categoryName(category) : tx("كل الأعمال", "All projects"), "service-filter", () => { state.category = category; state.visible = pageSize; renderPortfolio(); });
       control.setAttribute("aria-pressed", String(state.category === category)); control.dataset.category = category; container.append(control);
     }
   }
@@ -180,7 +195,7 @@
     if (!state.offers.length) { container.append(emptyState("offers")); return; }
     state.offers.forEach(row => { const card = el("article", null, "cms-card offer-card"), media = mediaButton(row), body = el("div", null, "cms-card-body"); if (media) card.append(media); body.append(el("span", tx("عرض من الصفا", "An offer from AL SAFA"), "cms-category"), el("h3", title(row)), el("p", tr(row, "body"))); card.append(body); container.append(card); });
   }
-  function draw() { renderPortfolio(); renderVideos(); renderProject(); renderBlog(); renderOffers(); }
+  function draw() { renderShowcase(); renderPortfolio(); renderVideos(); renderProject(); renderBlog(); renderOffers(); }
   async function loadDataset(key) {
     const definition = definitions[key]; if (!definition || busy.has(key)) return;
     const run = (versions[key] || 0) + 1; versions[key] = run; busy.add(key); state[key] = undefined; draw();
@@ -195,7 +210,7 @@
     finally { clearTimeout(timer); if (versions[key] === run) { busy.delete(key); draw(); } }
   }
 
-  if ($("#portfolioList") || $("#videoList") || $("#projectDetail")) definitions.portfolio = {table:"portfolio_projects", query:"select=id,title,title_en,description,description_en,category,services_provided,services_provided_en,challenge,challenge_en,approach,approach_en,outcome,outcome_en,media_url,media_type,project_url,is_featured,is_published,sort_order,created_at&is_published=eq.true&order=is_featured.desc,sort_order.asc,created_at.desc&limit=1000"};
+  if ($("#portfolioList") || $("#showcaseTrack") || $("#videoList") || $("#projectDetail")) definitions.portfolio = {table:"portfolio_projects", query:"select=id,title,title_en,description,description_en,category,services_provided,services_provided_en,challenge,challenge_en,approach,approach_en,outcome,outcome_en,media_url,media_type,project_url,is_featured,is_published,sort_order,created_at&is_published=eq.true&order=is_featured.desc,sort_order.asc,created_at.desc&limit=1000"};
   if ($("#blogList")) definitions.blog = {table:"blog_posts", query:"select=id,title,title_en,body,body_en,media_url,media_type,is_published,sort_order,created_at&is_published=eq.true&order=sort_order.asc,created_at.desc&limit=1000"};
   if ($("#offersList")) { const now = encodeURIComponent(new Date().toISOString()); definitions.offers = {table:"announcements", query:"select=id,title,title_en,body,body_en,media_url,media_type,is_published,sort_order,created_at&is_published=eq.true&and=(or(starts_at.is.null,starts_at.lte." + now + "),or(ends_at.is.null,ends_at.gte." + now + "))&order=sort_order.asc,created_at.desc&limit=100"}; }
   new MutationObserver(() => { draw(); if (activeDialog && dialogContent) { const current = dialogContent; openDialog(current.row, current.kind); } }).observe(root, {attributes:true, attributeFilter:["lang"]});

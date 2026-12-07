@@ -21,14 +21,26 @@ async function setup({page="home",markup='<div id="portfolioFilters"></div><div 
  return {w,requests,close:()=>w.close()};
 }
 
-domTest("Home renders at most four published projects and never queries or mixes offers",async t=>{
+domTest("Home renders at most three published projects and never queries or mixes offers",async t=>{
  const rows=Array.from({length:7},(_,i)=>project("p"+i,{is_featured:i===5,sort_order:i}));rows.push(project("draft",{is_published:false}));
  const h=await setup({rows});t.after(h.close);
  assert.equal(h.requests.length,1);assert.match(h.requests[0],/portfolio_projects\?/);assert.match(h.requests[0],/is_published=eq.true/);
- assert.equal(h.w.document.querySelectorAll('.cms-card').length,4);
+ assert.equal(h.w.document.querySelectorAll('.cms-card').length,3);
  assert.equal(h.w.document.querySelector('.cms-card').dataset.projectId,'p5');
  assert.equal(h.w.document.querySelector('.cms-more').getAttribute('href'),'/work/');
  assert.equal(h.w.document.querySelector('[data-project-id="draft"]'),null);
+});
+
+domTest("The showcase links to published image projects and refreshes with the language",async t=>{
+ const markup = '<section id="workShowcase" hidden><div id="showcaseTrack"></div></section>';
+ const h=await setup({markup,rows:[project('photo'),project('draft',{is_published:false}),project('film',{media_type:'video'}),project('bad-cover',{media_url:'http://example.test/cover.webp'})]});t.after(h.close);
+ await waitFor(()=>!h.w.document.querySelector('#workShowcase').hidden);
+ const cards=h.w.document.querySelectorAll('#showcaseTrack a');
+ assert.equal(cards.length,1);
+ assert.equal(cards[0].getAttribute('href'),'/project/?id=photo');
+ assert.equal(cards[0].querySelector('img').alt,'');
+ h.w.document.documentElement.lang='en';
+ await waitFor(()=>h.w.document.querySelector('.showcase-title').textContent==='Project photo');
 });
 
 domTest("Work pagination and category filters remain available",async t=>{

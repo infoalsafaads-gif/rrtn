@@ -108,8 +108,8 @@ html body.motion-portfolio .hero {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(485px, 60vh, 640px);
-  padding-block: clamp(50px, 9vh, 99px) clamp(48px, 8vh, 89px);
+  min-height: clamp(485px, 56vh, 600px);
+  padding-block: clamp(45px, 7.5vh, 78px) clamp(38px, 6vh, 65px);
 }
 
 .hero-stage::before {
@@ -129,7 +129,7 @@ html body.motion-portfolio .hero {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 23px;
+  margin-bottom: 19px;
   text-align: start;
 }
 
@@ -146,8 +146,8 @@ html body.motion-portfolio .hero {
 html body.motion-portfolio .hero h1 {
   max-width: 100%;
   color: var(--ink);
-  font-size: clamp(2.45rem, 5.4vw, 4.85rem);
-  line-height: 1.29;
+  font-size: clamp(2.25rem, 5.05vw, 4.65rem);
+  line-height: 1.31;
   font-weight: 700;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -157,7 +157,7 @@ html[dir="ltr"] body.motion-portfolio .hero h1 { font-size: clamp(2.45rem, 5.3vw
 .motion-portfolio .hero h1 > span { white-space: normal; }
 .motion-portfolio .hero-title-bottom { color: var(--ink); }
 .motion-portfolio #heroTitle:focus { outline: none; }
-.motion-portfolio .hero-description { color: var(--muted); max-width: 61ch; margin: 23px auto 0; line-height: 1.95; }
+.motion-portfolio .hero-description { color: var(--muted); max-width: 61ch; margin: 20px auto 0; line-height: 1.95; font-size: clamp(.92rem, 1.25vw, 1.03rem); }
 .motion-portfolio .hero-actions { justify-content: center; gap: 12px; margin-top: 24px; }
 .motion-portfolio .hero-actions .btn { min-height: 52px; }
 .hero-arrow { display: inline-block; transition: translate .25s var(--motion-ease); }
@@ -198,8 +198,8 @@ html[dir="ltr"] .hero-project-cta:hover .hero-arrow { translate: 4px 0; }
 .chip-mark { color: var(--chip-color); background: #161821; border-radius: 4px; padding: 2px 4px; min-width: 21px; text-align: center; }
 
 .motion-portfolio .section { padding-block: clamp(55px, 7vw, 94px); }
-.motion-portfolio .work-section { padding-top: 24px; }
-.work-section .section-heading { border-top: 1px solid var(--line); padding-top: 24px; }
+.motion-portfolio .work-section { padding-top: clamp(44px, 6.5vw, 92px); }
+.work-section .section-heading { border-top: 1px solid var(--line); padding-top: 29px; }
 #portfolioList:empty { min-height: clamp(84px, 15vh, 150px); }
 .motion-portfolio .section-heading { gap: 24px; margin-bottom: 20px; }
 .motion-portfolio .section-heading h2 { font-size: clamp(2.05rem, 4.1vw, 3.6rem); line-height: 1.4; }
@@ -246,6 +246,90 @@ html[dir="ltr"] .hero-project-cta:hover .hero-arrow { translate: 4px 0; }
 :is(.motion-portfolio, .light-portfolio) .cms-card-body p { color: var(--muted); font-size: .81rem; margin-bottom: 9px; }
 :is(.motion-portfolio, .light-portfolio) .project-link { color: var(--safa-gold-light); }
 :is(.motion-portfolio, .light-portfolio) .cms-card:is(:hover, :focus-within) .studio-media-button::after { background: #0b0b0b; color: #fff; }
+
+/* These covers use the same published project records as the work gallery. */
+body.motion-portfolio main > .work-showcase {
+  --showcase-gutter: max(var(--gutter), calc((100% - 1310px) / 2));
+  max-width: none;
+  margin-inline: 0;
+}
+
+.showcase-track {
+  display: flex;
+  gap: clamp(12px, 1.5vw, 21px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: var(--showcase-gutter);
+  padding: 6px var(--showcase-gutter) 10px;
+  scrollbar-width: thin;
+}
+
+.showcase-track:focus-visible { outline-offset: -3px; }
+
+.showcase-card {
+  flex: 0 0 clamp(230px, 27.5vw, 370px);
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  scroll-snap-align: start;
+}
+
+.showcase-frame {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 1.45;
+  background: #f0f0ee;
+  border: 1px solid var(--line);
+  border-radius: clamp(15px, 2vw, 23px);
+  overflow: hidden;
+}
+
+.showcase-image { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.showcase-title { font-size: clamp(.84rem, 1.2vw, 1rem); font-weight: 700; margin-top: 8px; }
+.showcase-category { color: var(--muted); font-size: .74rem; }
+.showcase-controls { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
+.showcase-controls button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); background: #fff; border-radius: 999px; }
+.showcase-controls button:hover:not(:disabled) { background: #f1f4f6; border-color: #c4cdd4; }
+.showcase-controls button:disabled { opacity: .42; cursor: default; }
+.showcase-arrow span { display: inline-block; font: 24px/1 Arial, sans-serif; }
+html[dir="rtl"] .showcase-arrow span { transform: scaleX(-1); }
+.showcase-motion { padding-inline: 13px; font-size: .71rem; color: var(--muted); }
+
+.motion-portfolio .work-section .cms-card .studio-media-button {
+  border: 1px solid #16171a;
+  border-top-width: 28px;
+  border-radius: 16px;
+  overflow: visible;
+  background: #eeefef;
+}
+.motion-portfolio .work-section .cms-card .studio-media-button::before {
+  content: '';
+  position: absolute;
+  top: -17px;
+  left: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b8d94;
+  box-shadow: 10px 0 #787980, 20px 0 #686970;
+}
+.motion-portfolio .work-section .cms-card .studio-media-button :is(img, .video-preview) { border-radius: 0 0 15px 15px; }
+.motion-portfolio .work-section .cms-card:hover img { transform: none; }
+
+:is(.motion-portfolio, .light-portfolio) .header-project-cta { display: none; white-space: nowrap; }
+@media (min-width: 1120px) {
+  :is(.motion-portfolio, .light-portfolio) .header-project-cta { display: inline-flex; min-height: 42px; padding-inline: 17px; font-size: .76rem; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .showcase-image { transition: transform .48s var(--motion-ease); }
+  .showcase-card:hover .showcase-image { transform: scale(1.035); }
+}
+
+@media (max-width: 640px) {
+  .showcase-card { flex-basis: min(76vw, 340px); }
+}
 
 .services-overview .section-heading { margin-bottom: 26px; }
 .practice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -399,7 +483,7 @@ body.motion-portfolio .welcome {
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(.motion-portfolio, .light-portfolio) .cms-card:hover { transform: translateY(-5px); box-shadow: 0 16px 28px #18243e16; }
-  :is(.motion-portfolio, .light-portfolio) .cms-card:hover img { transform: scale(1.05); }
+  :is(.motion-portfolio, .light-portfolio) .cms-card:hover img { transform: scale(1.025); }
   :is(.motion-portfolio, .light-portfolio) .cms-card:hover .studio-media-button::after { transform: rotate(9deg); }
 }
 @media (max-width: 640px) {
