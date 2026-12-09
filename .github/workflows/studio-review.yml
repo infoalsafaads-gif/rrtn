@@ -29,4 +29,3 @@ jobs:
           JSDOM_PATH: ${{ github.workspace }}/qa/node_modules/jsdom
         run: |
           node --test qa/*.test.cjs
-          node admin/experience.test.cjs

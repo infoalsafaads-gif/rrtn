@@ -1,0 +1,57 @@
+/* Public portfolio. The signed-in administration workspace has its own styles. */
+@font-face {
+  font-family: "Thmanyah Sans Installed";
+  src: local("thmanyah sans Regular"), local("thmanyahsans-Regular");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Thmanyah Sans Installed";
+  src: local("thmanyah sans Medium"), local("thmanyahsans-Medium");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Thmanyah Sans Installed";
+  src: local("thmanyah sans Bold"), local("thmanyahsans-Bold");
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/alexandria-arabic.woff2") format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/alexandria-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* A single-purpose portfolio editor. */
+body{font-family:"Thmanyah Sans Installed",Alexandria,Safa,Arial,sans-serif;--bg:#fafaf9;--panel:#fff;--text:#0b0b0b;--muted:#565962;--primary:#0768ac;--primary-dark:#075a94;--accent:#0768ac;--soft:#eef5fa;--line:#e4e4e7}
+.app.portfolio-admin{display:block;min-height:100svh}
+.portfolio-admin .main{max-width:1200px;padding:clamp(16px,4vw,48px)}
+.portfolio-top{padding-bottom:24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.portfolio-brand{display:flex;align-items:center;gap:14px}
+.portfolio-brand img{border-radius:10px;object-fit:contain;background:#171714}
+.portfolio-brand h1{font-size:clamp(22px,3vw,34px)}
+.portfolio-top .top-actions{flex-wrap:wrap;justify-content:start}
+.portfolio-admin #content>.section-head h2{display:none}
+.portfolio-admin #content>.section-head .muted{margin:0}
+.portfolio-admin .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.portfolio-admin .item{border-radius:14px;overflow:hidden}
+.portfolio-admin .item-media{aspect-ratio:16/10}
+.portfolio-admin .toolbar{padding:14px;background:white;border:1px solid var(--line);border-radius:12px}
+.portfolio-admin .admin-footer{margin-top:auto;padding-top:36px}
+.login-art{background:#0b0b0b;color:white}
+.login-submit,.portfolio-admin .primary{background:#0b0b0b;border-color:#0b0b0b;color:#fff;border-radius:999px}
+.login-submit:hover,.portfolio-admin .primary:hover{background:#0768ac;border-color:#0768ac;color:#fff}
+.secondary,.danger{border-radius:999px}
+.portfolio-admin .item,.portfolio-admin .panel{box-shadow:none;border-color:var(--line)}
+.login-side{background:#fafaf9}
+.login-card h1,.portfolio-top h1{letter-spacing:-.04em}
+:focus-visible{outline-color:#0768ac!important}
+@media(max-width:600px){.portfolio-top .top-actions{width:100%}.portfolio-top .top-actions>*{flex:auto;font-size:12px;padding:9px}.portfolio-admin #content>.section-head{flex-wrap:wrap}.portfolio-admin .toolbar{padding:10px}}

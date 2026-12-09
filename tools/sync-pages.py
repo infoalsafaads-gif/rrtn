@@ -24,7 +24,7 @@ pages = [
 ]
 
 pages.extend([
-    ('account/index.html', 'account', 'account-page', 'حسابي وطلباتي | الصفا', 'أنشئ حسابك وحدّث بياناتك وراجع طلباتك السابقة مع الصفا.', '', '', '', '', '', (ROOT / 'account/content.html').read_text()),
+    ('account/index.html', 'account-closed', '', 'تواصل مع الصفا | AL SAFA', 'تواصل معنا لمتابعة مشاريعك وطلباتك.', 'CONTACT', 'تواصل معي', 'Get in touch', 'لمتابعة طلب سابق أو طلب معلومات حسابك، تواصل معي مباشرة.', 'For previous requests or account information, contact me directly.', '<section class="section"><a class="btn btn-ink" href="https://wa.me/972594753699" data-en="Contact via WhatsApp">تواصل عبر واتساب</a> <a class="btn btn-ink" href="mailto:info.alsafa.ads@gmail.com">info.alsafa.ads@gmail.com</a></section>'),
     ('privacy/index.html', 'privacy', '', 'الخصوصية | الصفا', 'كيف تستخدم الصفا بيانات حسابك وطلباتك ومحادثات المساعد.', '', '', '', '', '', (ROOT / 'privacy/content.html').read_text()),
 ])
 
