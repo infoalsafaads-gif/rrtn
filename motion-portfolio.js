@@ -12,6 +12,7 @@
     welcome.querySelector('.welcome-tools').append(...welcomeTools);
 
     const splitTools = value => String(value || '').split(/[·,،\n]/).map(name => name.trim()).filter(Boolean);
+    const normalizeTool = name => name.toLowerCase().replace(/^adobe\s+/, '');
     const defaults = heroTools.map(chip => chip.querySelector('.chip-name').textContent);
     function updateTools() {
       const settings = window.SafaConfig || {};
@@ -23,7 +24,7 @@
         tools.forEach((chip, index) => {
           const name = values[index] || defaults[index];
           chip.querySelector('.chip-name').textContent = name;
-          chip.querySelector('.chip-mark').hidden = name !== defaults[index];
+          chip.querySelector('.chip-mark').hidden = normalizeTool(name) !== normalizeTool(defaults[index]);
         });
       }
     }

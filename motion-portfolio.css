@@ -67,7 +67,7 @@ body:is(.motion-portfolio, .light-portfolio) {
 
 :is(.motion-portfolio, .light-portfolio) .header-inner { max-width: 1380px; height: 72px; }
 :is(.motion-portfolio, .light-portfolio) .brand { font-size: 1.25rem; }
-:is(.motion-portfolio, .light-portfolio) .brand img { width: 41px; height: 41px; border: 0; border-radius: 50%; }
+:is(.motion-portfolio, .light-portfolio) .brand img { width: 32px; height: 32px; border: 0; border-radius: 50%; }
 :is(.motion-portfolio, .light-portfolio) .brand small { margin-top: 5px; }
 :is(.motion-portfolio, .light-portfolio) .main-nav a { color: var(--muted); }
 :is(.motion-portfolio, .light-portfolio) .main-nav a:hover { color: var(--ink); }
@@ -129,13 +129,14 @@ html body.motion-portfolio .hero {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 23px;
+  margin-bottom: 18px;
   text-align: start;
 }
 
 .hero-signature img {
-  width: 49px;
-  height: 49px;
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
   border-radius: 50%;
   box-shadow: 0 0 0 4px #fff, 0 0 0 5px #c9e7fc, 0 8px 20px #0b253d22;
 }
@@ -529,7 +530,8 @@ body.motion-portfolio .welcome {
     font-size: clamp(1.58rem, 7.7vw, 2.35rem);
     line-height: 1.35;
   }
-  .hero-signature { margin-bottom: 22px; }
+  .hero-signature { margin-bottom: 18px; }
+  .hero-signature img { width: 60px; height: 60px; }
   .motion-portfolio .hero-description { font-size: .92rem; margin-top: 16px; }
   .motion-portfolio .hero-actions { gap: 8px; margin-top: 19px; }
   .motion-portfolio .hero-actions .btn { padding-inline: 18px; min-height: 47px; font-size: .83rem; }
@@ -560,4 +562,10 @@ body.motion-portfolio .welcome {
   :is(.motion-portfolio, .light-portfolio) .studio-media-button::after,
   :is(.motion-portfolio, .light-portfolio) :is(.hero-arrow, .orbit-chip, .cms-card img) { transition: none; }
   .hero-project-cta:hover .hero-arrow { translate: none; }
+}
+
+.motion-portfolio .studio-visual .studio-name,
+.motion-portfolio .studio-visual .studio-visual-caption {
+  z-index: 1;
+  text-shadow: 0 1px 4px #000, 0 0 6px #000;
 }
