@@ -37,7 +37,7 @@
     if (reduced.matches || location.hash || (seenIntro && !previewIntro) || !welcome.showModal) {
       ready();
     } else {
-      const duration = 2450;
+      const duration = 1500;
       welcome.style.setProperty('--intro-duration', duration + 'ms');
       welcome.showModal();
       try { sessionStorage.setItem('safa-welcome-v1', 'seen'); } catch {}
@@ -91,7 +91,7 @@
     function resetOrbit() {
       if (pointerFrame) cancelAnimationFrame(pointerFrame);
       pointerFrame = 0;
-      for (const variable of ['--orbit-x', '--orbit-y', '--orbit-turn']) stage.style.removeProperty(variable);
+      for (const variable of ['--orbit-x', '--orbit-y']) stage.style.removeProperty(variable);
     }
     stage.addEventListener('pointermove', event => {
       if (!finePointer.matches || reduced.matches || pointerFrame) return;
@@ -100,9 +100,8 @@
       const y = (event.clientY - top) / height - .5;
       pointerFrame = requestAnimationFrame(() => {
         pointerFrame = 0;
-        stage.style.setProperty('--orbit-x', x * 37 + 'px');
-        stage.style.setProperty('--orbit-y', y * 27 + 'px');
-        stage.style.setProperty('--orbit-turn', x * 5 + 'deg');
+        stage.style.setProperty('--orbit-x', x * 23 + 'px');
+        stage.style.setProperty('--orbit-y', y * 16 + 'px');
       });
     }, {passive: true});
     stage.addEventListener('pointerleave', resetOrbit);
@@ -176,7 +175,7 @@
     }
   }, {threshold: .12});
 
-  const selector = '.section-heading, .studio-layout, .toolkit, .process-grid article, .practice-grid article, .faq-list, .contact-section';
+  const selector = '.section-heading, .studio-layout, .toolkit, .experience-list li, .credentials, .process-grid article, .practice-grid article, .faq-list, .contact-section';
   for (const node of document.querySelectorAll(selector)) {
     if (node.getBoundingClientRect().top >= innerHeight) observer.observe(node);
   }

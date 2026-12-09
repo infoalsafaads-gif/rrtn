@@ -124,7 +124,13 @@
     const categories = [...new Set(rows.map(row => String(row.category || "general")))];
     if (state.category && !categories.includes(state.category)) state.category = "";
     for (const category of ["", ...categories]) {
-      const control = button(category ? categoryName(category) : tx("كل الأعمال", "All projects"), "service-filter", () => { state.category = category; state.visible = pageSize; renderPortfolio(); });
+      const control = button(category ? categoryName(category) : tx("كل الأعمال", "All projects"), "service-filter", () => {
+        const restoreFocus = document.activeElement === control;
+        state.category = category;
+        state.visible = pageSize;
+        renderPortfolio();
+        if (restoreFocus) container.querySelector('[aria-pressed="true"]')?.focus({preventScroll: true});
+      });
       control.setAttribute("aria-pressed", String(state.category === category)); control.dataset.category = category; container.append(control);
     }
   }
